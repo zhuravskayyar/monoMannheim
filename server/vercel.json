@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/room.js": {
+      "maxDuration": 20
+    }
+  },
+  "regions": [
+    "fra1"
+  ]
+}
