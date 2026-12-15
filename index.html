@@ -141,6 +141,66 @@ body[data-mode="host"] .room-host-head strong{color:#5421bd}body[data-mode="host
 @media(max-width:360px){.room-lobby{padding:20px 14px}.wallet-hero{padding:13px}.wallet-foot{font-size:10px}.bt-shell .bt-player{padding:9px}.bt-title h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.wallet-hero:hover:before,.room-lobby,.wallet-shell,.bt-shell *,#wallet-pay *{animation:none!important;transition:none!important}}
 }
+
+/* Urban Capital 02 — card payment choreography, server-driven status. */
+@media screen {
+#wallet-pay,#bt-confirm{width:min(calc(100% - 24px),430px);max-height:calc(100dvh - 24px);margin:auto;border:1px solid #fff;box-shadow:0 26px 90px #130a4d90;overscroll-behavior:contain}
+#wallet-pay::backdrop,#bt-confirm::backdrop{background:#100b32bb;backdrop-filter:blur(7px)}
+.pay-sheet,.bt-confirmcard{padding:18px;text-align:left;background:linear-gradient(180deg,#f9f6ff,#fff 78%);border-radius:23px}
+.uc-pay-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#5a35a0;font-size:10px;font-weight:850;letter-spacing:.13em}
+#wallet-pay #pay-close,.bt-confirmtop button{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;box-shadow:none;background:#ece4fc;border:0;color:#5224ad;font-size:24px}
+.uc-pay-title{font-size:25px;line-height:1.15;letter-spacing:-.7px;margin:6px 0 12px;color:#172044;text-align:left}
+.uc-pay-stage{position:relative;isolation:isolate;overflow:hidden;height:176px;border-radius:20px;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 8%,#00c4db80,transparent 58%),linear-gradient(140deg,#17275c,#6427ba 72%,#a340ed);perspective:850px;margin:10px 0 13px;border:1px solid #ffffff80}
+.uc-pay-stage:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 220deg at 52% 95%,#ffffff0d 0deg 9deg,transparent 9deg 23deg);z-index:-1}
+.uc-pay-stage:after{content:"";position:absolute;bottom:0;left:0;right:0;height:74px;background:var(--uc-city) center bottom/cover no-repeat;opacity:.35;z-index:-1}
+.uc-terminal{position:absolute;right:12px;top:23px;width:78px;height:121px;border-radius:15px;background:linear-gradient(145deg,#6572ac,#1b224d 65%);border:2px solid #929cce;box-shadow:0 7px 0 #11183b,0 13px 22px #110b4060;display:flex;align-items:center;flex-direction:column;padding:11px 8px;gap:7px;transform:rotate(8deg)}
+.uc-terminal-screen{display:grid;place-items:center;width:100%;height:44px;border-radius:7px;background:#d7ffec;color:#12654d;box-shadow:inset 0 0 0 2px #8cd8c3}
+.uc-terminal-screen svg{width:29px;height:29px}
+.uc-terminal-keys{width:100%;height:32px;background:radial-gradient(ellipse,#c3cbe9 37%,transparent 42%) 0 0/15px 11px;opacity:.8}
+.uc-pay-card{position:absolute;left:8%;top:26px;width:65%;height:117px;overflow:hidden;isolation:isolate;border-radius:15px;background:linear-gradient(135deg,var(--card-a,#ff4265),var(--card-b,#a51043));border:1.5px solid #ffffffad;color:#fff;box-shadow:0 5px 0 #21163d66,0 14px 26px #150b4f80;padding:13px;transform:rotate(-8deg) translateZ(0);display:flex;flex-direction:column;justify-content:space-between}
+.uc-pay-card:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--uc-city) right bottom/90% auto no-repeat;opacity:.42}
+.uc-pay-card:after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 43%,#fff5 50%,transparent 57%);transform:translateX(-75%);pointer-events:none}
+.uc-card-brand{font-size:12px;font-weight:900;letter-spacing:.04em}.uc-card-brand b{color:#ffe14a}.uc-card-chip{width:31px;height:24px;background:var(--uc-chip) center/contain no-repeat}.uc-card-number{font:650 11px/1.1 system-ui;letter-spacing:.12em}
+.uc-nfc{position:absolute;right:16%;top:53px;width:52px;height:52px;opacity:0;color:#7affee;pointer-events:none}
+.uc-nfc svg{width:100%;height:100%;filter:drop-shadow(0 0 6px #00f5ff)}
+.uc-pay-burst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
+.uc-pay-burst i{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe04b;box-shadow:0 0 8px #ffd400;transform:rotate(var(--angle)) translateX(0)}
+.uc-pay-check{position:absolute;display:grid;place-items:center;width:67px;height:67px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;border:3px solid #dbffeb;border-radius:50%;background:linear-gradient(145deg,#43e79b,#07965e);color:white;box-shadow:0 8px 26px #062d3e80}
+.uc-pay-check svg{width:38px;height:38px;stroke-dasharray:40;stroke-dashoffset:40}
+.uc-pay-stage[data-phase="pending"] .uc-pay-card{animation:uc-card-approach .6s cubic-bezier(.2,.8,.2,1) both}
+.uc-pay-stage[data-phase="pending"] .uc-pay-card:after{animation:uc-pay-shine 1.15s ease-in-out infinite}
+.uc-pay-stage[data-phase="pending"] .uc-nfc{animation:uc-nfc-wave .85s ease-in-out infinite}
+.uc-pay-stage[data-phase="success"] .uc-pay-card{transform:translate(-13px,7px) rotate(-13deg) scale(.86);opacity:.58;transition:transform .35s,opacity .35s}
+.uc-pay-stage[data-phase="success"] .uc-pay-check{animation:uc-pay-pop .45s cubic-bezier(.18,.85,.25,1.3) both}
+.uc-pay-stage[data-phase="success"] .uc-pay-check svg{animation:uc-pay-draw .34s .16s ease-out both}
+.uc-pay-stage[data-phase="success"] .uc-pay-burst{opacity:1}.uc-pay-stage[data-phase="success"] .uc-pay-burst i{animation:uc-pay-particle .7s ease-out both}
+.uc-pay-stage[data-phase="error"] .uc-terminal-screen{background:#ffe0e8;color:#b91c45}.uc-pay-stage[data-phase="error"] .uc-pay-card{animation:uc-pay-shake .36s ease-out}
+@keyframes uc-card-approach{0%{transform:rotate(-8deg)}100%{transform:translate(18%, -8px) rotate(4deg) scale(.86)}}
+@keyframes uc-pay-shine{0%{transform:translateX(-75%)}80%,100%{transform:translateX(75%)}}
+@keyframes uc-nfc-wave{0%,100%{opacity:0;transform:scale(.8)}40%{opacity:1;transform:scale(1.13)}}
+@keyframes uc-pay-pop{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes uc-pay-draw{to{stroke-dashoffset:0}}
+@keyframes uc-pay-particle{0%{opacity:1;transform:rotate(var(--angle)) translateX(18px) scale(.4)}65%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateX(83px) scale(.2)}}
+@keyframes uc-pay-shake{0%,100%{transform:rotate(-8deg)}25%,75%{transform:translateX(-5px) rotate(-10deg)}50%{transform:translateX(5px) rotate(-6deg)}}
+.uc-pay-route{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;padding:11px;border:1px solid #e1d6fa;border-radius:13px;background:#f0e9ff;color:#312057;text-align:left;margin:0 0 13px}
+.uc-pay-route small{display:block;color:#685989;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.uc-pay-route b{font-size:13px;overflow-wrap:anywhere;display:block;margin-top:3px}.uc-pay-route>span{text-align:center;color:#6a2de2;font-weight:900}
+.uc-pay-form label{font-weight:750}.uc-pay-form input[type=number]{font-size:27px!important;font-weight:850!important;letter-spacing:-.5px;padding:10px 13px!important;font-variant-numeric:tabular-nums;margin:5px 0 7px!important}
+.uc-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+#wallet-pay .uc-amounts button{min-width:0;padding:7px 2px;box-shadow:none;font-size:12px;background:#eee7fc;border-color:#e0d4f7}
+#wallet-pay .uc-amounts button:disabled{opacity:.42}
+.uc-pay-status{min-height:32px;font-size:12px;line-height:1.4;color:#675489;text-align:center;margin:10px 0 0!important;overflow-wrap:anywhere}
+.uc-pay-status[data-phase="error"],.uc-pay-status[data-phase="error"]#pay-result,.bt-confirmstatus.error{color:#a5163e!important}
+.uc-pay-status[data-phase="pending"]:before{content:"";display:inline-block;width:11px;height:11px;border:2px solid #bca3ef;border-top-color:#6a2de2;border-radius:50%;margin-right:7px;vertical-align:-2px;animation:uc-pay-spin .7s linear infinite}
+@keyframes uc-pay-spin{to{transform:rotate(360deg)}}
+.uc-pay-receipt{background:#e5faee;border:1px solid #a9e8c1;border-radius:14px;padding:12px;text-align:center;margin-top:11px;color:#12633e}
+.uc-pay-receipt[hidden]{display:none!important}.uc-pay-receipt strong{display:block;font-size:31px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.uc-pay-receipt small{font-size:12px;color:#236747;display:block}
+#wallet-pay #pay-confirm{font-size:15px;min-height:49px}.pay-slider{margin:8px 0 12px}.pay-slider input:focus-visible{outline:2px solid #6a2de2;outline-offset:3px}
+#bt-confirm .bt-confirmcard{text-align:center}#bt-confirm .uc-pay-stage{margin-top:8px}#bt-confirm .bt-confirmamount{font-size:36px;margin:7px 0}
+#bt-confirm .bt-confirmcard h2{font-size:21px}
+@media(max-height:670px){.uc-pay-stage{height:142px}.uc-pay-card{top:18px;height:105px}.uc-terminal{top:13px;height:110px}.pay-sheet,.bt-confirmcard{padding:13px}.uc-pay-title{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.uc-pay-stage *,.uc-pay-stage *:before,.uc-pay-stage *:after,.uc-pay-status:before{animation:none!important;transition:none!important}.uc-pay-stage[data-phase="success"] .uc-pay-check{opacity:1;transform:translate(-50%,-50%) scale(1)}.uc-pay-stage[data-phase="success"] .uc-pay-check svg{stroke-dashoffset:0}.uc-pay-burst{display:none!important}}
+}
+
 </style><style id="page-style">@page{size:A4;margin:7mm}</style></head>
 <body data-mode="lobby"><header><p>Quadratestadt / настільна гра / банк та друкарня</p><h1>Мангайм: термінів немає</h1><div class="sub">40 клітинок · 60 карток · класичний баланс · українською</div></header>
 <main><section id="room-panel"></section><dialog id="wallet-pay"></dialog><button id="back-game" type="button">← Назад до гри</button><nav aria-label="Компоненти"><button data-view="bank">Банк і облік</button><button data-view="board" aria-pressed="true">Поле</button><button data-view="properties">Власність · 28</button><button data-view="chance">Німецькі пригоди · 16</button><button data-view="chest">Джобцентр · 16</button><button data-view="rules">Правила</button></nav>
@@ -154,6 +214,17 @@ const view=document.getElementById("view"), hint=document.getElementById("hint")
 let active="bank",backs=false;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const euro=n=>n+" €";
+
+function ucPayStage(theme="",number=""){
+ const nfc='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 12q4 4 0 8m6-12q8 8 0 16m6-20q12 12 0 24"/></svg>';
+ return '<div class="uc-pay-stage" data-phase="ready" aria-hidden="true"><div class="uc-terminal"><div class="uc-terminal-screen">'+nfc+'</div><div class="uc-terminal-keys"></div></div><div class="uc-pay-card" style="'+theme+'"><div class="uc-card-brand">MANNHEIM <b>BANK</b></div><div class="uc-card-chip"></div><div class="uc-card-number">•••• '+escape(number)+'</div></div><div class="uc-nfc">'+nfc+'</div><div class="uc-pay-burst">'+Array.from({length:10},(_,i)=>'<i style="--angle:'+i*36+'deg"></i>').join("")+'</div><div class="uc-pay-check"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 16 6 6 12-13"/></svg></div></div>';
+}
+function ucPayPhase(dialog,phase){
+ const stage=dialog.querySelector(".uc-pay-stage"),status=dialog.querySelector("[role=status]");
+ if(stage)stage.dataset.phase=phase;
+ if(status)status.dataset.phase=phase;
+}
+
 function group(p){return D.board[p.id].type}
 function color(p){return D.colors[group(p)]|| (p.kind==="transport"?"#405d63":"#55877e")}
 function wrap(s,max){const out=[];let line="";for(const word of s.split(/\s+/)){if(line&&line.length+word.length+1>max){out.push(line);line=""}line+=(line?" ":"")+word}if(line)out.push(line);return out}
@@ -265,14 +336,14 @@ function mountBank(D,root,escape,color,createBankEngine){
   if(submitting)return;
   confirmOp=op;let dialog=document.getElementById("bt-confirm");
   if(!dialog){dialog=document.createElement("dialog");dialog.id="bt-confirm";document.body.appendChild(dialog)}
-  dialog.innerHTML='<div class="bt-confirmcard"><div class="bt-confirmtop"><span>ПІДТВЕРДЖЕННЯ</span><button type="button" data-bt-close aria-label="Закрити">'+ico("close")+'</button></div><div class="bt-confirmicon">'+ico("wallet")+'</div><h2>'+esc(title)+'</h2><p>'+esc(detail)+'</p><strong class="bt-confirmamount">'+fmt(displayAmount)+'</strong><div class="bt-confirmstatus" role="status"></div><button type="button" class="bt-cta" data-bt-commit>'+ico("check")+'<span>Підтвердити</span>'+ico("arrow")+'</button><button type="button" class="bt-cancel" data-bt-close>Скасувати</button></div>';
+  dialog.innerHTML='<div class="bt-confirmcard"><div class="bt-confirmtop"><span>ПІДТВЕРДЖЕННЯ</span><button type="button" data-bt-close aria-label="Закрити">'+ico("close")+'</button></div>'+ucPayStage()+'<h2>'+esc(title)+'</h2><p>'+esc(detail)+'</p><strong class="bt-confirmamount">'+fmt(displayAmount)+'</strong><div class="bt-confirmstatus" role="status"></div><button type="button" class="bt-cta" data-bt-commit>'+ico("check")+'<span>Підтвердити</span>'+ico("arrow")+'</button><button type="button" class="bt-cancel" data-bt-close>Скасувати</button></div>';
   dialog.querySelectorAll("[data-bt-close]").forEach(b=>b.onclick=()=>{if(!submitting){dialog.close();confirmOp=null}});
   dialog.oncancel=e=>{if(submitting)e.preventDefault();else confirmOp=null};
   dialog.querySelector("[data-bt-commit]").onclick=async()=>{
     if(submitting||!confirmOp)return;submitting=true;
-    const commit=dialog.querySelector("[data-bt-commit]"),status=dialog.querySelector(".bt-confirmstatus");commit.disabled=true;status.textContent="Проводимо операцію…";
-    try{const current=confirmOp;await serverOperation(current);confirmOp=null;lastEvent={title,detail,amount:displayAmount,at:Date.now()};amount="";reason="";dialog.classList.add("bt-paid");status.textContent="Готово!";commit.querySelector("span").textContent="Успішно";navigator.vibrate?.([25,35,55]);renderHost();setTimeout(()=>{if(dialog.open)dialog.close();dialog.classList.remove("bt-paid")},650)}
-    catch(e){status.textContent=e.message||"Не вдалося провести операцію";status.classList.add("error");commit.disabled=false}
+    const commit=dialog.querySelector("[data-bt-commit]"),status=dialog.querySelector(".bt-confirmstatus");commit.disabled=true;status.classList.remove("error");ucPayPhase(dialog,"pending");status.textContent="Проводимо операцію…";
+    try{const current=confirmOp;await serverOperation(current);confirmOp=null;lastEvent={title,detail,amount:displayAmount,at:Date.now()};amount="";reason="";ucPayPhase(dialog,"success");status.textContent="Операцію підтверджено сервером";commit.querySelector("span").textContent="Готово";commit.disabled=false;commit.onclick=()=>dialog.close();dialog.querySelector(".bt-cancel").hidden=true;try{navigator.vibrate?.([25,35,55])}catch{}renderHost()}
+    catch(e){status.textContent=e.message||"Не вдалося провести операцію";status.classList.add("error");ucPayPhase(dialog,"error");commit.disabled=false}
     finally{submitting=false}
   };
   if(!dialog.open)dialog.showModal();
@@ -373,8 +444,56 @@ function roomApp(D,bank,E){
  function startPlayer(){enter(room.id?"state":"join")}
  async function serverOp(op){if(opBusy)throw Error("Зачекай підтвердження попередньої операції");opBusy=true;const request=random();try{let x;for(let i=0;i<2;i++){try{x=await call("op",{request,op});break}catch(e){if((e.status&&e.status<500)||i===1)throw e}}sync(x,true);note("Операцію виконано")}finally{opBusy=false}}
  bank.setServerOperation(serverOp);
- async function sendPending(){if(!pending||opBusy)return;const p=pending;opBusy=true;try{const x=await call("op",{request:p.request,op:{type:"pay",to:p.target,amount:p.amount}});pending=null;save();sync(x,true);notice="Платіж успішний";note(notice);if($("pay-result"))$("pay-result").textContent=notice;dialog.classList.add("paid");navigator.vibrate?.([30,40,70]);setTimeout(()=>{if(dialog.open)dialog.close()},800)}catch(e){if(e.status&&e.status<500){pending=null;save();if($("pay-slide")){$("pay-slide").disabled=false;$("pay-slide").value=0}if($("pay-confirm"))$("pay-confirm").disabled=false;wallet()}note(e.message||"Очікуємо підтвердження…");if($("pay-result"))$("pay-result").textContent=e.message||"Очікуємо підтвердження…"}finally{opBusy=false}}
- function pay(target){if(!online||!started||pending)return;const me=remote.players.find(p=>p.id===room.id),name=target==="bank"?"Банк":remote.players.find(p=>p.id===target)?.name;if(!name)return;dialog.classList.remove("paid");dialog.innerHTML='<div class="pay-sheet"><div class="wallet-line"><b>ПЛАТІЖ КАРТКОЮ</b><button id="pay-close" aria-label="Закрити">×</button></div><div class="pay-mini"><span>MANNHEIM BANK</span><strong>'+fmt(me.money)+'</strong><small>•••• '+esc(room.code.slice(-4))+'</small></div><p>Одержувач: <b>'+esc(name)+'</b></p><label>Сума в євро<input id="pay-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0"></label><div class="pay-slider"><span>Проведи для оплати →</span><input id="pay-slide" type="range" min="0" max="100" value="0" aria-label="Проведи для оплати"></div><button id="pay-confirm">Підтвердити платіж</button><p id="pay-result" role="status"></p></div>';function submit(){if(pending)return;const amount=Number($("pay-amount").value);if(!Number.isSafeInteger(amount)||amount<=0||amount>remote.players.find(p=>p.id===room.id).money){$("pay-result").textContent="Перевір суму та баланс";$("pay-slide").value=0;return}if(!online){$("pay-result").textContent="Немає зв’язку з сервером";return}pending={type:"pay",request:random(),target,amount};save();$("pay-slide").disabled=true;$("pay-confirm").disabled=true;$("pay-result").textContent="Очікуємо підтвердження сервера…";sendPending()}$("pay-slide").onchange=e=>{if(+e.target.value>=92)submit();else e.target.value=0};$("pay-confirm").onclick=submit;$("pay-close").onclick=()=>dialog.close();dialog.showModal()}
+ async function sendPending(){
+  if(!pending||opBusy)return;const p=pending,gen=seq;opBusy=true;
+  const matches=()=>dialog.open&&dialog.dataset.request===p.request;
+  if(matches()){ucPayPhase(dialog,"pending");$("pay-result").textContent="Очікуємо підтвердження сервера…"}
+  try{
+   const x=await call("op",{request:p.request,op:{type:"pay",to:p.target,amount:p.amount}});
+   if(gen!==seq)return;
+   pending=null;save();sync(x,true);notice="Платіж успішний";note(notice);
+   if(matches()){
+    ucPayPhase(dialog,"success");
+    $("pay-form").hidden=true;
+    $("pay-receipt").hidden=false;
+    $("pay-receipt-amount").textContent="−"+fmt(p.amount);
+    $("pay-receipt-balance").textContent="Залишок: "+fmt(remote.players.find(q=>q.id===room.id).money);
+    $("pay-result").textContent="Платіж підтверджено сервером";
+    $("pay-close").setAttribute("aria-label","Закрити квитанцію");
+    $("pay-confirm").disabled=false;$("pay-confirm").textContent="Готово";$("pay-confirm").onclick=()=>dialog.close();
+   }
+   try{navigator.vibrate?.([30,40,70])}catch{}
+  }catch(e){
+   if(gen!==seq)return;
+   const rejected=e.status&&e.status<500;
+   if(rejected){pending=null;save();wallet()}
+   note(e.message||"Очікуємо підтвердження…");
+   if(matches()){
+    ucPayPhase(dialog,rejected?"error":"pending");
+    $("pay-result").textContent=rejected?(e.message||"Платіж відхилено"):"Зв’язок перервано. Повторно перевіряємо той самий платіж…";
+    if(rejected){delete dialog.dataset.request;$("pay-slide").value=0;dialog.querySelectorAll("#pay-form input,#pay-form button,#pay-confirm").forEach(el=>el.disabled=el.dataset.tooHigh==="true")}
+   }
+  }finally{if(gen===seq)opBusy=false}
+ }
+ function pay(target){
+  if(!online||!started||pending)return;
+  const me=remote.players.find(p=>p.id===room.id),name=target==="bank"?"Банк":remote.players.find(p=>p.id===target)?.name;if(!name||!me)return;
+  delete dialog.dataset.request;dialog.classList.remove("paid");
+  dialog.innerHTML='<div class="pay-sheet"><div class="uc-pay-head"><span>URBAN CAPITAL / ПЛАТІЖ</span><button id="pay-close" aria-label="Закрити">×</button></div><h2 class="uc-pay-title">'+(target==="bank"?"Оплата банку":"Переказ гравцю")+'</h2>'+ucPayStage(cardTheme(remote.players.indexOf(me)),room.code.slice(-4))+'<div class="uc-pay-route"><div><small>Відправник</small><b>'+esc(me.name)+'</b></div><span aria-hidden="true">→</span><div><small>Отримувач</small><b>'+esc(name)+'</b></div></div><div id="pay-form" class="uc-pay-form"><label>Сума в ігрових євро<input id="pay-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0"></label><div class="uc-amounts">'+[50,100,200,500].map(n=>'<button type="button" data-amount="'+n+'" data-too-high="'+(n>me.money)+'" '+(n>me.money?"disabled":"")+'>'+n+' €</button>').join("")+'</div><div class="pay-slider"><span>Проведи карткою для оплати →</span><input id="pay-slide" type="range" min="0" max="100" value="0" aria-label="Проведи для оплати"></div></div><div class="uc-pay-receipt" id="pay-receipt" hidden><small>ПЕРЕКАЗ ВИКОНАНО</small><strong id="pay-receipt-amount"></strong><small id="pay-receipt-balance"></small></div><button id="pay-confirm" type="button">Підтвердити платіж</button><p id="pay-result" class="uc-pay-status" role="status" aria-live="polite"></p></div>';
+  function submit(){
+   if(pending||opBusy)return;
+   const amount=Number($("pay-amount").value),current=remote?.players.find(p=>p.id===room.id);
+   if(!current||!Number.isSafeInteger(amount)||amount<=0||amount>current.money){ucPayPhase(dialog,"error");$("pay-result").textContent="Перевір суму та баланс";$("pay-slide").value=0;return}
+   if(!online){ucPayPhase(dialog,"error");$("pay-result").textContent="Немає зв’язку з сервером";$("pay-slide").value=0;return}
+   pending={type:"pay",request:random(),target,amount};dialog.dataset.request=pending.request;save();
+   dialog.querySelectorAll("#pay-form input,#pay-form button,#pay-confirm").forEach(el=>el.disabled=true);
+   ucPayPhase(dialog,"pending");$("pay-result").textContent="Очікуємо підтвердження сервера…";sendPending()
+  }
+  dialog.querySelectorAll("[data-amount]").forEach(b=>b.onclick=()=>{$("pay-amount").value=b.dataset.amount;ucPayPhase(dialog,"ready");$("pay-result").textContent=""});
+  $("pay-amount").oninput=()=>{ucPayPhase(dialog,"ready");$("pay-result").textContent=""};
+  $("pay-slide").onchange=e=>{if(+e.target.value>=92)submit();else e.target.value=0};
+  $("pay-confirm").onclick=submit;$("pay-close").onclick=()=>dialog.close();dialog.showModal()
+ }
  panel.onclick=async e=>{const b=e.target.closest("[data-room]");if(!b)return;const a=b.dataset.room;if(a==="leave"){leave();return}if(a==="print"){mode("print");active="properties";render();return}if(a==="share"){const url=new URL(location.href);url.searchParams.set("room",room.code);if(navigator.clipboard)navigator.clipboard.writeText(url.href).then(()=>note("Посилання скопійовано"),()=>note("Код: "+room.code));else note("Код: "+room.code);return}if(a==="begin"){if(!online||bank.getState().players.length<2)return;b.disabled=true;try{sync(await call("begin"),true)}catch(e){note(e.message);b.disabled=false}return}if(a==="pay"){pay(b.dataset.target);return}if(a==="pick"){panel.querySelector(".wallet-row:not(:disabled)")?.scrollIntoView({behavior:"smooth",block:"center"});return}if(a==="create"||a==="join"){const name=$("room-name").value.trim(),c=$("room-code").value.trim();if(!validName(name)){note("Введи ім’я до 32 символів");return}if(a==="join"&&!validCode(c)){note("Введи шестизначний код");return}room={role:a==="create"?"host":"player",name,code:a==="create"?null:c,secret:random(),id:null};started=false;auth={};pending=null;save();if(room.role==="host")startHost();else startPlayer()}};
  $("back-game").onclick=()=>{if(room?.role==="host")banker();else if(room?.role==="player")wallet();else lobby()};
  try{const x=JSON.parse(localStorage.getItem(key)||"null");if(x?.room&&(validCode(x.room.code)||(x.room.role==="host"&&x.room.code===null))&&validName(x.room.name)&&validToken(x.room.secret)){room=x.room;started=!!x.started;auth=x.auth||{};pending=x.pending||null;if(room.role==="host"){startHost(!!room.id);return}if(room.role==="player"){startPlayer();return}}}catch{}room=null;lobby();
