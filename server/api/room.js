@@ -58,28 +58,29 @@ function createMailEngine(D,E,randomInt,token){
  if(dest!==null){const prop=D.properties.find(q=>q.id===dest),a=p.state.assets[dest];if(prop&&a){property={id:dest,name:prop.name,owner:a.owner,mode,free:!a.owner,mortgaged:a.mortgaged};if(a.owner&&a.owner!==actor&&!a.mortgaged){needsDice=prop.kind==="utility";if(!needsDice)property.rent=E.rent(p.state,dest,7,mode)}}}
  return {dest,mode,salary,jail,hold,chain,transfers,property,needsDice,needsCell:false};
  }
- function view(p,id){const m=p.mail;if(!m)return {counts:{chance:16,chest:16},active:null,held:[],history:[]};const publicLetter=l=>{const out={id:l.id,actor:l.actor,deck:l.deck,cell:l.cell,phase:l.phase,issuedAt:l.issuedAt};if(l.phase!=="sealed"){out.card=catalog[l.card];out.plan=plan(p,l)}return out};return {counts:{chance:m.decks.chance.length,chest:m.decks.chest.length},active:m.active?publicLetter(m.active):null,held:m.held.map(l=>({id:l.id,actor:l.actor,deck:l.deck,card:catalog[l.card]})),history:m.history.slice(0,24)}}
+ function view(p,id){const m=p.mail;if(!m)return {counts:{chance:16,chest:16},active:null,held:[],history:[]};const publicLetter=l=>{const out={id:l.id,actor:l.actor,deck:l.deck,cell:l.cell,phase:l.phase,issuedAt:l.issuedAt};if(l.phase!=="sealed"){out.card=catalog[l.card];out.plan=plan(p,l);out.blocked=l.blocked||null;out.dice=l.dice||null}return out};return {counts:{chance:m.decks.chance.length,chest:m.decks.chest.length},active:m.active?publicLetter(m.active):null,held:m.held.map(l=>({id:l.id,actor:l.actor,deck:l.deck,card:catalog[l.card]})),history:m.history.slice(0,24)}}
  function record(p,title,actor,request){p.state.log.unshift({title,amount:0,at:Date.now(),request,from:null,to:actor})}
+ function autoSettle(p){const m=p.mail,l=m?.active;if(!l||l.phase!=="revealed")return false;const request="mail:"+l.id,hadDice=!!l.dice;
+ const effect=plan(p,l),card=catalog[l.card];if(effect.needsCell)return false;let next=p.state;const moves=[...effect.transfers];
+ if(effect.property?.owner&&effect.property.owner!==l.actor&&!effect.property.mortgaged){
+   let n=effect.property.rent;
+   if(effect.needsDice){if(!l.dice)l.dice=[randomInt(1,7),randomInt(1,7)];n=E.rent(next,effect.dest,l.dice[0]+l.dice[1],effect.mode)}
+   if(n>0)moves.push({from:l.actor,to:effect.property.owner,amount:n})
+ }
+ try{for(const t of moves)next=E.apply(next,{type:"pay",...t,reason:"Лист · "+card.name,request})}catch(e){if(!e.message.startsWith("Недостатньо грошей"))throw e;const message="Недостатньо грошей для виконання листа. Після поповнення або застави ефект виконається автоматично.";const changed=l.blocked!==message;l.blocked=message;return changed||(!hadDice&&!!l.dice)}
+ p.state=next;
+ if(effect.hold)m.held.push({id:l.id,actor:l.actor,deck:l.deck,card:l.card});else m.decks[l.deck].push(l.card);
+ m.history.unshift({id:l.id,actor:l.actor,deck:l.deck,card,at:Date.now(),dest:effect.dest,hold:effect.hold,jail:effect.jail,free:!!effect.property?.free,dice:l.dice||null,transfers:moves});m.history=m.history.slice(0,60);
+ record(p,"Лист виконано · "+card.name,l.actor,request);m.active=null;
+ if(effect.chain)issue(p,l.actor,"chest",33);return true
+ }
+
  function operate(p,id,op,request){
  const m=init(p),host=id===p.host,l=m.active;
  if(op.type==="mailIssue"){check(host,"Лише банкір видає листи",403);issue(p,op.actor,op.deck,op.cell);return}
  if(op.type==="mailReveal"){check(l&&l.id===op.letter,"Листа не знайдено",409);check(l.actor===id,"Лист адресований іншому гравцеві",403);l.phase="revealed";return}
  if(op.type==="mailPosition"){check(host,"Лише банкір уточнює позицію",403);check(l&&l.id===op.letter&&l.phase==="revealed","Спочатку відкрийте лист",409);check(plan(p,l).needsCell,"Позиція вже визначена або не потрібна",409);check(cells[l.deck].includes(op.cell),"Некоректна початкова позиція");l.cell=op.cell;return}
- if(op.type==="mailSettle"){
- check(l&&l.id===op.letter&&l.phase==="revealed","Спочатку відкрийте лист",409);check(host,"Банкір підтверджує виконання",403);
- const effect=plan(p,l),card=catalog[l.card];check(!effect.needsCell,"Уточни початкову позицію фішки");let next=p.state;const moves=[...effect.transfers];
- if(effect.property?.owner&&effect.property.owner!==l.actor&&!effect.property.mortgaged){
-   let n=effect.property.rent;
-   if(effect.needsDice){check(Number.isInteger(op.dice)&&op.dice>=2&&op.dice<=12,"Вкажіть суму двох кубиків");n=E.rent(next,effect.dest,op.dice,effect.mode)}
-   if(n>0)moves.push({from:l.actor,to:effect.property.owner,amount:n})
- }
- for(const t of moves)next=E.apply(next,{type:"pay",...t,reason:"Лист · "+card.name,request});
- p.state=next;
- if(effect.hold)m.held.push({id:l.id,actor:l.actor,deck:l.deck,card:l.card});else m.decks[l.deck].push(l.card);
- m.history.unshift({id:l.id,actor:l.actor,deck:l.deck,card,at:Date.now(),dest:effect.dest,hold:effect.hold,jail:effect.jail,free:!!effect.property?.free,transfers:moves});m.history=m.history.slice(0,60);
- record(p,"Лист виконано · "+card.name,l.actor,request);m.active=null;
- if(effect.chain)issue(p,l.actor,"chest",33);return
- }
+ if(op.type==="mailSettle"){check(host,"Лише банкір",403);check(l&&l.id===op.letter&&l.phase==="revealed","Лист уже виконано або не відкрито",409);return}
  if(op.type==="mailUse"||op.type==="mailTrade"){
  const held=m.held.find(x=>x.id===op.letter);check(held,"Картку не знайдено",409);check(host,"Банкір підтверджує операцію",403);
  if(op.type==="mailUse"){m.held=m.held.filter(x=>x.id!==held.id);m.decks[held.deck].push(held.card);record(p,"Використано картку виходу · "+catalog[held.card].name,held.actor,request)}
@@ -87,7 +88,7 @@ function createMailEngine(D,E,randomInt,token){
  }
  check(false,"Невідома операція");
  }
- return {init,issue,plan,view,operate};
+ return {init,issue,plan,view,operate,autoSettle};
 }
 const Mail=createMailEngine(D,E,randomInt,()=>randomBytes(16).toString("hex"));
 const pool=new Pool({connectionString:process.env.DATABASE_URL,max:3,idleTimeoutMillis:10000});
@@ -103,7 +104,7 @@ res.setHeader("Access-Control-Allow-Methods","POST,OPTIONS,GET");
 res.setHeader("Access-Control-Allow-Headers","Content-Type,Authorization");
 res.setHeader("Cache-Control","no-store");
 if(req.method==="OPTIONS")return res.status(204).end();
-if(req.method==="GET"){try{await pool.query("SELECT 1");return res.status(200).json({service:"monomannheim-server",status:"ok",version:3})}catch{return res.status(503).json({status:"database unavailable"})}}
+if(req.method==="GET"){try{await pool.query("SELECT 1");return res.status(200).json({service:"monomannheim-server",status:"ok",version:4})}catch{return res.status(503).json({status:"database unavailable"})}}
 if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
 try{
  const body=typeof req.body==="string"?JSON.parse(req.body):req.body||{},action=body.action;
@@ -123,6 +124,7 @@ try{
  else if(action==="op"){check(p.started,"Партія ще не почалася",409);check(secret(body.request),"Некоректний ID платежу");const key=id+":"+body.request;if(p.requests[key])return reply(res,row,id);const op=body.op;check(op&&typeof op==="object","Операція відсутня");
  try{if(["mailIssue","mailReveal","mailPosition","mailSettle","mailUse","mailTrade"].includes(op.type)){Mail.operate(p,id,op,key)}else if(id!==p.host){if(op.type==="pay"){check(op.to!==id,"Обери іншого отримувача");p.state=E.apply(p.state,{type:"pay",from:id,to:op.to,amount:op.amount,reason:"Оплата карткою",request:key})}else if(op.type==="build"||op.type==="sell"){check(Number.isInteger(op.id),"Некоректний об’єкт");check(p.state.assets[op.id]?.owner===id,"Це не твоя власність",403);p.state=E.apply(p.state,{type:op.type,id:op.id,actor:id,request:key})}else{check(false,"Операція лише для банкіра",403)}}else{check(["pay","buy","auction","rent","mortgage","redeem","build","sell","trade"].includes(op.type),"Невідома операція");p.state=E.apply(p.state,{...op,request:key})}}catch(e){throw Object.assign(Error(e.message),{status:e.status||400})}p.requests[key]=true;changed=true}
  else if(action==="close"){check(id===p.host,"Лише банкір",403);p.closed=true;changed=true}else check(action==="state"||action==="join","Невідома дія");
+ if(!p.closed&&p.started&&Mail.autoSettle(p))changed=true;
  p.lastSeen=p.lastSeen||{};if(Date.now()-(p.lastSeen[id]||0)>10000||changed){p.lastSeen[id]=Date.now();changed=true}if(!changed)return reply(res,row,id);
  const update=await pool.query("UPDATE rooms SET payload=$1::jsonb,version=version+1,updated_at=now() WHERE code=$2 AND version=$3 RETURNING *",[JSON.stringify(p),body.code,row.version]);if(update.rowCount)return reply(res,update.rows[0],id);
  }throw Object.assign(Error("Сервер зайнятий, повтори операцію"),{status:503});
