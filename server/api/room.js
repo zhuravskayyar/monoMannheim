@@ -2,18 +2,19 @@
 const {Pool}=require("pg");
 const {randomBytes,randomInt,createHash}=require("node:crypto");
 const D=require("../game-data.json");
+const Auction=require("../auction.js");
 function createBankEngine(D){
  const props=D.properties, find=id=>props.find(p=>p.id===Number(id)), group=p=>D.board[p.id].type;
  const fail=m=>{throw Error(m)}, check=(v,m)=>{if(!v)fail(m)}, clone=s=>JSON.parse(JSON.stringify(s));
  const fresh=names=>({version:1,players:names.map((name,i)=>({id:"p"+i,name,money:1500})),assets:Object.fromEntries(props.map(p=>[p.id,{owner:null,level:0,mortgaged:false}])),log:[]});
  const player=(s,id)=>s.players.find(p=>p.id===id);
- const cash=(s,from,to,n)=>{check(Number.isSafeInteger(n)&&n>=0,"Некоректна сума");check(from!==to,"Обери різних учасників");const a=from==="bank"?null:player(s,from),b=to==="bank"?null:player(s,to);check((a||from==="bank")&&(b||to==="bank"),"Гравця не знайдено");if(a){check(a.money>=n,"Недостатньо грошей. Спочатку продай будівлі або оформи заставу.");a.money-=n}if(b){check(Number.isSafeInteger(b.money+n),"Завелика сума");b.money+=n}};
+ const cash=(s,from,to,n)=>{check(Number.isSafeInteger(n)&&n>=0,"Некоректна сума");check(from!==to,"Обери різних учасників");const a=from==="bank"?null:player(s,from),b=to==="bank"?null:player(s,to);check((a||from==="bank")&&(b||to==="bank"),"Гравця не знайдено");check(!a?.bankrupt&&!b?.bankrupt,"Гравець банкрут");if(a){check(a.money>=n,"Недостатньо грошей. Спочатку продай будівлі або оформи заставу.");a.money-=n}if(b){check(Number.isSafeInteger(b.money+n),"Завелика сума");b.money+=n}};
  const family=p=>props.filter(q=>q.kind==="street"&&group(q)===group(p));
  const stock=s=>Object.values(s.assets).reduce((a,x)=>{if(x.level===5)a.hotels--;else a.houses-=x.level;return a},{houses:32,hotels:12});
  const rent=(s,id,dice=7,mode="normal")=>{const p=find(id),a=s.assets[id];if(!p||!a?.owner||a.mortgaged)return 0;if(p.kind==="street")return p.rents[a.level?a.level+1:family(p).every(q=>s.assets[q.id].owner===a.owner)?1:0];const count=props.filter(q=>q.kind===p.kind&&s.assets[q.id].owner===a.owner).length;if(p.kind==="transport")return [25,50,100,200][count-1]*(mode==="double"?2:1);check(Number.isInteger(dice)&&dice>=2&&dice<=12,"Сума кубиків: від 2 до 12");return dice*(mode==="chance"?10:count===2?10:4)};
  function apply(old,op){
  const s=clone(old),p=find(op.id),a=p?s.assets[p.id]:null,actor=player(s,op.actor),name=id=>id==="bank"?"Банк":player(s,id)?.name||"?",own=()=>check(a&&actor&&a.owner===actor.id,"Об'єкт має належати обраному гравцеві"),available=()=>check(p&&a&&!a.owner&&actor,"Вибери вільний об’єкт і гравця");
- let title="",n=0,fee=0;
+ let title="",n=0,fee=0;check(!actor?.bankrupt,"Гравець банкрут");
  switch(op.type){
  case "pay": n=Number(op.amount);check(n>0,"Вкажи суму");cash(s,op.from,op.to,n);title=name(op.from)+" → "+name(op.to)+" · "+(op.reason||"Переказ");break;
  case "buy":case "auction":available();n=op.type==="buy"?p.price:Number(op.amount);check(op.type==="buy"||n>=10,"Початкова ставка 10 €");cash(s,actor.id,"bank",n);a.owner=actor.id;title=actor.name+" · "+(op.type==="buy"?"Купівля":"Аукціон")+" · "+p.name;break;
@@ -42,8 +43,8 @@ function createMailEngine(D,E,randomInt,token){
  const check=(v,m,status=400)=>{if(!v)throw Object.assign(Error(m),{status})};
  function shuffle(ids){const a=[...ids];for(let i=a.length-1;i>0;i--){const j=randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
  function init(p){return p.mail||(p.mail={decks:{chance:shuffle(D.chance.map(c=>c.id)),chest:shuffle(D.chest.map(c=>c.id))},active:null,held:[],history:[]})}
- function issue(p,actor,deck,cell){const m=init(p);check(!m.active,"Спочатку виконайте попередній лист",409);check(Object.hasOwn(cells,deck),"Невідома колода");check(cell==null||cells[deck].includes(cell),"Некоректна початкова позиція");check(p.state.players.some(q=>q.id===actor),"Гравця не знайдено");const card=m.decks[deck].shift();check(card,"У колоді немає карток");m.active={id:token(),actor,deck,cell:cell??null,card,phase:"sealed",issuedAt:Date.now()};return m.active}
- function plan(p,l){const id=l.card,actor=l.actor,others=p.state.players.filter(q=>q.id!==actor),moves={N01:39,N02:0,N03:24,N04:11,N14:5,J12:0};let dest=null,mode="normal",salary=0,jail=false,hold=false,chain=false,transfers=[],property=null,needsDice=false;
+ function issue(p,actor,deck,cell){const m=init(p);check(!m.active,"Спочатку виконайте попередній лист",409);check(Object.hasOwn(cells,deck),"Невідома колода");check(cell==null||cells[deck].includes(cell),"Некоректна початкова позиція");check(p.state.players.some(q=>q.id===actor&&!q.bankrupt),"Гравця не знайдено");const card=m.decks[deck].shift();check(card,"У колоді немає карток");m.active={id:token(),actor,deck,cell:cell??null,card,phase:"sealed",issuedAt:Date.now()};return m.active}
+ function plan(p,l){const id=l.card,actor=l.actor,others=p.state.players.filter(q=>q.id!==actor&&!q.bankrupt),moves={N01:39,N02:0,N03:24,N04:11,N14:5,J12:0};let dest=null,mode="normal",salary=0,jail=false,hold=false,chain=false,transfers=[],property=null,needsDice=false;
  const needsCell=["N03","N04","N05","N06","N07","N10"].includes(id)&&!cells[l.deck].includes(l.cell);
  if(needsCell)return {dest:null,mode,salary,jail,hold,chain,transfers,property,needsDice,needsCell:true,allowedCells:cells[l.deck]};
  const pay=(from,to,n)=>{if(n>0)transfers.push({from,to,amount:n})},bankIn=n=>pay("bank",actor,n),bankOut=n=>pay(actor,"bank",n);
@@ -88,7 +89,7 @@ function createMailEngine(D,E,randomInt,token){
  if(op.type==="mailUse"||op.type==="mailTrade"){
  const held=m.held.find(x=>x.id===op.letter);check(held,"Картку не знайдено",409);check(host,"Банкір підтверджує операцію",403);
  if(op.type==="mailUse"){m.held=m.held.filter(x=>x.id!==held.id);m.decks[held.deck].push(held.card);record(p,"Використано картку виходу · "+catalog[held.card].name,held.actor,request)}
- else{check(op.to!==held.actor&&p.state.players.some(q=>q.id===op.to),"Обери іншого гравця");check(Number.isSafeInteger(op.amount)&&op.amount>=0,"Некоректна ціна");if(op.amount)p.state=E.apply(p.state,{type:"pay",from:op.to,to:held.actor,amount:op.amount,reason:"Обмін картки виходу",request});held.actor=op.to;record(p,"Передано картку виходу",op.to,request)}return
+ else{check(op.to!==held.actor&&p.state.players.some(q=>q.id===op.to&&!q.bankrupt),"Обери іншого гравця");check(Number.isSafeInteger(op.amount)&&op.amount>=0,"Некоректна ціна");if(op.amount)p.state=E.apply(p.state,{type:"pay",from:op.to,to:held.actor,amount:op.amount,reason:"Обмін картки виходу",request});held.actor=op.to;record(p,"Передано картку виходу",op.to,request)}return
  }
  check(false,"Невідома операція");
  }
@@ -111,7 +112,7 @@ res.setHeader("Access-Control-Allow-Methods","POST,OPTIONS,GET");
 res.setHeader("Access-Control-Allow-Headers","Content-Type,Authorization");
 res.setHeader("Cache-Control","no-store");
 if(req.method==="OPTIONS")return res.status(204).end();
-if(req.method==="GET"){try{await pool.query("SELECT 1");return res.status(200).json({service:"monomannheim-server",status:"ok",version:4})}catch{return res.status(503).json({status:"database unavailable"})}}
+if(req.method==="GET"){try{await pool.query("SELECT 1");return res.status(200).json({service:"monomannheim-server",status:"ok",version:5})}catch{return res.status(503).json({status:"database unavailable"})}}
 if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
 try{
  let body;try{body=typeof req.body==="string"?JSON.parse(req.body):req.body}catch{throw Object.assign(Error("Некоректний JSON"),{status:400})}
@@ -152,10 +153,10 @@ try{
  if(action==="begin"){check(id===p.host,"Лише банкір",403);if(p.started)return reply(res,row,id);check(p.state.players.length>=2,"Потрібно 2–6 гравців");p.started=true;p.state.players.forEach(x=>x.money=1500);Mail.init(p);changed=true}
  else if(action==="cardDesign"){check(["graphite","chalk","sage","ocean","berry","quadrate","tram","waves","bloom","studio"].includes(body.design),"Невідомий дизайн");const q=p.state.players.find(q=>q.id===id);check(q,"Гравця не знайдено",403);if(q.design!==body.design){q.design=body.design;changed=true}}
  else if(action==="op"){check(p.started,"Партія ще не почалася",409);check(secret(body.request),"Некоректний ID платежу");const key=id+":"+body.request;if(p.requests[key])return reply(res,row,id);const op=body.op;check(op&&typeof op==="object","Операція відсутня");const playerScope=id!==p.host||body.asPlayer===true;if(playerScope)check(p.state.players.some(q=>q.id===id),"Гравця не знайдено",403);
- try{if(["mailIssue","mailReveal","mailPosition","mailSettle","mailUse","mailTrade"].includes(op.type)){if(body.asPlayer===true)check(op.type==="mailReveal","Операція лише для банкіра",403);Mail.operate(p,id,op,key)}else if(playerScope){if(op.type==="pay"){check(op.to!==id,"Обери іншого отримувача");p.state=E.apply(p.state,{type:"pay",from:id,to:op.to,amount:op.amount,reason:"Оплата карткою",request:key})}else if(op.type==="build"||op.type==="sell"){check(Number.isInteger(op.id),"Некоректний об’єкт");check(p.state.assets[op.id]?.owner===id,"Це не твоя власність",403);p.state=E.apply(p.state,{type:op.type,id:op.id,actor:id,request:key})}else{check(false,"Операція лише для банкіра",403)}}else{check(["pay","buy","auction","rent","mortgage","redeem","build","sell","trade"].includes(op.type),"Невідома операція");p.state=E.apply(p.state,{...op,request:key})}}catch(e){throw Object.assign(Error(e.message),{status:e.status||400})}p.requests[key]=true;changed=true}
+ try{if(["auctionBid","auctionPass"].includes(op.type)){Auction.operate(p,D,id,op)}else {check(!p.state.auction?.active,"Триває аукціон",409);if(playerScope)check(!Auction.blocked(p.state,id),"Гравець банкрут",403);if(["mailIssue","mailReveal","mailPosition","mailSettle","mailUse","mailTrade"].includes(op.type)){if(body.asPlayer===true)check(op.type==="mailReveal","Операція лише для банкіра",403);Mail.operate(p,id,op,key)}else if(playerScope){if(op.type==="pay"){check(op.to!==id,"Обери іншого отримувача");p.state=E.apply(p.state,{type:"pay",from:id,to:op.to,amount:op.amount,reason:"Оплата карткою",request:key})}else if(op.type==="build"||op.type==="sell"){check(Number.isInteger(op.id),"Некоректний об’єкт");check(p.state.assets[op.id]?.owner===id,"Це не твоя власність",403);p.state=E.apply(p.state,{type:op.type,id:op.id,actor:id,request:key})}else{check(false,"Операція лише для банкіра",403)}}else{check(["pay","buy","auction","rent","mortgage","redeem","build","sell","trade"].includes(op.type),"Невідома операція");p.state=E.apply(p.state,{...op,request:key})}}}catch(e){throw Object.assign(Error(e.message),{status:e.status||400})}p.requests[key]=true;changed=true}
  else if(action==="rejoinApprove"||action==="rejoinReject"){check(id===p.host,"Лише банкір",403);const entry=Object.entries(p.rejoins||{}).find(([k,r])=>r.request===body.request);check(entry,"Запит не знайдено",404);const [key,r]=entry;check(Date.now()-r.at<REJOIN_TTL,"Запит прострочено",410);if(r.status==="pending"){check(r.player!==p.host&&p.state.players.some(x=>x.id===r.player),"Гравця не знайдено",409);if(action==="rejoinApprove"){p.auth[key]=r.player;r.status="approved"}else r.status="rejected";changed=true}else check(r.status===(action==="rejoinApprove"?"approved":"rejected"),"Запит уже оброблено",409)}
  else if(action==="close"){check(id===p.host,"Лише банкір",403);p.closed=true;changed=true}else check(action==="state"||action==="join","Невідома дія");
- if(!p.closed&&p.started&&Mail.autoSettle(p))changed=true;
+ if(!p.closed&&p.started){if(Auction.reconcile(p,D))changed=true;if(!p.state.auction?.active&&Mail.autoSettle(p))changed=true;if(Auction.reconcile(p,D))changed=true;}
  p.lastSeen=p.lastSeen||{};if(Date.now()-(p.lastSeen[id]||0)>10000||changed){p.lastSeen[id]=Date.now();changed=true}if(!changed)return reply(res,row,id);
  const update=await pool.query("UPDATE rooms SET payload=$1::jsonb,version=version+1,updated_at=now() WHERE code=$2 AND version=$3 RETURNING *",[JSON.stringify(p),body.code,row.version]);if(update.rowCount)return reply(res,update.rows[0],id);
  }throw Object.assign(Error("Сервер зайнятий, повтори операцію"),{status:503});
