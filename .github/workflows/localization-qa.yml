@@ -1,0 +1,21 @@
+name: Localization QA
+on:
+  push:
+    branches: [i18n-global]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  localization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Run coverage and browser tests
+        run: MM_BROWSER=1 node --test tests/i18n.test.mjs
