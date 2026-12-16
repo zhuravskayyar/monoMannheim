@@ -111,13 +111,22 @@ if(req.method==="OPTIONS")return res.status(204).end();
 if(req.method==="GET"){try{await pool.query("SELECT 1");return res.status(200).json({service:"monomannheim-server",status:"ok",version:4})}catch{return res.status(503).json({status:"database unavailable"})}}
 if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
 try{
- const body=typeof req.body==="string"?JSON.parse(req.body):req.body||{},action=body.action;
+ let body;try{body=typeof req.body==="string"?JSON.parse(req.body):req.body}catch{throw Object.assign(Error("Некоректний JSON"),{status:400})}
+ check(body&&typeof body==="object"&&!Array.isArray(body),"Некоректний запит");const action=body.action;
  check(JSON.stringify(body).length<12000,"Запит завеликий",413);check(secret(body.secret),"Недійсний ключ сесії",401);const h=hash(body.secret);
  if(action==="create"){
  check(nameOK(body.name),"Некоректне ім’я");const name=body.name.trim();
- const existing=await pool.query("SELECT * FROM rooms WHERE payload->'auth' ? $1 AND payload->>'host'=(payload->'auth'->>$1) AND COALESCE(payload->>'closed','false')='false' ORDER BY updated_at DESC LIMIT 1",[h]);if(existing.rowCount)return reply(res,existing.rows[0],existing.rows[0].payload.host);
- for(let i=0;i<8;i++){const code=String(randomInt(100000,1000000)),id=token(),state=E.fresh([name]);state.players[0].id=id;state.players[0].money=0;const payload={host:id,auth:{[h]:id},started:false,state,requests:{},lastSeen:{[id]:Date.now()}};const q=await pool.query("INSERT INTO rooms(code,payload) VALUES ($1,$2::jsonb) ON CONFLICT DO NOTHING RETURNING *",[code,JSON.stringify(payload)]);if(q.rowCount)return reply(res,q.rows[0],id)}
- throw Object.assign(Error("Не вдалося створити кімнату"),{status:503})}
+ // Serialize create/retry for the same host key across all server instances.
+ const client=await pool.connect();
+ try{
+ await client.query("BEGIN");
+ await client.query("SELECT pg_advisory_xact_lock(hashtext($1)::bigint)",[h]);
+ const existing=await client.query("SELECT * FROM rooms WHERE payload->'auth' ? $1 AND payload->>'host'=(payload->'auth'->>$1) AND COALESCE(payload->>'closed','false')='false' ORDER BY updated_at DESC LIMIT 1",[h]);
+ if(existing.rowCount){await client.query("COMMIT");return reply(res,existing.rows[0],existing.rows[0].payload.host)}
+ for(let i=0;i<8;i++){const code=String(randomInt(100000,1000000)),id=token(),state=E.fresh([name]);state.players[0].id=id;state.players[0].money=0;const payload={host:id,auth:{[h]:id},started:false,state,requests:{},lastSeen:{[id]:Date.now()}};const q=await client.query("INSERT INTO rooms(code,payload) VALUES ($1,$2::jsonb) ON CONFLICT DO NOTHING RETURNING *",[code,JSON.stringify(payload)]);if(q.rowCount){await client.query("COMMIT");return reply(res,q.rows[0],id)}}
+ throw Object.assign(Error("Не вдалося створити кімнату"),{status:503})
+ }catch(e){try{await client.query("ROLLBACK")}catch{}throw e}finally{client.release()}
+ }
  check(typeof body.code==="string"&&/^\d{6}$/.test(body.code),"Некоректний код");
  for(let attempt=0;attempt<12;attempt++){
  const q=await pool.query("SELECT * FROM rooms WHERE code=$1",[body.code]);check(q.rowCount,"Кімнату не знайдено",404);
