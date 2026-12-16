@@ -101,7 +101,10 @@ const hash=t=>createHash("sha256").update(t).digest("hex");
 const check=(x,m,status=400)=>{if(!x)throw Object.assign(Error(m),{status})};
 const secret=t=>typeof t==="string"&&/^[a-f0-9]{32}$/.test(t);
 const nameOK=n=>typeof n==="string"&&n.trim().length>0&&n.trim().length<=32;
-const reply=(res,row,id)=>res.status(200).json({code:row.code,version:Number(row.version),id,started:row.payload.started,closed:!!row.payload.closed,state:row.payload.state,mail:Mail.view(row.payload,id),online:row.payload.state.players.filter(p=>Date.now()-(row.payload.lastSeen?.[p.id]||0)<30000).map(p=>p.id)});
+const normalizedName=n=>n.trim().normalize("NFC").toLowerCase();
+const REJOIN_TTL=10*60*1000;
+const rejoinList=p=>Object.values(p.rejoins||{}).filter(r=>r.status==="pending"&&Date.now()-r.at<REJOIN_TTL).map(r=>({request:r.request,name:p.state.players.find(x=>x.id===r.player)?.name||"",at:r.at}));
+const reply=(res,row,id)=>res.status(200).json({code:row.code,version:Number(row.version),id,started:row.payload.started,closed:!!row.payload.closed,state:row.payload.state,mail:Mail.view(row.payload,id),rejoins:id===row.payload.host?rejoinList(row.payload):[],online:row.payload.state.players.filter(p=>Date.now()-(row.payload.lastSeen?.[p.id]||0)<30000).map(p=>p.id)});
 module.exports=async(req,res)=>{
 res.setHeader("Access-Control-Allow-Origin","https://zhuravskayyar.github.io");
 res.setHeader("Access-Control-Allow-Methods","POST,OPTIONS,GET");
@@ -131,11 +134,25 @@ try{
  for(let attempt=0;attempt<12;attempt++){
  const q=await pool.query("SELECT * FROM rooms WHERE code=$1",[body.code]);check(q.rowCount,"Кімнату не знайдено",404);
  const row=q.rows[0],p=row.payload;let id=p.auth[h],changed=false;check(!p.closed,"Кімнату закрито",410);
- if(action==="join"&&!id){check(!p.started,"Партія вже почалася",409);check(nameOK(body.name),"Некоректне ім’я");const name=body.name.trim();check(p.state.players.length<6,"Кімната заповнена",409);check(!p.state.players.some(x=>x.name.toLowerCase()===name.toLowerCase()),"Ім’я зайняте",409);id=token();p.auth[h]=id;p.state.players.push({id,name,money:0});changed=true}
+ if(action==="join"&&!id){
+ check(nameOK(body.name),"Некоректне ім’я");const name=body.name.trim(),existing=p.state.players.find(x=>normalizedName(x.name)===normalizedName(name));
+ if(existing){
+ check(existing.id!==p.host,"Банкір входить зі свого збереженого браузера",403);
+ p.rejoins=p.rejoins||{};let r=p.rejoins[h];
+ if(r&&Date.now()-r.at<REJOIN_TTL){check(r.player===existing.id,"Запит уже подано для іншого гравця",409);check(r.status!=="rejected","Банкір відхилив запит",403);if(r.status==="pending")return res.status(202).json({rejoinPending:true,code:row.code,name:existing.name})}
+ for(const [k,v] of Object.entries(p.rejoins))if(Date.now()-v.at>=REJOIN_TTL)delete p.rejoins[k];
+ check(Object.keys(p.rejoins).length<24,"Забагато запитів. Спробуй пізніше",429);
+ p.rejoins[h]={request:token(),player:existing.id,at:Date.now(),status:"pending"};
+ const update=await pool.query("UPDATE rooms SET payload=$1::jsonb,version=version+1,updated_at=now() WHERE code=$2 AND version=$3 RETURNING *",[JSON.stringify(p),body.code,row.version]);
+ if(update.rowCount)return res.status(202).json({rejoinPending:true,code:row.code,name:existing.name});continue;
+ }
+ check(!p.started,"Партія вже почалася. Введи ім’я наявного гравця.",409);check(p.state.players.length<6,"Кімната заповнена",409);id=token();p.auth[h]=id;p.state.players.push({id,name,money:0});changed=true
+ }
  check(id,"Немає доступу до кімнати",403);
  if(action==="begin"){check(id===p.host,"Лише банкір",403);if(p.started)return reply(res,row,id);check(p.state.players.length>=2,"Потрібно 2–6 гравців");p.started=true;p.state.players.forEach(x=>x.money=1500);Mail.init(p);changed=true}
  else if(action==="op"){check(p.started,"Партія ще не почалася",409);check(secret(body.request),"Некоректний ID платежу");const key=id+":"+body.request;if(p.requests[key])return reply(res,row,id);const op=body.op;check(op&&typeof op==="object","Операція відсутня");
  try{if(["mailIssue","mailReveal","mailPosition","mailSettle","mailUse","mailTrade"].includes(op.type)){Mail.operate(p,id,op,key)}else if(id!==p.host){if(op.type==="pay"){check(op.to!==id,"Обери іншого отримувача");p.state=E.apply(p.state,{type:"pay",from:id,to:op.to,amount:op.amount,reason:"Оплата карткою",request:key})}else if(op.type==="build"||op.type==="sell"){check(Number.isInteger(op.id),"Некоректний об’єкт");check(p.state.assets[op.id]?.owner===id,"Це не твоя власність",403);p.state=E.apply(p.state,{type:op.type,id:op.id,actor:id,request:key})}else{check(false,"Операція лише для банкіра",403)}}else{check(["pay","buy","auction","rent","mortgage","redeem","build","sell","trade"].includes(op.type),"Невідома операція");p.state=E.apply(p.state,{...op,request:key})}}catch(e){throw Object.assign(Error(e.message),{status:e.status||400})}p.requests[key]=true;changed=true}
+ else if(action==="rejoinApprove"||action==="rejoinReject"){check(id===p.host,"Лише банкір",403);const entry=Object.entries(p.rejoins||{}).find(([k,r])=>r.request===body.request);check(entry,"Запит не знайдено",404);const [key,r]=entry;check(Date.now()-r.at<REJOIN_TTL,"Запит прострочено",410);if(r.status==="pending"){check(r.player!==p.host&&p.state.players.some(x=>x.id===r.player),"Гравця не знайдено",409);if(action==="rejoinApprove"){p.auth[key]=r.player;r.status="approved"}else r.status="rejected";changed=true}else check(r.status===(action==="rejoinApprove"?"approved":"rejected"),"Запит уже оброблено",409)}
  else if(action==="close"){check(id===p.host,"Лише банкір",403);p.closed=true;changed=true}else check(action==="state"||action==="join","Невідома дія");
  if(!p.closed&&p.started&&Mail.autoSettle(p))changed=true;
  p.lastSeen=p.lastSeen||{};if(Date.now()-(p.lastSeen[id]||0)>10000||changed){p.lastSeen[id]=Date.now();changed=true}if(!changed)return reply(res,row,id);
