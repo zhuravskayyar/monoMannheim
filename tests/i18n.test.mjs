@@ -39,22 +39,34 @@ if(process.env.MM_BROWSER==='1'){
    const page=await context.newPage(),errors=[];
    page.on('pageerror',err=>errors.push(err.message));
    await page.goto('http://127.0.0.1:'+server.address().port);
-   await page.locator('#mm-language-select').waitFor();
+   await page.locator('#mm-language [data-mm-lang="de"]').waitFor();
    assert.equal(await page.locator('html').getAttribute('lang'),'de');
+   const bar=page.locator('#mm-language');
+   assert.equal(await bar.locator('button').count(),5);
+   const initial=await bar.boundingBox();
+   assert.ok(initial&&initial.width<=390);
+   const flagOrder=await bar.locator('button').evaluateAll(bs=>bs.map(b=>b.dataset.mmLang));
+   assert.deepEqual(flagOrder,['uk','de','en','tr','ar']);
    await page.locator('#room-name').fill('Testspieler');
    await page.locator('#room-code').fill('123456');
    for(const [lang,expected,dir] of [['de','Raum erstellen','ltr'],['en','Create room','ltr'],['tr','Oda oluştur','ltr'],['ar','إنشاء غرفة','rtl'],['uk','Створити кімнату','ltr']]){
-    await page.locator('#mm-language-select').selectOption(lang);
+    await page.locator('#mm-language [data-mm-lang="'+lang+'"]').click();
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
     assert.equal(await page.locator('html').getAttribute('dir'),dir);
+    const pos=await bar.boundingBox(),panel=await page.locator('#room-panel').boundingBox();
+    assert.ok(pos&&panel&&pos.y+pos.height<=panel.y+1,'language bar must reserve space');
+    assert.ok(Math.abs(pos.x-initial.x)<1&&Math.abs(pos.y-initial.y)<1,'language bar must not shift in RTL');
+    assert.equal(await bar.locator('[aria-pressed="true"]').getAttribute('data-mm-lang'),lang);
+    for(const button of await bar.locator('button').all()){const b=await button.boundingBox();assert.ok(b&&b.width>=44&&b.height>=44);}
+
     assert.ok((await page.locator('[data-room="create"]').innerText()).includes(expected),lang);
     assert.equal(await page.locator('#room-name').inputValue(),'Testspieler');
     assert.equal(await page.locator('#room-code').inputValue(),'123456');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'horizontal overflow '+lang);
    }
-   await page.locator('#mm-language-select').selectOption('ar');
+   await page.locator('#mm-language [data-mm-lang="ar"]').click();
    await page.reload();
-   await page.locator('#mm-language-select').waitFor();
+   await page.locator('#mm-language [data-mm-lang="de"]').waitFor();
    assert.equal(await page.locator('html').getAttribute('lang'),'ar');
    assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
    assert.deepEqual(errors,[]);
@@ -78,7 +90,7 @@ if(process.env.MM_BROWSER==='1'){
    const page=await browser.newPage({locale:'de-DE',viewport:{width:320,height:700}});
    const errors=[];page.on('pageerror',err=>errors.push(err.message));
    await page.goto('http://127.0.0.1:'+server.address().port);
-   await page.locator('#mm-language-select').waitFor();
+   await page.locator('#mm-language [data-mm-lang="de"]').waitFor();
    const cases=[['de','Jobcenter','Deutsche Abenteuer'],['en','Jobcenter','German adventures'],['tr','Jobcenter','Almanya maceraları'],['ar','مكتب العمل','مغامرات ألمانيا'],['uk','Джобцентр','Німецькі пригоди']];
    for(const name of ['Ярослав','Банк','أحمد']){
     for(const deck of ['chest','chance']){
@@ -130,8 +142,15 @@ if(process.env.MM_BROWSER==='1'){
     if(role==='player')await page.locator('#room-code').fill('123456');
     await page.locator('[data-room="'+(role==='host'?'create':'join')+'"]').click();
     await page.locator(role==='host'?'.bt-shell':'.wallet-shell').waitFor();
+    for(const width of [320,390,430]){
+     await page.setViewportSize({width,height:844});
+     const bar=page.locator('#mm-language'),panel=page.locator('#room-panel');
+     const b=await bar.boundingBox(),p=await panel.boundingBox();
+     assert.ok(b&&p&&b.x>=0&&b.x+b.width<=width&&b.y+b.height<=p.y+1,'language strip must fit '+role+' at '+width);
+    }
+    await page.setViewportSize({width:390,height:844});
     for(const l of langs){
-     await page.evaluate(l=>window.mmLocale.set(l),l);
+     await page.locator('#mm-language [data-mm-lang="'+l+'"]').click();
      const translated=await page.evaluate(({source,names,properties})=>window.mmLedger(source,names,properties),{source:log[0].title,names,properties:data.properties});
      assert.equal(translated,'Ярослав · '+tr('Купівля',l)+' · '+tr('Шенау',l));
      assert.equal(await page.evaluate(()=>window.mmT('16 карток у колоді')),tr('{n} карток у колоді',l).replace('{n}','16') === '{n} карток у колоді'?'16 карток у колоді':tr('{n} карток у колоді',l).replace('{n}','16'));
