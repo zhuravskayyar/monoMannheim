@@ -184,3 +184,76 @@ if(process.env.MM_BROWSER==='1'){
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
  });
 }
+
+async function verifyBankerModes(source,gameData,crypto,assert){
+ const {randomBytes,randomInt,createHash}=crypto;
+ const rooms=new Map();const clone=x=>JSON.parse(JSON.stringify(x));
+ class Pool {
+  async connect(){return this} release(){}
+  async query(sql,args=[]){
+   if(sql.startsWith('SELECT * FROM rooms WHERE payload')){const [key]=args;const rows=[...rooms.values()].filter(r=>r.payload.auth[key]===r.payload.host&&!r.payload.closed).map(clone);return {rows,rowCount:rows.length}}
+   if(sql.startsWith('INSERT INTO rooms')){const [code,payload]=args;if(rooms.has(code))return {rowCount:0,rows:[]};const r={code,version:1,payload:JSON.parse(payload)};rooms.set(code,r);return {rowCount:1,rows:[clone(r)]}}
+   if(sql.startsWith('SELECT * FROM rooms WHERE code')){const r=rooms.get(args[0]);return {rowCount:r?1:0,rows:r?[clone(r)]:[]}}
+   if(sql.startsWith('UPDATE rooms')){const [payload,code,version]=args,r=rooms.get(code);if(!r||r.version!==version)return {rowCount:0,rows:[]};r.payload=JSON.parse(payload);r.version++;return {rowCount:1,rows:[clone(r)]}}
+   return {rowCount:0,rows:[]}
+  }
+ }
+ const module={exports:{}};
+ new Function('require','module','process',source)(name=>name==='pg'?{Pool}:name==='node:crypto'?crypto:gameData,module,{env:{}});
+ const keys=Array.from({length:10},()=>randomBytes(16).toString('hex'));
+ async function call(secret,action,extra={}){let status,result;const res={setHeader(){},status(s){status=s;return this},json(x){result=x;return this}};await module.exports({method:'POST',body:{secret,action,...extra}},res);return {status,...result}}
+ const std=await call(keys[0],'create',{name:'Host'});
+ assert.equal(std.bankerMode,'standard');assert.equal(std.state.players.length,1);assert.equal(std.state.players[0].id,std.id);
+ const j=await call(keys[1],'join',{code:std.code,name:'Player'});
+ assert.equal(j.status,200);const start=await call(keys[0],'begin',{code:std.code});assert.equal(start.state.players.length,2);assert.ok(start.state.players.every(p=>p.money===1500));
+ const request=randomBytes(16).toString('hex'),op={type:'pay',to:j.id,amount:50,from:'bank'};
+ const pay=await call(keys[0],'op',{code:std.code,asPlayer:true,request,op});
+ assert.equal(pay.status,200);assert.equal(pay.state.players.find(p=>p.id===std.id).money,1450);assert.equal(pay.state.players.find(p=>p.id===j.id).money,1550);
+ const retry=await call(keys[0],'op',{code:std.code,asPlayer:true,request,op});assert.equal(retry.state.players[0].money,1450);
+ const denied=await call(keys[0],'op',{code:std.code,asPlayer:true,request:randomBytes(16).toString('hex'),op:{type:'buy',actor:j.id,id:1}});assert.equal(denied.status,403);
+ const bank=await call(keys[2],'create',{name:'Banker',bankerMode:'banker-only'});assert.equal(bank.bankerMode,'banker-only');assert.equal(bank.state.players.length,0);
+ assert.equal((await call(keys[2],'begin',{code:bank.code})).status,400);
+ for(let i=3;i<9;i++)assert.equal((await call(keys[i],'join',{code:bank.code,name:'Player '+i})).status,200);
+ assert.equal((await call(keys[9],'join',{code:bank.code,name:'Extra'})).status,409);
+ const begun=await call(keys[2],'begin',{code:bank.code});assert.equal(begun.state.players.length,6);assert.ok(begun.state.players.every(p=>p.money===1500));assert.ok(begun.state.players.every(p=>p.id!==bank.id));
+ assert.equal((await call(keys[2],'cardDesign',{code:bank.code,design:'graphite'})).status,403);
+ assert.equal((await call(keys[2],'op',{code:bank.code,asPlayer:true,request:randomBytes(16).toString('hex'),op:{type:'pay',to:begun.state.players[0].id,amount:50}})).status,403);
+ const admin=await call(keys[2],'op',{code:bank.code,request:randomBytes(16).toString('hex'),op:{type:'pay',from:'bank',to:begun.state.players[0].id,amount:200}});assert.equal(admin.state.players[0].money,1700);
+ const resume=await call(keys[2],'state',{code:bank.code});assert.equal(resume.bankerMode,'banker-only');assert.equal(resume.state.players.length,6);
+}
+
+test('banker modes and player-scoped room operations',async()=>verifyBankerModes(readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8'),JSON.parse(readFileSync(new URL('../server/game-data.json',import.meta.url),'utf8')),await import('node:crypto'),assert));
+if(process.env.MM_BROWSER==='1'){
+ test('Chromium: standard host switches to the same wallet; banker-only host has no wallet',async()=>{
+  const {chromium}=await import('playwright');
+  const server=createServer((req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end(html)});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  let browser;
+  try{
+   browser=await chromium.launch({headless:true});
+   for(const bankerMode of ['standard','banker-only']){
+    const page=await browser.newPage({locale:'en-US',viewport:{width:320,height:700}});
+    const errors=[];page.on('pageerror',err=>errors.push(err.message));
+    const host={id:'host',name:'Host',money:1500},players=[...(bankerMode==='standard'?[host]:[]),{id:'p1',name:'One',money:1500},{id:'p2',name:'Two',money:1500}];
+    const state={version:1,players,assets:Object.fromEntries(data.properties.map(p=>[p.id,{owner:null,level:0,mortgaged:false}])),log:[]},mail={active:null,held:[],history:[],counts:{chance:16,chest:16}};
+    let creates=0;
+    await page.route('**/api/room',async route=>{
+     const body=route.request().postDataJSON();if(body.action==='create'){creates++;assert.equal(body.bankerMode,bankerMode)}
+     await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({id:'host',code:'123456',version:1,bankerMode,started:true,online:players.map(p=>p.id),rejoins:[],state,mail})});
+    });
+    await page.goto('http://127.0.0.1:'+server.address().port);
+    await page.locator('#room-name').fill('Host');
+    assert.equal(await page.locator('input[name="mm-banker-mode"][value="standard"]').isChecked(),true);
+    await page.locator('input[name="mm-banker-mode"][value="'+bankerMode+'"]').check();
+    await page.locator('[data-room="create"]').click();await page.locator('.bt-shell').waitFor();
+    if(bankerMode==='standard'){
+     await page.locator('[data-room="show-wallet"]').click();await page.locator('.wallet-shell').waitFor();
+     assert.equal(await page.locator('.wallet-top h2').innerText(),'Host');
+     await page.reload();await page.locator('.wallet-shell').waitFor();
+     await page.locator('[data-room="show-bank"]').click();await page.locator('.bt-shell').waitFor();
+    }else{assert.equal(await page.locator('[data-room="show-wallet"]').count(),0);assert.equal(await page.locator('.room-members>span').count(),2)}
+    assert.equal(creates,1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.deepEqual(errors,[]);await page.close();
+   }
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
+ });
+}

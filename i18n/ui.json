@@ -3184,5 +3184,41 @@
     "en": "Mannheim board: No appointments available",
     "tr": "Mannheim oyun tahtası: Randevu yok",
     "ar": "لوحة مانهايم: لا مواعيد متاحة"
+  },
+  "Режим банкіра": {
+    "de": "Bankiermodus",
+    "en": "Banker mode",
+    "tr": "Bankacı modu",
+    "ar": "وضع المصرفي"
+  },
+  "Стандартний": {
+    "de": "Standard",
+    "en": "Standard",
+    "tr": "Standart",
+    "ar": "قياسي"
+  },
+  "Банкір також грає": {
+    "de": "Bankier spielt mit",
+    "en": "Banker also plays",
+    "tr": "Bankacı da oynar",
+    "ar": "المصرفي يشارك كلاعب"
+  },
+  "Веде гру без власного рахунку": {
+    "de": "Leitet das Spiel ohne eigenes Konto",
+    "en": "Runs the game without a personal account",
+    "tr": "Kendi hesabı olmadan oyunu yönetir",
+    "ar": "يدير اللعبة دون حساب شخصي"
+  },
+  "Мій гаманець": {
+    "de": "Mein Wallet",
+    "en": "My wallet",
+    "tr": "Cüzdanım",
+    "ar": "محفظتي"
+  },
+  "Некоректний режим банкіра": {
+    "de": "Ungültiger Bankiermodus",
+    "en": "Invalid banker mode",
+    "tr": "Geçersiz bankacı modu",
+    "ar": "وضع المصرفي غير صالح"
   }
 }
