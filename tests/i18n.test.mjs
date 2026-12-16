@@ -103,3 +103,65 @@ if(process.env.MM_BROWSER==='1'){
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
  });
 }
+
+if(process.env.MM_BROWSER==='1'){
+ test('Chromium: mixed labels, localized ledger, player and banker screens across five locales',async()=>{
+  const {chromium}=await import('playwright');
+  const server=createServer((req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end(html)});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  let browser;
+  try{
+   browser=await chromium.launch({headless:true});
+   const names=['Ярослав','Банк','أحمد'];
+   const players=names.map((name,i)=>({name,id:'p'+i,money:1500,design:'graphite'}));
+   const assets=Object.fromEntries(data.properties.map(p=>[p.id,{owner:[1,3].includes(p.id)?'p0':null,level:0,mortgaged:false}]));
+   const log=[{title:'Ярослав · Купівля · Шенау',amount:60,at:1,from:'p0',to:'bank'},{title:'Банк → Ярослав · Переказ',amount:50,at:2,from:'p1',to:'p0'},{title:'Застава · Шенау',amount:30,at:3,from:'bank',to:'p0'}];
+   const state={version:1,players,assets,log},mail={active:null,held:[],history:[],counts:{chance:16,chest:16}};
+   const langs=['de','en','tr','ar','uk'];
+   const tr=(key,l)=>l==='uk'?key:dict[key][langs.indexOf(l)];
+   for(const role of ['host','player']){
+    const page=await browser.newPage({locale:'de-DE',viewport:{width:390,height:844}});
+    const errors=[];page.on('pageerror',err=>errors.push(err.message));
+    await page.route('**/api/room',async route=>{
+     await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({id:'p0',code:'123456',version:1,started:true,online:players.map(p=>p.id),rejoins:[],state,mail})});
+    });
+    await page.goto('http://127.0.0.1:'+server.address().port);
+    await page.locator('#room-name').fill(names[0]);
+    if(role==='player')await page.locator('#room-code').fill('123456');
+    await page.locator('[data-room="'+(role==='host'?'create':'join')+'"]').click();
+    await page.locator(role==='host'?'.bt-shell':'.wallet-shell').waitFor();
+    for(const l of langs){
+     await page.evaluate(l=>window.mmLocale.set(l),l);
+     const translated=await page.evaluate(({source,names,properties})=>window.mmLedger(source,names,properties),{source:log[0].title,names,properties:data.properties});
+     assert.equal(translated,'Ярослав · '+tr('Купівля',l)+' · '+tr('Шенау',l));
+     assert.equal(await page.evaluate(()=>window.mmT('16 карток у колоді')),tr('{n} карток у колоді',l).replace('{n}','16') === '{n} карток у колоді'?'16 карток у колоді':tr('{n} карток у колоді',l).replace('{n}','16'));
+     assert.equal(await page.evaluate(()=>window.mmT('Застава · Шенау')),tr('Застава',l)+' · '+tr('Шенау',l));
+     assert.equal(await page.evaluate(()=>window.mmT('Монополія · 2/2')),tr('Монополія',l)+' · 2/2');
+     if(role==='host'){
+      await page.locator('[data-bt-tab="property"]').click();
+      assert.ok((await page.locator('.bt-proplist').innerText()).includes(tr('Шенау',l)));
+      await page.locator('[data-bt-tab="history"]').click();
+      assert.ok((await page.locator('.bt-ledger').innerText()).includes(translated));
+      await page.locator('[data-bt-tab="mail"]').click();
+      assert.ok((await page.locator('.mm-decks').innerText()).includes(tr('Джобцентр',l)));
+     }else{
+      await page.locator('[data-wallet-tab="assets"]').click();
+      assert.ok((await page.locator('[data-wallet-view="assets"]').innerText()).includes(tr('Монополія',l)));
+      await page.locator('[data-room="deed"][data-deed-id="1"]').click();
+      assert.equal(await page.locator('#uc-deed-dialog h2').innerText(),tr('Шенау',l));
+      await page.locator('#uc-deed-close').click();
+      await page.locator('[data-wallet-tab="history"]').click();
+      assert.ok((await page.locator('[data-wallet-view="history"]').innerText()).includes(translated));
+      await page.locator('[data-wallet-tab="players"]').click();
+      assert.ok((await page.locator('[data-wallet-view="players"]').innerText()).includes('Банк'));
+      await page.locator('[data-room="pay"][data-target="p1"]').click();
+      assert.equal(await page.locator('.uc-pay-route b').nth(1).innerText(),'Банк');
+      await page.locator('#pay-close').click();
+     }
+    }
+    assert.deepEqual(errors,[]);
+    await page.close();
+   }
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
+ });
+}
