@@ -62,5 +62,8 @@ function operate(p,D,id,op,now=Date.now()){
  check(n<=player.money,"Недостатньо грошей",400);a.bid=n;a.leader=id}
  advance(s,D,now);if(!b.active)startNext(s,D,now);
 }
+function open(p,D,property,now=Date.now()){
+ const s=p.state,b=book(s),asset=s.assets[property];check(Number.isInteger(property)&&D.properties.some(d=>d.id===property)&&asset&&!asset.owner,"Об’єкт уже має власника",400);check(!b.active&&!b.queue.length,"Триває аукціон");b.queue.push({property,debtor:null});startNext(s,D,now);
+}
 function blocked(s,id){return id!=="bank"&&s.players.some(p=>p.id===id&&p.bankrupt)}
-module.exports={reconcile,operate,blocked,TURN_MS,MIN_BID};
+module.exports={reconcile,operate,open,blocked,TURN_MS,MIN_BID};
