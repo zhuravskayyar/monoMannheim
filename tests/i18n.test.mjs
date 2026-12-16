@@ -61,3 +61,45 @@ if(process.env.MM_BROWSER==='1'){
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
  });
 }
+
+if(process.env.MM_BROWSER==='1'){
+ test('Chromium: sent mail receipt localizes both decks without translating player names',async()=>{
+  const {chromium}=await import('playwright');
+  const sent=html.match(/function sentMarkup\(\)\{[^\n]+\}/)[0];
+  const title=html.match(/const mailTitle=d=>[^;]+;/)[0];
+  const fixture=(name,deck)=>new Script(title+'\n'+sent+'\nsentMarkup()').runInNewContext({
+   mailReceipt:{name,deck},mailPlane:()=>'',esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  });
+  const server=createServer((req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end(html)});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  let browser;
+  try{
+   browser=await chromium.launch({headless:true});
+   const page=await browser.newPage({locale:'de-DE',viewport:{width:320,height:700}});
+   const errors=[];page.on('pageerror',err=>errors.push(err.message));
+   await page.goto('http://127.0.0.1:'+server.address().port);
+   await page.locator('#mm-language-select').waitFor();
+   const cases=[['de','Jobcenter','Deutsche Abenteuer'],['en','Jobcenter','German adventures'],['tr','Jobcenter','Almanya maceraları'],['ar','مكتب العمل','مغامرات ألمانيا'],['uk','Джобцентр','Німецькі пригоди']];
+   for(const name of ['Ярослав','Банк','أحمد']){
+    for(const deck of ['chest','chance']){
+     await page.evaluate(markup=>{
+      let dialog=document.getElementById('qa-mail');
+      if(!dialog){dialog=document.createElement('dialog');dialog.id='qa-mail';dialog.style.cssText='width:calc(100% - 24px);max-width:380px;padding:18px';document.body.append(dialog)}
+      dialog.innerHTML=markup;
+      if(!dialog.open)dialog.show();
+     },fixture(name,deck));
+     for(const [lang,chest,chance] of cases){
+      await page.evaluate(lang=>window.mmLocale.set(lang),lang);
+      assert.equal(await page.locator('#qa-mail .mm-sent-deck').innerText(),deck==='chest'?chest:chance,lang+' '+deck);
+      assert.equal(await page.locator('#qa-mail .mm-sent-recipient').innerText(),name);
+      const expected=lang==='uk'?'Лист надіслано':dict['Лист надіслано'][['de','en','tr','ar'].indexOf(lang)];
+      assert.equal(await page.locator('#qa-mail h2').innerText(),expected);
+      const a=await page.locator('#qa-mail [data-mm="active"]').boundingBox(),b=await page.locator('#qa-mail [data-mm="close"]').boundingBox();
+      assert.ok(a&&b&&b.y>=a.y+a.height,'buttons must not overlap');
+     }
+    }
+   }
+   assert.deepEqual(errors,[]);
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
+ });
+}
