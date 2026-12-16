@@ -18,4 +18,4 @@ jobs:
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
       - name: Run coverage and browser tests
-        run: MM_BROWSER=1 node --test tests/i18n.test.mjs
+        run: MM_BROWSER=1 node --test tests/*.test.mjs
