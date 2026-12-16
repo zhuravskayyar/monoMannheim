@@ -1,0 +1,3188 @@
+{
+  "Банк": {
+    "de": "Bank",
+    "en": "Bank",
+    "tr": "Banka",
+    "ar": "البنك"
+  },
+  "ІГРОВИЙ БАНК": {
+    "de": "SPIELBANK",
+    "en": "GAME BANK",
+    "tr": "OYUN BANKASI",
+    "ar": "بنك اللعبة"
+  },
+  "Мангайм": {
+    "de": "Mannheim",
+    "en": "Mannheim",
+    "tr": "Mannheim",
+    "ar": "مانهايم"
+  },
+  "МАНГАЙМ": {
+    "de": "MANNHEIM",
+    "en": "MANNHEIM",
+    "tr": "MANNHEIM",
+    "ar": "مانهايم"
+  },
+  "Термінів немає": {
+    "de": "Keine Termine frei",
+    "en": "No appointments available",
+    "tr": "Randevu yok",
+    "ar": "لا مواعيد متاحة"
+  },
+  "ТЕРМІНІВ НЕМАЄ": {
+    "de": "KEINE TERMINE FREI",
+    "en": "NO APPOINTMENTS",
+    "tr": "RANDEVU YOK",
+    "ar": "لا مواعيد متاحة"
+  },
+  "Мангайм: термінів немає": {
+    "de": "Mannheim: Keine Termine frei",
+    "en": "Mannheim: No appointments available",
+    "tr": "Mannheim: Randevu yok",
+    "ar": "مانهايم: لا مواعيد متاحة"
+  },
+  "Мангайм — термінів немає | банк і друкарня": {
+    "de": "Mannheim – Keine Termine frei | Bank und Druckvorlagen",
+    "en": "Mannheim – No appointments available | Bank and printables",
+    "tr": "Mannheim – Randevu yok | Banka ve baskı",
+    "ar": "مانهايم – لا مواعيد متاحة | البنك والطباعة"
+  },
+  "Quadratestadt / настільна гра / банк та друкарня": {
+    "de": "Quadratestadt / Brettspiel / Bank und Druckvorlagen",
+    "en": "City of squares / board game / bank and printables",
+    "tr": "Kareler şehri / kutu oyunu / banka ve baskı",
+    "ar": "مدينة المربعات / لعبة لوحية / البنك والطباعة"
+  },
+  "40 клітинок · 60 карток · класичний баланс · українською": {
+    "de": "40 Felder · 60 Karten · klassische Spielbalance",
+    "en": "40 spaces · 60 cards · classic balance",
+    "tr": "40 kare · 60 kart · klasik denge",
+    "ar": "٤٠ خانة · ٦٠ بطاقة · توازن كلاسيكي"
+  },
+  "Назад до гри": {
+    "de": "Zurück zum Spiel",
+    "en": "Back to game",
+    "tr": "Oyuna dön",
+    "ar": "العودة إلى اللعبة"
+  },
+  "Компоненти": {
+    "de": "Komponenten",
+    "en": "Components",
+    "tr": "Bileşenler",
+    "ar": "المكونات"
+  },
+  "Банк і облік": {
+    "de": "Bank und Buchhaltung",
+    "en": "Bank and accounts",
+    "tr": "Banka ve hesaplar",
+    "ar": "البنك والحسابات"
+  },
+  "Поле": {
+    "de": "Spielfeld",
+    "en": "Board",
+    "tr": "Oyun tahtası",
+    "ar": "لوحة اللعب"
+  },
+  "Власність": {
+    "de": "Besitz",
+    "en": "Properties",
+    "tr": "Mülkler",
+    "ar": "الممتلكات"
+  },
+  "Німецькі пригоди": {
+    "de": "Deutsche Abenteuer",
+    "en": "German adventures",
+    "tr": "Almanya maceraları",
+    "ar": "مغامرات ألمانيا"
+  },
+  "Джобцентр": {
+    "de": "Jobcenter",
+    "en": "Jobcenter",
+    "tr": "İş merkezi",
+    "ar": "مركز العمل"
+  },
+  "ДЖОБЦЕНТР": {
+    "de": "JOBCENTER",
+    "en": "JOBCENTER",
+    "tr": "İŞ MERKEZİ",
+    "ar": "مركز العمل"
+  },
+  "НІМЕЦЬКІ": {
+    "de": "DEUTSCHE",
+    "en": "GERMAN",
+    "tr": "ALMANYA",
+    "ar": "ألمانيا"
+  },
+  "ПРИГОДИ": {
+    "de": "ABENTEUER",
+    "en": "ADVENTURES",
+    "tr": "MACERALARI",
+    "ar": "مغامرات"
+  },
+  "Тут лежать картки": {
+    "de": "Karten hier ablegen",
+    "en": "Place cards here",
+    "tr": "Kartları buraya koyun",
+    "ar": "ضع البطاقات هنا"
+  },
+  "Правила": {
+    "de": "Regeln",
+    "en": "Rules",
+    "tr": "Kurallar",
+    "ar": "القواعد"
+  },
+  "Звороти": {
+    "de": "Rückseiten",
+    "en": "Card backs",
+    "tr": "Arka yüzler",
+    "ar": "ظهور البطاقات"
+  },
+  "Лицьові сторони": {
+    "de": "Vorderseiten",
+    "en": "Card fronts",
+    "tr": "Ön yüzler",
+    "ar": "وجوه البطاقات"
+  },
+  "Друк / PDF": {
+    "de": "Drucken / PDF",
+    "en": "Print / PDF",
+    "tr": "Yazdır / PDF",
+    "ar": "طباعة / PDF"
+  },
+  "Графіт": {
+    "de": "Graphit",
+    "en": "Graphite",
+    "tr": "Grafit",
+    "ar": "غرافيت"
+  },
+  "Білий": {
+    "de": "Weiß",
+    "en": "White",
+    "tr": "Beyaz",
+    "ar": "أبيض"
+  },
+  "Шавлія": {
+    "de": "Salbei",
+    "en": "Sage",
+    "tr": "Adaçayı",
+    "ar": "أخضر مريمي"
+  },
+  "Океан": {
+    "de": "Ozean",
+    "en": "Ocean",
+    "tr": "Okyanus",
+    "ar": "محيط"
+  },
+  "Ягідний": {
+    "de": "Beere",
+    "en": "Berry",
+    "tr": "Orman meyvesi",
+    "ar": "توتي"
+  },
+  "Квадрати": {
+    "de": "Quadrate",
+    "en": "Squares",
+    "tr": "Kareler",
+    "ar": "مربعات"
+  },
+  "Трамвай": {
+    "de": "Straßenbahn",
+    "en": "Tram",
+    "tr": "Tramvay",
+    "ar": "ترام"
+  },
+  "Рейн": {
+    "de": "Rhein",
+    "en": "Rhine",
+    "tr": "Ren",
+    "ar": "الراين"
+  },
+  "Пелюстки": {
+    "de": "Blütenblätter",
+    "en": "Petals",
+    "tr": "Taç yapraklar",
+    "ar": "بتلات"
+  },
+  "Студія": {
+    "de": "Studio",
+    "en": "Studio",
+    "tr": "Stüdyo",
+    "ar": "استوديو"
+  },
+  "Голографічна фольга": {
+    "de": "Holografische Folie",
+    "en": "Holographic foil",
+    "tr": "Holografik folyo",
+    "ar": "رقائق هولوغرافية"
+  },
+  "Перламутр": {
+    "de": "Perlmutt",
+    "en": "Pearlescent",
+    "tr": "Sedef",
+    "ar": "لؤلؤي"
+  },
+  "Сатиновий пластик": {
+    "de": "Satinkunststoff",
+    "en": "Satin plastic",
+    "tr": "Saten plastik",
+    "ar": "بلاستيك ساتاني"
+  },
+  "Каса": {
+    "de": "Kasse",
+    "en": "Cash desk",
+    "tr": "Kasa",
+    "ar": "الصندوق"
+  },
+  "Листи": {
+    "de": "Briefe",
+    "en": "Letters",
+    "tr": "Mektuplar",
+    "ar": "الرسائل"
+  },
+  "Історія": {
+    "de": "Verlauf",
+    "en": "History",
+    "tr": "Geçmiş",
+    "ar": "السجل"
+  },
+  "Гаманець": {
+    "de": "Geldbörse",
+    "en": "Wallet",
+    "tr": "Cüzdan",
+    "ar": "المحفظة"
+  },
+  "Гравці": {
+    "de": "Spieler",
+    "en": "Players",
+    "tr": "Oyuncular",
+    "ar": "اللاعبون"
+  },
+  "Гравець": {
+    "de": "Spieler",
+    "en": "Player",
+    "tr": "Oyuncu",
+    "ar": "لاعب"
+  },
+  "УЧАСНИКИ": {
+    "de": "TEILNEHMER",
+    "en": "PARTICIPANTS",
+    "tr": "KATILIMCILAR",
+    "ar": "المشاركون"
+  },
+  "Обрано": {
+    "de": "Ausgewählt",
+    "en": "Selected",
+    "tr": "Seçildi",
+    "ar": "محدد"
+  },
+  "Платежі": {
+    "de": "Zahlungen",
+    "en": "Payments",
+    "tr": "Ödemeler",
+    "ar": "المدفوعات"
+  },
+  "Зарплата": {
+    "de": "Gehalt",
+    "en": "Salary",
+    "tr": "Maaş",
+    "ar": "الراتب"
+  },
+  "Податкова": {
+    "de": "Finanzamt",
+    "en": "Tax office",
+    "tr": "Vergi dairesi",
+    "ar": "مصلحة الضرائب"
+  },
+  "Нахцалюнг": {
+    "de": "Nachzahlung",
+    "en": "Additional bill",
+    "tr": "Ek ödeme",
+    "ar": "دفعة إضافية"
+  },
+  "Вихід": {
+    "de": "Ausgang",
+    "en": "Exit",
+    "tr": "Çıkış",
+    "ar": "الخروج"
+  },
+  "Напрям платежу": {
+    "de": "Zahlungsrichtung",
+    "en": "Payment direction",
+    "tr": "Ödeme yönü",
+    "ar": "اتجاه الدفع"
+  },
+  "Видати": {
+    "de": "Auszahlen",
+    "en": "Pay out",
+    "tr": "Öde",
+    "ar": "صرف"
+  },
+  "Стягнути": {
+    "de": "Einziehen",
+    "en": "Collect",
+    "tr": "Tahsil et",
+    "ar": "تحصيل"
+  },
+  "Переказ": {
+    "de": "Überweisung",
+    "en": "Transfer",
+    "tr": "Transfer",
+    "ar": "تحويل"
+  },
+  "ВІД КОГО": {
+    "de": "VON",
+    "en": "FROM",
+    "tr": "GÖNDEREN",
+    "ar": "من"
+  },
+  "КОМУ": {
+    "de": "AN",
+    "en": "TO",
+    "tr": "ALICI",
+    "ar": "إلى"
+  },
+  "Від кого": {
+    "de": "Von",
+    "en": "From",
+    "tr": "Gönderen",
+    "ar": "من"
+  },
+  "Кому": {
+    "de": "An",
+    "en": "To",
+    "tr": "Alıcı",
+    "ar": "إلى"
+  },
+  "Отримувач": {
+    "de": "Empfänger",
+    "en": "Recipient",
+    "tr": "Alıcı",
+    "ar": "المستلم"
+  },
+  "Одержувач": {
+    "de": "Empfänger",
+    "en": "Recipient",
+    "tr": "Alıcı",
+    "ar": "المستلم"
+  },
+  "Відправник": {
+    "de": "Absender",
+    "en": "Sender",
+    "tr": "Gönderen",
+    "ar": "المرسل"
+  },
+  "Сума платежу": {
+    "de": "Zahlungsbetrag",
+    "en": "Payment amount",
+    "tr": "Ödeme tutarı",
+    "ar": "مبلغ الدفع"
+  },
+  "Сума, €": {
+    "de": "Betrag, €",
+    "en": "Amount, €",
+    "tr": "Tutar, €",
+    "ar": "المبلغ، €"
+  },
+  "Призначення": {
+    "de": "Verwendungszweck",
+    "en": "Payment purpose",
+    "tr": "Açıklama",
+    "ar": "الغرض"
+  },
+  "необов’язково": {
+    "de": "optional",
+    "en": "optional",
+    "tr": "isteğe bağlı",
+    "ar": "اختياري"
+  },
+  "Картка, оренда, розрахунок": {
+    "de": "Karte, Miete, Abrechnung",
+    "en": "Card, rent, settlement",
+    "tr": "Kart, kira, hesaplaşma",
+    "ar": "بطاقة، إيجار، تسوية"
+  },
+  "Продовжити оплату": {
+    "de": "Weiter zur Zahlung",
+    "en": "Continue payment",
+    "tr": "Ödemeye devam et",
+    "ar": "متابعة الدفع"
+  },
+  "Вільно": {
+    "de": "Frei",
+    "en": "Available",
+    "tr": "Boşta",
+    "ar": "متاح"
+  },
+  "Усі": {
+    "de": "Alle",
+    "en": "All",
+    "tr": "Tümü",
+    "ar": "الكل"
+  },
+  "Вільні": {
+    "de": "Frei",
+    "en": "Available",
+    "tr": "Boşta",
+    "ar": "المتاح"
+  },
+  "Мої": {
+    "de": "Meine",
+    "en": "Mine",
+    "tr": "Benim",
+    "ar": "ممتلكاتي"
+  },
+  "Групи": {
+    "de": "Gruppen",
+    "en": "Groups",
+    "tr": "Gruplar",
+    "ar": "المجموعات"
+  },
+  "Кольорова група": {
+    "de": "Farbgruppe",
+    "en": "Color group",
+    "tr": "Renk grubu",
+    "ar": "مجموعة الألوان"
+  },
+  "Знайти об’єкт": {
+    "de": "Grundstück suchen",
+    "en": "Find property",
+    "tr": "Mülk ara",
+    "ar": "البحث عن عقار"
+  },
+  "Нічого не знайдено.": {
+    "de": "Keine Ergebnisse.",
+    "en": "No results.",
+    "tr": "Sonuç bulunamadı.",
+    "ar": "لا توجد نتائج."
+  },
+  "Вільна власність": {
+    "de": "Freier Besitz",
+    "en": "Available property",
+    "tr": "Boştaki mülk",
+    "ar": "ممتلكات متاحة"
+  },
+  "На продаж": {
+    "de": "Zum Verkauf",
+    "en": "For sale",
+    "tr": "Satılık",
+    "ar": "للبيع"
+  },
+  "Оренда": {
+    "de": "Miete",
+    "en": "Rent",
+    "tr": "Kira",
+    "ar": "الإيجار"
+  },
+  "Орендна плата": {
+    "de": "Miete",
+    "en": "Rent",
+    "tr": "Kira bedeli",
+    "ar": "قيمة الإيجار"
+  },
+  "Застава": {
+    "de": "Hypothek",
+    "en": "Mortgage",
+    "tr": "İpotek",
+    "ar": "رهن"
+  },
+  "застава": {
+    "de": "Hypothek",
+    "en": "mortgage",
+    "tr": "ipotek",
+    "ar": "رهن"
+  },
+  "Заставлено": {
+    "de": "Belastet",
+    "en": "Mortgaged",
+    "tr": "İpotekli",
+    "ar": "مرهون"
+  },
+  "Заставлена власність": {
+    "de": "Belasteter Besitz",
+    "en": "Mortgaged property",
+    "tr": "İpotekli mülk",
+    "ar": "ممتلكات مرهونة"
+  },
+  "Заставлено · оренда не стягується": {
+    "de": "Belastet · keine Miete",
+    "en": "Mortgaged · no rent",
+    "tr": "İpotekli · kira alınmaz",
+    "ar": "مرهون · لا يُحصّل الإيجار"
+  },
+  "Викуп": {
+    "de": "Hypothek ablösen",
+    "en": "Redeem mortgage",
+    "tr": "İpoteği kaldır",
+    "ar": "فك الرهن"
+  },
+  "викуп": {
+    "de": "Ablösung",
+    "en": "redemption",
+    "tr": "ipotek kaldırma",
+    "ar": "فك الرهن"
+  },
+  "Будівля": {
+    "de": "Gebäude",
+    "en": "Building",
+    "tr": "Bina",
+    "ar": "مبنى"
+  },
+  "Будинок": {
+    "de": "Haus",
+    "en": "House",
+    "tr": "Ev",
+    "ar": "منزل"
+  },
+  "Готель": {
+    "de": "Hotel",
+    "en": "Hotel",
+    "tr": "Otel",
+    "ar": "فندق"
+  },
+  "готель": {
+    "de": "Hotel",
+    "en": "hotel",
+    "tr": "otel",
+    "ar": "فندق"
+  },
+  "будинок": {
+    "de": "Haus",
+    "en": "house",
+    "tr": "ev",
+    "ar": "منزل"
+  },
+  "Будинок / готель": {
+    "de": "Haus / Hotel",
+    "en": "House / hotel",
+    "tr": "Ev / otel",
+    "ar": "منزل / فندق"
+  },
+  "Будинок / доплата за готель": {
+    "de": "Haus / Hotelaufpreis",
+    "en": "House / hotel upgrade",
+    "tr": "Ev / otel ek ücreti",
+    "ar": "منزل / ترقية الفندق"
+  },
+  "Без забудови": {
+    "de": "Unbebaut",
+    "en": "Undeveloped",
+    "tr": "Yapısız",
+    "ar": "بلا مبانٍ"
+  },
+  "буд.": {
+    "de": "Häus.",
+    "en": "houses",
+    "tr": "ev",
+    "ar": "منزل"
+  },
+  "гот.": {
+    "de": "Hot.",
+    "en": "hotels",
+    "tr": "otel",
+    "ar": "فندق"
+  },
+  "будинків": {
+    "de": "Häuser",
+    "en": "houses",
+    "tr": "ev",
+    "ar": "منازل"
+  },
+  "власн.": {
+    "de": "Obj.",
+    "en": "properties",
+    "tr": "mülk",
+    "ar": "ممتلكات"
+  },
+  "об’єкт(и)": {
+    "de": "Objekte",
+    "en": "properties",
+    "tr": "mülk",
+    "ar": "ممتلكات"
+  },
+  "Об’єкт": {
+    "de": "Objekt",
+    "en": "Property",
+    "tr": "Mülk",
+    "ar": "عقار"
+  },
+  "Купити": {
+    "de": "Kaufen",
+    "en": "Buy",
+    "tr": "Satın al",
+    "ar": "شراء"
+  },
+  "Купити за": {
+    "de": "Kaufen für",
+    "en": "Buy for",
+    "tr": "Satın al",
+    "ar": "شراء مقابل"
+  },
+  "Продати": {
+    "de": "Verkaufen",
+    "en": "Sell",
+    "tr": "Sat",
+    "ar": "بيع"
+  },
+  "Фінальна ставка аукціону": {
+    "de": "Höchstgebot",
+    "en": "Winning bid",
+    "tr": "Son açık artırma teklifi",
+    "ar": "العرض النهائي للمزاد"
+  },
+  "Підтвердити аукціон": {
+    "de": "Auktion bestätigen",
+    "en": "Confirm auction",
+    "tr": "Açık artırmayı onayla",
+    "ar": "تأكيد المزاد"
+  },
+  "Сума двох кубиків": {
+    "de": "Summe beider Würfel",
+    "en": "Sum of two dice",
+    "tr": "İki zarın toplamı",
+    "ar": "مجموع النردين"
+  },
+  "Сума кубиків": {
+    "de": "Würfelsumme",
+    "en": "Dice total",
+    "tr": "Zar toplamı",
+    "ar": "مجموع النرد"
+  },
+  "кубики": {
+    "de": "Würfel",
+    "en": "dice",
+    "tr": "zar",
+    "ar": "نرد"
+  },
+  "Тип оренди": {
+    "de": "Mietart",
+    "en": "Rent type",
+    "tr": "Kira türü",
+    "ar": "نوع الإيجار"
+  },
+  "Особлива оренда": {
+    "de": "Besondere Miete",
+    "en": "Special rent",
+    "tr": "Özel kira",
+    "ar": "إيجار خاص"
+  },
+  "Звичайна": {
+    "de": "Normal",
+    "en": "Normal",
+    "tr": "Normal",
+    "ar": "عادي"
+  },
+  "Шанс": {
+    "de": "Ereignis",
+    "en": "Chance",
+    "tr": "Şans",
+    "ar": "فرصة"
+  },
+  "шанс": {
+    "de": "Ereignis",
+    "en": "chance",
+    "tr": "şans",
+    "ar": "فرصة"
+  },
+  "Сплатити оренду": {
+    "de": "Miete zahlen",
+    "en": "Pay rent",
+    "tr": "Kirayı öde",
+    "ar": "دفع الإيجار"
+  },
+  "Аукціон будівлі": {
+    "de": "Gebäudeauktion",
+    "en": "Building auction",
+    "tr": "Bina açık artırması",
+    "ar": "مزاد المبنى"
+  },
+  "Ставка": {
+    "de": "Gebot",
+    "en": "Bid",
+    "tr": "Teklif",
+    "ar": "عرض"
+  },
+  "Записати аукціон": {
+    "de": "Auktion verbuchen",
+    "en": "Record auction",
+    "tr": "Açık artırmayı kaydet",
+    "ar": "تسجيل المزاد"
+  },
+  "Передача власності": {
+    "de": "Eigentumsübertragung",
+    "en": "Property transfer",
+    "tr": "Mülk devri",
+    "ar": "نقل الملكية"
+  },
+  "Покупець": {
+    "de": "Käufer",
+    "en": "Buyer",
+    "tr": "Alıcı",
+    "ar": "المشتري"
+  },
+  "Покупець при обміні": {
+    "de": "Käufer beim Tausch",
+    "en": "Trade buyer",
+    "tr": "Takastaki alıcı",
+    "ar": "المشتري في التبادل"
+  },
+  "Ціна обміну": {
+    "de": "Tauschpreis",
+    "en": "Trade price",
+    "tr": "Takas fiyatı",
+    "ar": "سعر التبادل"
+  },
+  "Одразу викупити заставу": {
+    "de": "Hypothek sofort ablösen",
+    "en": "Redeem mortgage immediately",
+    "tr": "İpoteği hemen kaldır",
+    "ar": "فك الرهن فورًا"
+  },
+  "Передати": {
+    "de": "Übertragen",
+    "en": "Transfer",
+    "tr": "Devret",
+    "ar": "نقل"
+  },
+  "Передати за": {
+    "de": "Übertragen für",
+    "en": "Transfer for",
+    "tr": "Bedelle devret",
+    "ar": "نقل مقابل"
+  },
+  "операцій": {
+    "de": "Vorgänge",
+    "en": "transactions",
+    "tr": "işlem",
+    "ar": "عمليات"
+  },
+  "Немає операцій": {
+    "de": "Keine Vorgänge",
+    "en": "No transactions",
+    "tr": "İşlem yok",
+    "ar": "لا توجد معاملات"
+  },
+  "Підтвердження": {
+    "de": "Bestätigung",
+    "en": "Confirmation",
+    "tr": "Onay",
+    "ar": "تأكيد"
+  },
+  "Закрити": {
+    "de": "Schließen",
+    "en": "Close",
+    "tr": "Kapat",
+    "ar": "إغلاق"
+  },
+  "Підтвердити": {
+    "de": "Bestätigen",
+    "en": "Confirm",
+    "tr": "Onayla",
+    "ar": "تأكيد"
+  },
+  "Скасувати": {
+    "de": "Abbrechen",
+    "en": "Cancel",
+    "tr": "İptal",
+    "ar": "إلغاء"
+  },
+  "Проводимо операцію…": {
+    "de": "Vorgang wird verarbeitet…",
+    "en": "Processing transaction…",
+    "tr": "İşlem yapılıyor…",
+    "ar": "جارٍ تنفيذ المعاملة…"
+  },
+  "Операцію підтверджено сервером": {
+    "de": "Vom Server bestätigt",
+    "en": "Transaction confirmed by server",
+    "tr": "İşlem sunucu tarafından onaylandı",
+    "ar": "أكد الخادم المعاملة"
+  },
+  "Готово": {
+    "de": "Fertig",
+    "en": "Done",
+    "tr": "Tamam",
+    "ar": "تم"
+  },
+  "Не вдалося провести операцію": {
+    "de": "Vorgang fehlgeschlagen",
+    "en": "Transaction failed",
+    "tr": "İşlem başarısız",
+    "ar": "تعذرت المعاملة"
+  },
+  "Зарплата за старт": {
+    "de": "Gehalt für Start",
+    "en": "Passing GO salary",
+    "tr": "Başlangıç maaşı",
+    "ar": "راتب المرور بالبداية"
+  },
+  "Вихід із міграційної служби": {
+    "de": "Ausländerbehörde verlassen",
+    "en": "Leave immigration office",
+    "tr": "Göç dairesinden çıkış",
+    "ar": "الخروج من مكتب الهجرة"
+  },
+  "Розрахунок": {
+    "de": "Abrechnung",
+    "en": "Settlement",
+    "tr": "Hesaplaşma",
+    "ar": "تسوية"
+  },
+  "Купівля власності": {
+    "de": "Grundstückskauf",
+    "en": "Property purchase",
+    "tr": "Mülk satın alma",
+    "ar": "شراء ممتلكات"
+  },
+  "Купівля": {
+    "de": "Kauf",
+    "en": "Purchase",
+    "tr": "Satın alma",
+    "ar": "شراء"
+  },
+  "Аукціон": {
+    "de": "Auktion",
+    "en": "Auction",
+    "tr": "Açık artırma",
+    "ar": "مزاد"
+  },
+  "Викуп застави": {
+    "de": "Hypothekenablösung",
+    "en": "Mortgage redemption",
+    "tr": "İpotek kaldırma",
+    "ar": "فك الرهن"
+  },
+  "Купівля готелю": {
+    "de": "Hotelkauf",
+    "en": "Hotel purchase",
+    "tr": "Otel satın alma",
+    "ar": "شراء فندق"
+  },
+  "Купівля будинку": {
+    "de": "Hauskauf",
+    "en": "House purchase",
+    "tr": "Ev satın alma",
+    "ar": "شراء منزل"
+  },
+  "Продаж будівлі": {
+    "de": "Gebäudeverkauf",
+    "en": "Building sale",
+    "tr": "Bina satışı",
+    "ar": "بيع مبنى"
+  },
+  "додатковий збір банку": {
+    "de": "zusätzliche Bankgebühr",
+    "en": "additional bank fee",
+    "tr": "ek banka ücreti",
+    "ar": "رسوم مصرفية إضافية"
+  },
+  "Збір банку за заставу": {
+    "de": "Hypothekengebühr",
+    "en": "Mortgage fee",
+    "tr": "İpotek ücreti",
+    "ar": "رسوم الرهن"
+  },
+  "Обмін": {
+    "de": "Tausch",
+    "en": "Trade",
+    "tr": "Takas",
+    "ar": "تبادل"
+  },
+  "Перевір суму, ставку або отримувача": {
+    "de": "Betrag, Gebot oder Empfänger prüfen",
+    "en": "Check amount, bid or recipient",
+    "tr": "Tutarı, teklifi veya alıcıyı kontrol et",
+    "ar": "تحقق من المبلغ أو العرض أو المستلم"
+  },
+  "Пошта": {
+    "de": "Post",
+    "en": "Mail",
+    "tr": "Posta",
+    "ar": "البريد"
+  },
+  "Надіслати лист": {
+    "de": "Brief senden",
+    "en": "Send letter",
+    "tr": "Mektup gönder",
+    "ar": "إرسال رسالة"
+  },
+  "Надіслати": {
+    "de": "Senden",
+    "en": "Send",
+    "tr": "Gönder",
+    "ar": "إرسال"
+  },
+  "карток у колоді": {
+    "de": "Karten im Stapel",
+    "en": "cards in deck",
+    "tr": "destede kart",
+    "ar": "بطاقات في المجموعة"
+  },
+  "карток": {
+    "de": "Karten",
+    "en": "cards",
+    "tr": "kart",
+    "ar": "بطاقات"
+  },
+  "Доставлено Вміст ще прихований.": {
+    "de": "Zugestellt. Inhalt noch verborgen.",
+    "en": "Delivered. Contents still hidden.",
+    "tr": "Teslim edildi. İçerik hâlâ gizli.",
+    "ar": "تم التسليم. المحتوى ما زال مخفيًا."
+  },
+  "Доставлено": {
+    "de": "Zugestellt",
+    "en": "Delivered",
+    "tr": "Teslim edildi",
+    "ar": "تم التسليم"
+  },
+  "Відкрито": {
+    "de": "Geöffnet",
+    "en": "Opened",
+    "tr": "Açıldı",
+    "ar": "تم الفتح"
+  },
+  "Переглянути доставку": {
+    "de": "Zustellung ansehen",
+    "en": "View delivery",
+    "tr": "Teslimatı görüntüle",
+    "ar": "عرض التسليم"
+  },
+  "Переглянути лист": {
+    "de": "Brief ansehen",
+    "en": "View letter",
+    "tr": "Mektubu görüntüle",
+    "ar": "عرض الرسالة"
+  },
+  "Картки виходу": {
+    "de": "Freikarten",
+    "en": "Release cards",
+    "tr": "Çıkış kartları",
+    "ar": "بطاقات الخروج"
+  },
+  "КАРТКА ВИХОДУ": {
+    "de": "FREIKARTE",
+    "en": "RELEASE CARD",
+    "tr": "ÇIKIŞ KARTI",
+    "ar": "بطاقة الخروج"
+  },
+  "Керувати": {
+    "de": "Verwalten",
+    "en": "Manage",
+    "tr": "Yönet",
+    "ar": "إدارة"
+  },
+  "Немає карток": {
+    "de": "Keine Karten",
+    "en": "No cards",
+    "tr": "Kart yok",
+    "ar": "لا توجد بطاقات"
+  },
+  "Видані листи": {
+    "de": "Ausgegebene Briefe",
+    "en": "Issued letters",
+    "tr": "Gönderilen mektuplar",
+    "ar": "الرسائل الصادرة"
+  },
+  "Виконано": {
+    "de": "Erledigt",
+    "en": "Completed",
+    "tr": "Tamamlandı",
+    "ar": "تم التنفيذ"
+  },
+  "Немає листів": {
+    "de": "Keine Briefe",
+    "en": "No letters",
+    "tr": "Mektup yok",
+    "ar": "لا توجد رسائل"
+  },
+  "Розділ банку": {
+    "de": "Bankbereich",
+    "en": "Bank section",
+    "tr": "Banka bölümü",
+    "ar": "قسم البنك"
+  },
+  "Приховати": {
+    "de": "Ausblenden",
+    "en": "Hide",
+    "tr": "Gizle",
+    "ar": "إخفاء"
+  },
+  "Завантажити журнал": {
+    "de": "Verlauf herunterladen",
+    "en": "Download history",
+    "tr": "Geçmişi indir",
+    "ar": "تنزيل السجل"
+  },
+  "Банк міста квадратів": {
+    "de": "Bank der Quadratestadt",
+    "en": "Bank of the city of squares",
+    "tr": "Kareler şehrinin bankası",
+    "ar": "بنك مدينة المربعات"
+  },
+  "Фізичне поле. Цифрові гроші. Нуль зайвих правил.": {
+    "de": "Physisches Spielfeld. Digitales Geld. Keine unnötigen Regeln.",
+    "en": "Physical board. Digital money. No extra rules.",
+    "tr": "Fiziksel tahta. Dijital para. Gereksiz kural yok.",
+    "ar": "لوحة فعلية. نقود رقمية. بلا قواعد إضافية."
+  },
+  "Нова партія": {
+    "de": "Neue Partie",
+    "en": "New game",
+    "tr": "Yeni oyun",
+    "ar": "لعبة جديدة"
+  },
+  "Імена 2–6 гравців, кожне з нового рядка": {
+    "de": "Namen von 2–6 Spielern, je eine Zeile",
+    "en": "Names of 2–6 players, one per line",
+    "tr": "2–6 oyuncu adı, her satıra bir tane",
+    "ar": "أسماء ٢–٦ لاعبين، اسم في كل سطر"
+  },
+  "Старт: 1 500 € кожному": {
+    "de": "Start: 1.500 € pro Person",
+    "en": "Start: €1,500 each",
+    "tr": "Başlangıç: kişi başı 1.500 €",
+    "ar": "البداية: ١٥٠٠ يورو لكل لاعب"
+  },
+  "Розпочати партію": {
+    "de": "Partie starten",
+    "en": "Start game",
+    "tr": "Oyunu başlat",
+    "ar": "بدء اللعبة"
+  },
+  "Відновити резервну копію": {
+    "de": "Sicherung wiederherstellen",
+    "en": "Restore backup",
+    "tr": "Yedeği geri yükle",
+    "ar": "استعادة النسخة الاحتياطية"
+  },
+  "Офлайн-партія": {
+    "de": "Offline-Partie",
+    "en": "Offline game",
+    "tr": "Çevrimdışı oyun",
+    "ar": "لعبة دون اتصال"
+  },
+  "локальне збереження": {
+    "de": "lokaler Spielstand",
+    "en": "local save",
+    "tr": "yerel kayıt",
+    "ar": "حفظ محلي"
+  },
+  "збереження недоступне": {
+    "de": "Speichern nicht verfügbar",
+    "en": "saving unavailable",
+    "tr": "kayıt kullanılamıyor",
+    "ar": "الحفظ غير متاح"
+  },
+  "Експорт": {
+    "de": "Export",
+    "en": "Export",
+    "tr": "Dışa aktar",
+    "ar": "تصدير"
+  },
+  "Імпорт": {
+    "de": "Import",
+    "en": "Import",
+    "tr": "İçe aktar",
+    "ar": "استيراد"
+  },
+  "Нова гра": {
+    "de": "Neues Spiel",
+    "en": "New game",
+    "tr": "Yeni oyun",
+    "ar": "لعبة جديدة"
+  },
+  "У гравців": {
+    "de": "Bei Spielern",
+    "en": "Players hold",
+    "tr": "Oyuncularda",
+    "ar": "لدى اللاعبين"
+  },
+  "Будинки в банку": {
+    "de": "Häuser in der Bank",
+    "en": "Bank houses",
+    "tr": "Bankadaki evler",
+    "ar": "المنازل في البنك"
+  },
+  "Готелі в банку": {
+    "de": "Hotels in der Bank",
+    "en": "Bank hotels",
+    "tr": "Bankadaki oteller",
+    "ar": "الفنادق في البنك"
+  },
+  "ОБЕРИ ГРАВЦЯ": {
+    "de": "SPIELER WÄHLEN",
+    "en": "SELECT PLAYER",
+    "tr": "OYUNCU SEÇ",
+    "ar": "اختر لاعبًا"
+  },
+  "Готово до операцій": {
+    "de": "Bereit für Vorgänge",
+    "en": "Ready for transactions",
+    "tr": "İşlemlere hazır",
+    "ar": "جاهز للمعاملات"
+  },
+  "РОЗРАХУНКИ": {
+    "de": "ZAHLUNGEN",
+    "en": "PAYMENTS",
+    "tr": "ÖDEMELER",
+    "ar": "المدفوعات"
+  },
+  "РЕЄСТР": {
+    "de": "REGISTER",
+    "en": "REGISTER",
+    "tr": "SİCİL",
+    "ar": "السجل"
+  },
+  "Нерухомість": {
+    "de": "Immobilien",
+    "en": "Real estate",
+    "tr": "Gayrimenkul",
+    "ar": "العقارات"
+  },
+  "Підтвердити переказ": {
+    "de": "Überweisung bestätigen",
+    "en": "Confirm transfer",
+    "tr": "Transferi onayla",
+    "ar": "تأكيد التحويل"
+  },
+  "Імпорт недоступний під час мережевої гри.": {
+    "de": "Import während Online-Spiel nicht verfügbar.",
+    "en": "Import unavailable during online play.",
+    "tr": "Çevrimiçi oyunda içe aktarma kullanılamaz.",
+    "ar": "الاستيراد غير متاح أثناء اللعب عبر الإنترنت."
+  },
+  "Спочатку закрий кімнату.": {
+    "de": "Zuerst den Raum schließen.",
+    "en": "Close the room first.",
+    "tr": "Önce odayı kapat.",
+    "ar": "أغلق الغرفة أولًا."
+  },
+  "Завершити поточну партію? Спочатку можна експортувати її.": {
+    "de": "Aktuelle Partie beenden? Du kannst sie vorher exportieren.",
+    "en": "End current game? You can export it first.",
+    "tr": "Mevcut oyun bitsin mi? Önce dışa aktarabilirsin.",
+    "ar": "إنهاء اللعبة الحالية؟ يمكنك تصديرها أولًا."
+  },
+  "Не вдалося видалити збереження": {
+    "de": "Spielstand konnte nicht gelöscht werden",
+    "en": "Could not delete save",
+    "tr": "Kayıt silinemedi",
+    "ar": "تعذر حذف الحفظ"
+  },
+  "Для виправлення онлайн-платежу зроби зворотний переказ.": {
+    "de": "Online-Zahlung durch Gegenüberweisung korrigieren.",
+    "en": "To correct an online payment, make a reverse transfer.",
+    "tr": "Çevrimiçi ödemeyi ters transferle düzelt.",
+    "ar": "لتصحيح دفعة عبر الإنترنت، أجرِ تحويلًا عكسيًا."
+  },
+  "Немає операцій для скасування": {
+    "de": "Keine Vorgänge zum Rückgängigmachen",
+    "en": "No transactions to undo",
+    "tr": "Geri alınacak işlem yok",
+    "ar": "لا توجد معاملات للتراجع عنها"
+  },
+  "Останню операцію скасовано": {
+    "de": "Letzter Vorgang rückgängig gemacht",
+    "en": "Last transaction undone",
+    "tr": "Son işlem geri alındı",
+    "ar": "تم التراجع عن آخر معاملة"
+  },
+  "Замінити поточну партію резервною копією?": {
+    "de": "Aktuelle Partie durch Sicherung ersetzen?",
+    "en": "Replace current game with backup?",
+    "tr": "Mevcut oyun yedekle değiştirilsin mi?",
+    "ar": "استبدال اللعبة الحالية بالنسخة الاحتياطية؟"
+  },
+  "Резервну копію відновлено": {
+    "de": "Sicherung wiederhergestellt",
+    "en": "Backup restored",
+    "tr": "Yedek geri yüklendi",
+    "ar": "تمت استعادة النسخة الاحتياطية"
+  },
+  "Синхронізовано із сервером": {
+    "de": "Mit Server synchronisiert",
+    "en": "Synced with server",
+    "tr": "Sunucuyla eşitlendi",
+    "ar": "تمت المزامنة مع الخادم"
+  },
+  "Очікуємо гравців": {
+    "de": "Warten auf Spieler",
+    "en": "Waiting for players",
+    "tr": "Oyuncular bekleniyor",
+    "ar": "بانتظار اللاعبين"
+  },
+  "Банк роздав по 1500 €": {
+    "de": "Bank hat je 1.500 € ausgezahlt",
+    "en": "Bank paid €1,500 each",
+    "tr": "Banka kişi başı 1.500 € dağıttı",
+    "ar": "وزع البنك ١٥٠٠ يورو لكل لاعب"
+  },
+  "Платіж уже виконано": {
+    "de": "Zahlung bereits ausgeführt",
+    "en": "Payment already completed",
+    "tr": "Ödeme zaten tamamlandı",
+    "ar": "تم الدفع مسبقًا"
+  },
+  "Цифровий банк для фізичної гри · облік грошей і власності": {
+    "de": "Digitale Bank fürs Brettspiel · Geld- und Besitzverwaltung",
+    "en": "Digital bank for a physical game · money and property management",
+    "tr": "Fiziksel oyun için dijital banka · para ve mülk yönetimi",
+    "ar": "بنك رقمي للعبة فعلية · إدارة المال والممتلكات"
+  },
+  "Приховати ігровий CVV": {
+    "de": "Spiel-CVV verbergen",
+    "en": "Hide game CVV",
+    "tr": "Oyun CVV'sini gizle",
+    "ar": "إخفاء رمز CVV للعبة"
+  },
+  "Показати ігровий CVV": {
+    "de": "Spiel-CVV anzeigen",
+    "en": "Show game CVV",
+    "tr": "Oyun CVV'sini göster",
+    "ar": "إظهار رمز CVV للعبة"
+  },
+  "Перевернути банківську картку": {
+    "de": "Bankkarte umdrehen",
+    "en": "Flip bank card",
+    "tr": "Banka kartını çevir",
+    "ar": "قلب البطاقة المصرفية"
+  },
+  "Повернути картку": {
+    "de": "Karte zurückdrehen",
+    "en": "Flip card back",
+    "tr": "Kartı geri çevir",
+    "ar": "إعادة قلب البطاقة"
+  },
+  "ІГРОВА КАРТКА": {
+    "de": "SPIELKARTE",
+    "en": "GAME CARD",
+    "tr": "OYUN KARTI",
+    "ar": "بطاقة اللعبة"
+  },
+  "НЕ ДЛЯ РЕАЛЬНИХ ПЛАТЕЖІВ": {
+    "de": "NICHT FÜR ECHTE ZAHLUNGEN",
+    "en": "NOT FOR REAL PAYMENTS",
+    "tr": "GERÇEK ÖDEME İÇİN DEĞİL",
+    "ar": "ليست للمدفوعات الحقيقية"
+  },
+  "CARDHOLDER": {
+    "de": "KARTENINHABER",
+    "en": "CARDHOLDER",
+    "tr": "KART SAHİBİ",
+    "ar": "حامل البطاقة"
+  },
+  "VALID THRU": {
+    "de": "GÜLTIG BIS",
+    "en": "VALID THRU",
+    "tr": "SON KULLANMA",
+    "ar": "صالحة حتى"
+  },
+  "Картка власності": {
+    "de": "Besitzkarte",
+    "en": "Property deed",
+    "tr": "Tapu kartı",
+    "ar": "بطاقة الملكية"
+  },
+  "КАРТКА ВЛАСНОСТІ": {
+    "de": "BESITZKARTE",
+    "en": "PROPERTY DEED",
+    "tr": "TAPU KARTI",
+    "ar": "بطاقة الملكية"
+  },
+  "Транспорт": {
+    "de": "Verkehr",
+    "en": "Transport",
+    "tr": "Ulaşım",
+    "ar": "النقل"
+  },
+  "Підприємство": {
+    "de": "Versorgungswerk",
+    "en": "Utility",
+    "tr": "Kamu hizmeti",
+    "ar": "مرفق"
+  },
+  "Підприємства": {
+    "de": "Versorgungswerke",
+    "en": "Utilities",
+    "tr": "Kamu hizmetleri",
+    "ar": "المرافق"
+  },
+  "Монополія": {
+    "de": "Monopol",
+    "en": "Monopoly",
+    "tr": "Tekel",
+    "ar": "احتكار"
+  },
+  "Оренда залежить від кубиків": {
+    "de": "Miete hängt vom Würfelwurf ab",
+    "en": "Rent depends on dice",
+    "tr": "Kira zar sonucuna bağlı",
+    "ar": "الإيجار يعتمد على النرد"
+  },
+  "Спочатку збери всю кольорову групу.": {
+    "de": "Zuerst die gesamte Farbgruppe sammeln.",
+    "en": "Collect the full color group first.",
+    "tr": "Önce tüm renk grubunu topla.",
+    "ar": "اجمع مجموعة الألوان كاملة أولًا."
+  },
+  "Спочатку викупи всі застави групи.": {
+    "de": "Zuerst alle Hypotheken der Gruppe ablösen.",
+    "en": "Redeem all mortgages in the group first.",
+    "tr": "Önce gruptaki tüm ipotekleri kaldır.",
+    "ar": "فك جميع رهون المجموعة أولًا."
+  },
+  "Уже побудовано готель.": {
+    "de": "Ein Hotel wurde bereits gebaut.",
+    "en": "Hotel already built.",
+    "tr": "Otel zaten inşa edildi.",
+    "ar": "تم بناء الفندق بالفعل."
+  },
+  "Будуй рівномірно: спочатку інші ділянки групи.": {
+    "de": "Gleichmäßig bauen: zuerst die anderen Grundstücke.",
+    "en": "Build evenly: other properties first.",
+    "tr": "Eşit inşa et: önce diğer arsalar.",
+    "ar": "ابنِ بالتساوي: العقارات الأخرى أولًا."
+  },
+  "У банку немає вільних будівель.": {
+    "de": "Keine freien Gebäude in der Bank.",
+    "en": "No buildings available at the bank.",
+    "tr": "Bankada boş bina yok.",
+    "ar": "لا توجد مبانٍ متاحة في البنك."
+  },
+  "Недостатньо коштів.": {
+    "de": "Nicht genügend Geld.",
+    "en": "Insufficient funds.",
+    "tr": "Yetersiz bakiye.",
+    "ar": "رصيد غير كافٍ."
+  },
+  "Базова оренда": {
+    "de": "Grundmiete",
+    "en": "Base rent",
+    "tr": "Temel kira",
+    "ar": "الإيجار الأساسي"
+  },
+  "Повна група": {
+    "de": "Komplette Gruppe",
+    "en": "Complete group",
+    "tr": "Tam grup",
+    "ar": "المجموعة الكاملة"
+  },
+  "1 будинок": {
+    "de": "1 Haus",
+    "en": "1 house",
+    "tr": "1 ev",
+    "ar": "منزل واحد"
+  },
+  "2 будинки": {
+    "de": "2 Häuser",
+    "en": "2 houses",
+    "tr": "2 ev",
+    "ar": "منزلان"
+  },
+  "3 будинки": {
+    "de": "3 Häuser",
+    "en": "3 houses",
+    "tr": "3 ev",
+    "ar": "٣ منازل"
+  },
+  "4 будинки": {
+    "de": "4 Häuser",
+    "en": "4 houses",
+    "tr": "4 ev",
+    "ar": "٤ منازل"
+  },
+  "1 підприємство": {
+    "de": "1 Werk",
+    "en": "1 utility",
+    "tr": "1 hizmet",
+    "ar": "مرفق واحد"
+  },
+  "2 підприємства": {
+    "de": "2 Werke",
+    "en": "2 utilities",
+    "tr": "2 hizmet",
+    "ar": "مرفقان"
+  },
+  "транспорт": {
+    "de": "Verkehrsbetriebe",
+    "en": "transport properties",
+    "tr": "ulaşım mülkü",
+    "ar": "ممتلكات النقل"
+  },
+  "Поточна оренда": {
+    "de": "Aktuelle Miete",
+    "en": "Current rent",
+    "tr": "Güncel kira",
+    "ar": "الإيجار الحالي"
+  },
+  "Забудова": {
+    "de": "Bebauung",
+    "en": "Buildings",
+    "tr": "Yapılaşma",
+    "ar": "المباني"
+  },
+  "У банку": {
+    "de": "In der Bank",
+    "en": "In bank",
+    "tr": "Bankada",
+    "ar": "في البنك"
+  },
+  "Купити готель": {
+    "de": "Hotel kaufen",
+    "en": "Buy hotel",
+    "tr": "Otel satın al",
+    "ar": "شراء فندق"
+  },
+  "Готель побудовано": {
+    "de": "Hotel gebaut",
+    "en": "Hotel built",
+    "tr": "Otel inşa edildi",
+    "ar": "تم بناء الفندق"
+  },
+  "Купити будинок": {
+    "de": "Haus kaufen",
+    "en": "Buy house",
+    "tr": "Ev satın al",
+    "ar": "شراء منزل"
+  },
+  "Продати готель": {
+    "de": "Hotel verkaufen",
+    "en": "Sell hotel",
+    "tr": "Oteli sat",
+    "ar": "بيع فندق"
+  },
+  "Продати будинок": {
+    "de": "Haus verkaufen",
+    "en": "Sell house",
+    "tr": "Evi sat",
+    "ar": "بيع منزل"
+  },
+  "Немає зв’язку": {
+    "de": "Keine Verbindung",
+    "en": "No connection",
+    "tr": "Bağlantı yok",
+    "ar": "لا يوجد اتصال"
+  },
+  "Очікуємо підтвердження…": {
+    "de": "Warten auf Bestätigung…",
+    "en": "Awaiting confirmation…",
+    "tr": "Onay bekleniyor…",
+    "ar": "بانتظار التأكيد…"
+  },
+  "Підтвердження…": {
+    "de": "Bestätigung…",
+    "en": "Confirming…",
+    "tr": "Onaylanıyor…",
+    "ar": "جارٍ التأكيد…"
+  },
+  "Твоє ім’я": {
+    "de": "Dein Name",
+    "en": "Your name",
+    "tr": "Adın",
+    "ar": "اسمك"
+  },
+  "Ім’я": {
+    "de": "Name",
+    "en": "Name",
+    "tr": "Ad",
+    "ar": "الاسم"
+  },
+  "Створити кімнату": {
+    "de": "Raum erstellen",
+    "en": "Create room",
+    "tr": "Oda oluştur",
+    "ar": "إنشاء غرفة"
+  },
+  "або": {
+    "de": "oder",
+    "en": "or",
+    "tr": "veya",
+    "ar": "أو"
+  },
+  "Код кімнати": {
+    "de": "Raumcode",
+    "en": "Room code",
+    "tr": "Oda kodu",
+    "ar": "رمز الغرفة"
+  },
+  "Приєднатися": {
+    "de": "Beitreten",
+    "en": "Join",
+    "tr": "Katıl",
+    "ar": "انضمام"
+  },
+  "Матеріали для друку": {
+    "de": "Druckvorlagen",
+    "en": "Printables",
+    "tr": "Baskı malzemeleri",
+    "ar": "مواد الطباعة"
+  },
+  "Повторний вхід": {
+    "de": "Erneuter Beitritt",
+    "en": "Rejoin",
+    "tr": "Yeniden katıl",
+    "ar": "إعادة الانضمام"
+  },
+  "Відхилити запит": {
+    "de": "Anfrage ablehnen",
+    "en": "Reject request",
+    "tr": "İsteği reddet",
+    "ar": "رفض الطلب"
+  },
+  "Дозволити": {
+    "de": "Erlauben",
+    "en": "Allow",
+    "tr": "İzin ver",
+    "ar": "سماح"
+  },
+  "Підключення до сервера…": {
+    "de": "Verbindung zum Server…",
+    "en": "Connecting to server…",
+    "tr": "Sunucuya bağlanılıyor…",
+    "ar": "جارٍ الاتصال بالخادم…"
+  },
+  "КІМНАТА БАНКІРА": {
+    "de": "BANKIERRAUM",
+    "en": "BANKER ROOM",
+    "tr": "BANKACI ODASI",
+    "ar": "غرفة المصرفي"
+  },
+  "Дизайн моєї картки": {
+    "de": "Design meiner Karte",
+    "en": "My card design",
+    "tr": "Kartımın tasarımı",
+    "ar": "تصميم بطاقتي"
+  },
+  "Дизайн": {
+    "de": "Design",
+    "en": "Design",
+    "tr": "Tasarım",
+    "ar": "تصميم"
+  },
+  "Дизайн картки": {
+    "de": "Kartendesign",
+    "en": "Card design",
+    "tr": "Kart tasarımı",
+    "ar": "تصميم البطاقة"
+  },
+  "Поділитися": {
+    "de": "Teilen",
+    "en": "Share",
+    "tr": "Paylaş",
+    "ar": "مشاركة"
+  },
+  "Вийти": {
+    "de": "Verlassen",
+    "en": "Leave",
+    "tr": "Çık",
+    "ar": "مغادرة"
+  },
+  "банкір": {
+    "de": "Bankier",
+    "en": "banker",
+    "tr": "bankacı",
+    "ar": "المصرفي"
+  },
+  "Банкір": {
+    "de": "Bankier",
+    "en": "Banker",
+    "tr": "Bankacı",
+    "ar": "المصرفي"
+  },
+  "Почати партію": {
+    "de": "Partie starten",
+    "en": "Start game",
+    "tr": "Oyunu başlat",
+    "ar": "بدء اللعبة"
+  },
+  "роздати 1 500 €": {
+    "de": "je 1.500 € auszahlen",
+    "en": "deal €1,500 each",
+    "tr": "kişi başı 1.500 € dağıt",
+    "ar": "توزيع ١٥٠٠ يورو لكل لاعب"
+  },
+  "гравців": {
+    "de": "Spieler",
+    "en": "players",
+    "tr": "oyuncu",
+    "ar": "لاعبين"
+  },
+  "Лист у дорозі": {
+    "de": "Brief unterwegs",
+    "en": "Letter on the way",
+    "tr": "Mektup yolda",
+    "ar": "الرسالة في الطريق"
+  },
+  "Збереження…": {
+    "de": "Speichern…",
+    "en": "Saving…",
+    "tr": "Kaydediliyor…",
+    "ar": "جارٍ الحفظ…"
+  },
+  "Встановлено": {
+    "de": "Aktiv",
+    "en": "Applied",
+    "tr": "Uygulandı",
+    "ar": "تم التطبيق"
+  },
+  "Застосувати": {
+    "de": "Anwenden",
+    "en": "Apply",
+    "tr": "Uygula",
+    "ar": "تطبيق"
+  },
+  "Не вдалося зберегти": {
+    "de": "Speichern fehlgeschlagen",
+    "en": "Could not save",
+    "tr": "Kaydedilemedi",
+    "ar": "تعذر الحفظ"
+  },
+  "Підключення…": {
+    "de": "Verbinden…",
+    "en": "Connecting…",
+    "tr": "Bağlanılıyor…",
+    "ar": "جارٍ الاتصال…"
+  },
+  "Назад": {
+    "de": "Zurück",
+    "en": "Back",
+    "tr": "Geri",
+    "ar": "رجوع"
+  },
+  "КІМНАТА": {
+    "de": "RAUM",
+    "en": "ROOM",
+    "tr": "ODA",
+    "ar": "الغرفة"
+  },
+  "Кімната": {
+    "de": "Raum",
+    "en": "Room",
+    "tr": "Oda",
+    "ar": "غرفة"
+  },
+  "Сесія": {
+    "de": "Sitzung",
+    "en": "Session",
+    "tr": "Oturum",
+    "ar": "الجلسة"
+  },
+  "Баланс": {
+    "de": "Kontostand",
+    "en": "Balance",
+    "tr": "Bakiye",
+    "ar": "الرصيد"
+  },
+  "Очікуємо початку партії": {
+    "de": "Warten auf Spielstart",
+    "en": "Waiting for game to start",
+    "tr": "Oyunun başlaması bekleniyor",
+    "ar": "بانتظار بدء اللعبة"
+  },
+  "Заплатити банку": {
+    "de": "An Bank zahlen",
+    "en": "Pay bank",
+    "tr": "Bankaya öde",
+    "ar": "دفع للبنك"
+  },
+  "Переказ гравцю": {
+    "de": "An Spieler überweisen",
+    "en": "Transfer to player",
+    "tr": "Oyuncuya transfer",
+    "ar": "تحويل للاعب"
+  },
+  "Немає гравців": {
+    "de": "Keine Spieler",
+    "en": "No players",
+    "tr": "Oyuncu yok",
+    "ar": "لا يوجد لاعبون"
+  },
+  "Моя власність": {
+    "de": "Mein Besitz",
+    "en": "My properties",
+    "tr": "Mülklerim",
+    "ar": "ممتلكاتي"
+  },
+  "Немає власності": {
+    "de": "Kein Besitz",
+    "en": "No properties",
+    "tr": "Mülk yok",
+    "ar": "لا توجد ممتلكات"
+  },
+  "Операції": {
+    "de": "Vorgänge",
+    "en": "Transactions",
+    "tr": "İşlemler",
+    "ar": "المعاملات"
+  },
+  "Ігрова сесія": {
+    "de": "Spielsitzung",
+    "en": "Game session",
+    "tr": "Oyun oturumu",
+    "ar": "جلسة اللعبة"
+  },
+  "Партія активна": {
+    "de": "Partie aktiv",
+    "en": "Game active",
+    "tr": "Oyun aktif",
+    "ar": "اللعبة نشطة"
+  },
+  "Очікуємо банкіра": {
+    "de": "Warten auf Bankier",
+    "en": "Waiting for banker",
+    "tr": "Bankacı bekleniyor",
+    "ar": "بانتظار المصرفي"
+  },
+  "учасники": {
+    "de": "Teilnehmer",
+    "en": "participants",
+    "tr": "katılımcılar",
+    "ar": "المشاركون"
+  },
+  "Вийти на головну? Партія збережеться.": {
+    "de": "Zur Startseite? Die Partie bleibt gespeichert.",
+    "en": "Return home? Game will be saved.",
+    "tr": "Ana sayfaya dönülsün mü? Oyun kaydedilecek.",
+    "ar": "العودة للرئيسية؟ ستُحفظ اللعبة."
+  },
+  "Партія збережена": {
+    "de": "Partie gespeichert",
+    "en": "Game saved",
+    "tr": "Oyun kaydedildi",
+    "ar": "تم حفظ اللعبة"
+  },
+  "Повернутися": {
+    "de": "Zurückkehren",
+    "en": "Return",
+    "tr": "Geri dön",
+    "ar": "العودة"
+  },
+  "Завершити кімнату": {
+    "de": "Raum schließen",
+    "en": "Close room",
+    "tr": "Odayı kapat",
+    "ar": "إغلاق الغرفة"
+  },
+  "Завершити партію для всіх?": {
+    "de": "Partie für alle beenden?",
+    "en": "End game for everyone?",
+    "tr": "Oyun herkes için bitsin mi?",
+    "ar": "إنهاء اللعبة للجميع؟"
+  },
+  "Твій гаманець збережено": {
+    "de": "Deine Geldbörse ist gespeichert",
+    "en": "Your wallet is saved",
+    "tr": "Cüzdanın kaydedildi",
+    "ar": "تم حفظ محفظتك"
+  },
+  "Інша кімната": {
+    "de": "Anderer Raum",
+    "en": "Another room",
+    "tr": "Başka oda",
+    "ar": "غرفة أخرى"
+  },
+  "Сервер недоступний": {
+    "de": "Server nicht erreichbar",
+    "en": "Server unavailable",
+    "tr": "Sunucu kullanılamıyor",
+    "ar": "الخادم غير متاح"
+  },
+  "Очікуємо банкіра…": {
+    "de": "Warten auf Bankier…",
+    "en": "Waiting for banker…",
+    "tr": "Bankacı bekleniyor…",
+    "ar": "بانتظار المصرفي…"
+  },
+  "Сесія банкіра неактивна": {
+    "de": "Bankiersitzung inaktiv",
+    "en": "Banker session inactive",
+    "tr": "Bankacı oturumu etkin değil",
+    "ar": "جلسة المصرفي غير نشطة"
+  },
+  "Зачекай підтвердження попередньої операції": {
+    "de": "Bestätigung des letzten Vorgangs abwarten",
+    "en": "Wait for previous transaction confirmation",
+    "tr": "Önceki işlemin onayını bekle",
+    "ar": "انتظر تأكيد المعاملة السابقة"
+  },
+  "Попередня операція ще перевіряється. Закрий вікно підтвердження, щоб відновити її.": {
+    "de": "Vorheriger Vorgang wird noch geprüft. Bestätigungsfenster schließen, um ihn fortzusetzen.",
+    "en": "Previous transaction is still being checked. Close confirmation to resume it.",
+    "tr": "Önceki işlem kontrol ediliyor. Devam etmek için onay penceresini kapat.",
+    "ar": "المعاملة السابقة قيد التحقق. أغلق نافذة التأكيد لاستئنافها."
+  },
+  "Сесія змінилася": {
+    "de": "Sitzung geändert",
+    "en": "Session changed",
+    "tr": "Oturum değişti",
+    "ar": "تغيرت الجلسة"
+  },
+  "Операцію виконано": {
+    "de": "Vorgang ausgeführt",
+    "en": "Transaction completed",
+    "tr": "İşlem tamamlandı",
+    "ar": "تمت المعاملة"
+  },
+  "Ігровий лист": {
+    "de": "Spielbrief",
+    "en": "Game letter",
+    "tr": "Oyun mektubu",
+    "ar": "رسالة اللعبة"
+  },
+  "Лист уже надіслано": {
+    "de": "Brief bereits gesendet",
+    "en": "Letter already sent",
+    "tr": "Mektup zaten gönderildi",
+    "ar": "تم إرسال الرسالة مسبقًا"
+  },
+  "Спочатку виконай активний лист.": {
+    "de": "Zuerst den aktiven Brief erledigen.",
+    "en": "Complete the active letter first.",
+    "tr": "Önce etkin mektubu tamamla.",
+    "ar": "أكمل الرسالة النشطة أولًا."
+  },
+  "Колода": {
+    "de": "Kartenstapel",
+    "en": "Deck",
+    "tr": "Deste",
+    "ar": "مجموعة البطاقات"
+  },
+  "Повторити надсилання": {
+    "de": "Erneut senden",
+    "en": "Retry sending",
+    "tr": "Tekrar gönder",
+    "ar": "إعادة الإرسال"
+  },
+  "Надсилаємо…": {
+    "de": "Wird gesendet…",
+    "en": "Sending…",
+    "tr": "Gönderiliyor…",
+    "ar": "جارٍ الإرسال…"
+  },
+  "Лист надіслано": {
+    "de": "Brief gesendet",
+    "en": "Letter sent",
+    "tr": "Mektup gönderildi",
+    "ar": "تم إرسال الرسالة"
+  },
+  "Стежити за листом": {
+    "de": "Brief verfolgen",
+    "en": "Track letter",
+    "tr": "Mektubu takip et",
+    "ar": "تتبع الرسالة"
+  },
+  "Ігрова пошта": {
+    "de": "Spielpost",
+    "en": "Game mail",
+    "tr": "Oyun postası",
+    "ar": "بريد اللعبة"
+  },
+  "Новий запечатаний лист": {
+    "de": "Neuer versiegelter Brief",
+    "en": "New sealed letter",
+    "tr": "Yeni mühürlü mektup",
+    "ar": "رسالة مختومة جديدة"
+  },
+  "Лист відкрито": {
+    "de": "Brief geöffnet",
+    "en": "Letter opened",
+    "tr": "Mektup açıldı",
+    "ar": "تم فتح الرسالة"
+  },
+  "виконання": {
+    "de": "Ausführung",
+    "en": "execution",
+    "tr": "uygulama",
+    "ar": "التنفيذ"
+  },
+  "Немає нових листів": {
+    "de": "Keine neuen Briefe",
+    "en": "No new letters",
+    "tr": "Yeni mektup yok",
+    "ar": "لا توجد رسائل جديدة"
+  },
+  "Покажи банкіру для використання.": {
+    "de": "Zur Verwendung dem Bankier zeigen.",
+    "en": "Show banker to use.",
+    "tr": "Kullanmak için bankacıya göster.",
+    "ar": "اعرضها على المصرفي لاستخدامها."
+  },
+  "Архів": {
+    "de": "Archiv",
+    "en": "Archive",
+    "tr": "Arşiv",
+    "ar": "الأرشيف"
+  },
+  "Зачекай підтвердження сервера": {
+    "de": "Serverbestätigung abwarten",
+    "en": "Wait for server confirmation",
+    "tr": "Sunucu onayını bekle",
+    "ar": "انتظر تأكيد الخادم"
+  },
+  "Спочатку підтвердь попередню операцію": {
+    "de": "Zuerst vorherigen Vorgang bestätigen",
+    "en": "Confirm previous transaction first",
+    "tr": "Önce önceki işlemi onayla",
+    "ar": "أكد المعاملة السابقة أولًا"
+  },
+  "Немає зв’язку. Повтори ту саму операцію.": {
+    "de": "Keine Verbindung. Denselben Vorgang wiederholen.",
+    "en": "No connection. Retry the same transaction.",
+    "tr": "Bağlantı yok. Aynı işlemi tekrarla.",
+    "ar": "لا يوجد اتصال. أعد نفس المعاملة."
+  },
+  "МІСЬКА СКАРБНИЦЯ": {
+    "de": "STADTKASSE",
+    "en": "CITY TREASURY",
+    "tr": "ŞEHİR HAZİNESİ",
+    "ar": "خزانة المدينة"
+  },
+  "СПЕЦІАЛЬНА ДОСТАВКА": {
+    "de": "SONDERZUSTELLUNG",
+    "en": "SPECIAL DELIVERY",
+    "tr": "ÖZEL TESLİMAT",
+    "ar": "تسليم خاص"
+  },
+  "ДІЯ КАРТКИ": {
+    "de": "KARTENEFFEKT",
+    "en": "CARD EFFECT",
+    "tr": "KART ETKİSİ",
+    "ar": "تأثير البطاقة"
+  },
+  "Для": {
+    "de": "Für",
+    "en": "For",
+    "tr": "İçin",
+    "ar": "إلى"
+  },
+  "ПЕРСОНАЛЬНА ДОСТАВКА": {
+    "de": "PERSÖNLICHE ZUSTELLUNG",
+    "en": "PERSONAL DELIVERY",
+    "tr": "KİŞİYE ÖZEL TESLİMAT",
+    "ar": "تسليم شخصي"
+  },
+  "НОВЕ ВІДПРАВЛЕННЯ": {
+    "de": "NEUE SENDUNG",
+    "en": "NEW DELIVERY",
+    "tr": "YENİ GÖNDERİ",
+    "ar": "إرسالية جديدة"
+  },
+  "ДОСТАВЛЕНО": {
+    "de": "ZUGESTELLT",
+    "en": "DELIVERED",
+    "tr": "TESLİM EDİLDİ",
+    "ar": "تم التسليم"
+  },
+  "Новий лист": {
+    "de": "Neuer Brief",
+    "en": "New letter",
+    "tr": "Yeni mektup",
+    "ar": "رسالة جديدة"
+  },
+  "Підтвердити використання": {
+    "de": "Verwendung bestätigen",
+    "en": "Confirm use",
+    "tr": "Kullanımı onayla",
+    "ar": "تأكيد الاستخدام"
+  },
+  "Продаж або обмін": {
+    "de": "Verkauf oder Tausch",
+    "en": "Sale or trade",
+    "tr": "Satış veya takas",
+    "ar": "بيع أو تبادل"
+  },
+  "Новий власник": {
+    "de": "Neuer Eigentümer",
+    "en": "New owner",
+    "tr": "Yeni sahip",
+    "ar": "المالك الجديد"
+  },
+  "Ціна": {
+    "de": "Preis",
+    "en": "Price",
+    "tr": "Fiyat",
+    "ar": "السعر"
+  },
+  "Передати картку": {
+    "de": "Karte übertragen",
+    "en": "Transfer card",
+    "tr": "Kartı devret",
+    "ar": "نقل البطاقة"
+  },
+  "Відкрити конверт": {
+    "de": "Umschlag öffnen",
+    "en": "Open envelope",
+    "tr": "Zarfı aç",
+    "ar": "فتح الظرف"
+  },
+  "Очікуємо одержувача": {
+    "de": "Warten auf Empfänger",
+    "en": "Waiting for recipient",
+    "tr": "Alıcı bekleniyor",
+    "ar": "بانتظار المستلم"
+  },
+  "КОНФІДЕНЦІЙНО": {
+    "de": "VERTRAULICH",
+    "en": "CONFIDENTIAL",
+    "tr": "GİZLİ",
+    "ar": "سري"
+  },
+  "ЗАПЕЧАТАНО": {
+    "de": "VERSIEGELT",
+    "en": "SEALED",
+    "tr": "MÜHÜRLÜ",
+    "ar": "مختوم"
+  },
+  "Зітри фольгу": {
+    "de": "Folie freirubbeln",
+    "en": "Scratch the foil",
+    "tr": "Folyoyu kazı",
+    "ar": "اكشط الرقاقة"
+  },
+  "ЛИСТ ВІДКРИВАЄТЬСЯ": {
+    "de": "BRIEF WIRD GEÖFFNET",
+    "en": "OPENING LETTER",
+    "tr": "MEKTUP AÇILIYOR",
+    "ar": "جارٍ فتح الرسالة"
+  },
+  "СЕКРЕТНИЙ ЛИСТ": {
+    "de": "GEHEIMER BRIEF",
+    "en": "SECRET LETTER",
+    "tr": "GİZLİ MEKTUP",
+    "ar": "رسالة سرية"
+  },
+  "Зітри срібний захисний шар": {
+    "de": "Silberschicht freirubbeln",
+    "en": "Scratch off the silver layer",
+    "tr": "Gümüş koruyucu katmanı kazı",
+    "ar": "اكشط الطبقة الفضية الواقية"
+  },
+  "Повторити відкриття": {
+    "de": "Öffnen wiederholen",
+    "en": "Retry opening",
+    "tr": "Tekrar aç",
+    "ar": "إعادة الفتح"
+  },
+  "Відкрити без жесту": {
+    "de": "Ohne Geste öffnen",
+    "en": "Open without gesture",
+    "tr": "Hareket olmadan aç",
+    "ar": "فتح دون إيماءة"
+  },
+  "Звідки рухається фішка?": {
+    "de": "Wo steht die Spielfigur?",
+    "en": "Where is the token starting?",
+    "tr": "Piyon nereden hareket ediyor?",
+    "ar": "من أين يتحرك الرمز؟"
+  },
+  "Ця картка залежить від початкової позиції. Вибери клітинку, на якій стояв гравець.": {
+    "de": "Diese Karte hängt von der Startposition ab. Wähle das Feld des Spielers.",
+    "en": "This card depends on the starting position. Select the player's space.",
+    "tr": "Bu kart başlangıç konumuna bağlı. Oyuncunun bulunduğu kareyi seç.",
+    "ar": "تعتمد البطاقة على موضع البداية. اختر خانة اللاعب."
+  },
+  "Банкір уточнить початкову позицію фішки.": {
+    "de": "Der Bankier klärt die Startposition.",
+    "en": "The banker will confirm the starting position.",
+    "tr": "Bankacı başlangıç konumunu doğrulayacak.",
+    "ar": "سيؤكد المصرفي موضع البداية."
+  },
+  "Перемісти фізичну фішку": {
+    "de": "Physische Spielfigur bewegen",
+    "en": "Move the physical token",
+    "tr": "Fiziksel piyonu hareket ettir",
+    "ar": "حرّك قطعة اللعب الفعلية"
+  },
+  "Кінець ходу. Не виплачуй зарплату.": {
+    "de": "Zugende. Kein Gehalt auszahlen.",
+    "en": "End turn. Do not pay salary.",
+    "tr": "Tur sonu. Maaş ödeme.",
+    "ar": "نهاية الدور. لا تدفع الراتب."
+  },
+  "Картка залишиться у гаманці до використання.": {
+    "de": "Karte bleibt bis zur Nutzung in der Geldbörse.",
+    "en": "Card remains in wallet until used.",
+    "tr": "Kart kullanılana kadar cüzdanda kalır.",
+    "ar": "تبقى البطاقة في المحفظة حتى استخدامها."
+  },
+  "Кубики для оренди кидає сервер.": {
+    "de": "Server würfelt für die Miete.",
+    "en": "Server rolls the dice for rent.",
+    "tr": "Kira zarlarını sunucu atar.",
+    "ar": "يرمي الخادم النرد للإيجار."
+  },
+  "Після переміщення прийде лист Джобцентру.": {
+    "de": "Nach dem Zug kommt ein Jobcenter-Brief.",
+    "en": "A Jobcenter letter arrives after moving.",
+    "tr": "Hareketten sonra İş Merkezi mektubu gelir.",
+    "ar": "تصل رسالة مركز العمل بعد الحركة."
+  },
+  "Сервер автоматично виконує дію. Не переказуй гроші вручну.": {
+    "de": "Server führt die Aktion automatisch aus. Kein manuelles Überweisen.",
+    "en": "Server executes automatically. Do not transfer money manually.",
+    "tr": "Sunucu işlemi otomatik yapar. Elle para transfer etme.",
+    "ar": "ينفذ الخادم الإجراء تلقائيًا. لا تحول الأموال يدويًا."
+  },
+  "Зараховано": {
+    "de": "Gutgeschrieben",
+    "en": "Credited",
+    "tr": "Yatırıldı",
+    "ar": "تم الإيداع"
+  },
+  "Списано": {
+    "de": "Abgebucht",
+    "en": "Debited",
+    "tr": "Çekildi",
+    "ar": "تم الخصم"
+  },
+  "Кубики": {
+    "de": "Würfel",
+    "en": "Dice",
+    "tr": "Zarlar",
+    "ar": "النرد"
+  },
+  "Власність вільна: купівлю або аукціон проводить банкір.": {
+    "de": "Grundstück frei: Kauf oder Auktion durch Bankier.",
+    "en": "Property available: banker handles purchase or auction.",
+    "tr": "Mülk boşta: satın alma veya açık artırmayı bankacı yapar.",
+    "ar": "الممتلكات متاحة: يدير المصرفي الشراء أو المزاد."
+  },
+  "Картку виходу збережено в гаманці.": {
+    "de": "Freikarte in Geldbörse gespeichert.",
+    "en": "Release card saved in wallet.",
+    "tr": "Çıkış kartı cüzdana kaydedildi.",
+    "ar": "تم حفظ بطاقة الخروج في المحفظة."
+  },
+  "Кінець ходу. Зарплата не нараховується.": {
+    "de": "Zugende. Kein Gehalt.",
+    "en": "End turn. No salary.",
+    "tr": "Tur sonu. Maaş verilmez.",
+    "ar": "نهاية الدور. لا راتب."
+  },
+  "Лист завершено": {
+    "de": "Brief erledigt",
+    "en": "Letter completed",
+    "tr": "Mektup tamamlandı",
+    "ar": "اكتملت الرسالة"
+  },
+  "Зв’язок із сервером…": {
+    "de": "Serververbindung…",
+    "en": "Contacting server…",
+    "tr": "Sunucuyla bağlantı…",
+    "ar": "جارٍ الاتصال بالخادم…"
+  },
+  "ЗІТРИ": {
+    "de": "FREIRUBBELN",
+    "en": "SCRATCH",
+    "tr": "KAZI",
+    "ar": "اكشط"
+  },
+  "Будівництво підтверджено.": {
+    "de": "Bau bestätigt.",
+    "en": "Construction confirmed.",
+    "tr": "İnşaat onaylandı.",
+    "ar": "تم تأكيد البناء."
+  },
+  "Продаж підтверджено.": {
+    "de": "Verkauf bestätigt.",
+    "en": "Sale confirmed.",
+    "tr": "Satış onaylandı.",
+    "ar": "تم تأكيد البيع."
+  },
+  "Операцію відхилено": {
+    "de": "Vorgang abgelehnt",
+    "en": "Transaction rejected",
+    "tr": "İşlem reddedildi",
+    "ar": "رُفضت المعاملة"
+  },
+  "Відновлюємо операцію…": {
+    "de": "Vorgang wird fortgesetzt…",
+    "en": "Resuming transaction…",
+    "tr": "İşlem sürdürülüyor…",
+    "ar": "جارٍ استئناف المعاملة…"
+  },
+  "Платіж успішний": {
+    "de": "Zahlung erfolgreich",
+    "en": "Payment successful",
+    "tr": "Ödeme başarılı",
+    "ar": "تم الدفع بنجاح"
+  },
+  "Залишок": {
+    "de": "Kontostand",
+    "en": "Remaining balance",
+    "tr": "Kalan bakiye",
+    "ar": "الرصيد المتبقي"
+  },
+  "Закрити квитанцію": {
+    "de": "Beleg schließen",
+    "en": "Close receipt",
+    "tr": "Makbuzu kapat",
+    "ar": "إغلاق الإيصال"
+  },
+  "Платіж відхилено": {
+    "de": "Zahlung abgelehnt",
+    "en": "Payment rejected",
+    "tr": "Ödeme reddedildi",
+    "ar": "رُفض الدفع"
+  },
+  "Відновлюємо платіж…": {
+    "de": "Zahlung wird fortgesetzt…",
+    "en": "Resuming payment…",
+    "tr": "Ödeme sürdürülüyor…",
+    "ar": "جارٍ استئناف الدفع…"
+  },
+  "Платіж": {
+    "de": "Zahlung",
+    "en": "Payment",
+    "tr": "Ödeme",
+    "ar": "دفعة"
+  },
+  "Оплата банку": {
+    "de": "Zahlung an Bank",
+    "en": "Bank payment",
+    "tr": "Bankaya ödeme",
+    "ar": "دفع للبنك"
+  },
+  "Проведи для оплати": {
+    "de": "Zum Bezahlen wischen",
+    "en": "Swipe to pay",
+    "tr": "Ödemek için kaydır",
+    "ar": "اسحب للدفع"
+  },
+  "Підтвердити платіж": {
+    "de": "Zahlung bestätigen",
+    "en": "Confirm payment",
+    "tr": "Ödemeyi onayla",
+    "ar": "تأكيد الدفع"
+  },
+  "Перевір суму та баланс": {
+    "de": "Betrag und Kontostand prüfen",
+    "en": "Check amount and balance",
+    "tr": "Tutarı ve bakiyeyi kontrol et",
+    "ar": "تحقق من المبلغ والرصيد"
+  },
+  "Немає зв’язку з сервером": {
+    "de": "Keine Serververbindung",
+    "en": "No server connection",
+    "tr": "Sunucu bağlantısı yok",
+    "ar": "لا يوجد اتصال بالخادم"
+  },
+  "Посилання скопійовано": {
+    "de": "Link kopiert",
+    "en": "Link copied",
+    "tr": "Bağlantı kopyalandı",
+    "ar": "تم نسخ الرابط"
+  },
+  "Код": {
+    "de": "Code",
+    "en": "Code",
+    "tr": "Kod",
+    "ar": "الرمز"
+  },
+  "Введи ім’я до 32 символів": {
+    "de": "Namen mit bis zu 32 Zeichen eingeben",
+    "en": "Enter a name up to 32 characters",
+    "tr": "En fazla 32 karakterlik ad gir",
+    "ar": "أدخل اسمًا لا يتجاوز ٣٢ حرفًا"
+  },
+  "Введи шестизначний код": {
+    "de": "Sechsstelligen Code eingeben",
+    "en": "Enter six-digit code",
+    "tr": "Altı haneli kod gir",
+    "ar": "أدخل رمزًا من ستة أرقام"
+  },
+  "Некоректна сума": {
+    "de": "Ungültiger Betrag",
+    "en": "Invalid amount",
+    "tr": "Geçersiz tutar",
+    "ar": "مبلغ غير صالح"
+  },
+  "Обери різних учасників": {
+    "de": "Verschiedene Teilnehmer wählen",
+    "en": "Choose different participants",
+    "tr": "Farklı katılımcılar seç",
+    "ar": "اختر مشاركين مختلفين"
+  },
+  "Гравця не знайдено": {
+    "de": "Spieler nicht gefunden",
+    "en": "Player not found",
+    "tr": "Oyuncu bulunamadı",
+    "ar": "لم يُعثر على اللاعب"
+  },
+  "Недостатньо грошей. Спочатку продай будівлі або оформи заставу.": {
+    "de": "Nicht genug Geld. Zuerst Gebäude verkaufen oder Hypothek aufnehmen.",
+    "en": "Insufficient funds. Sell buildings or mortgage property first.",
+    "tr": "Yetersiz para. Önce bina sat veya ipotek al.",
+    "ar": "الأموال غير كافية. بع المباني أو ارهن الممتلكات أولًا."
+  },
+  "Завелика сума": {
+    "de": "Betrag zu groß",
+    "en": "Amount too large",
+    "tr": "Tutar çok yüksek",
+    "ar": "المبلغ كبير جدًا"
+  },
+  "Сума кубиків: від 2 до 12": {
+    "de": "Würfelsumme: 2 bis 12",
+    "en": "Dice total: 2 to 12",
+    "tr": "Zar toplamı: 2–12",
+    "ar": "مجموع النرد: من ٢ إلى ١٢"
+  },
+  "Об'єкт має належати обраному гравцеві": {
+    "de": "Objekt muss dem gewählten Spieler gehören",
+    "en": "Property must belong to selected player",
+    "tr": "Mülk seçilen oyuncuya ait olmalı",
+    "ar": "يجب أن يملك اللاعب المحدد العقار"
+  },
+  "Вибери вільний об’єкт і гравця": {
+    "de": "Freies Objekt und Spieler wählen",
+    "en": "Select an available property and player",
+    "tr": "Boşta bir mülk ve oyuncu seç",
+    "ar": "اختر عقارًا متاحًا ولاعبًا"
+  },
+  "Вкажи суму": {
+    "de": "Betrag eingeben",
+    "en": "Enter an amount",
+    "tr": "Tutar gir",
+    "ar": "أدخل مبلغًا"
+  },
+  "Початкова ставка 10 €": {
+    "de": "Startgebot 10 €",
+    "en": "Opening bid €10",
+    "tr": "Başlangıç teklifi 10 €",
+    "ar": "العرض الأولي ١٠ يورو"
+  },
+  "Оренда не стягується": {
+    "de": "Keine Miete fällig",
+    "en": "No rent due",
+    "tr": "Kira alınmaz",
+    "ar": "لا إيجار مستحق"
+  },
+  "Вже заставлено": {
+    "de": "Bereits belastet",
+    "en": "Already mortgaged",
+    "tr": "Zaten ipotekli",
+    "ar": "مرهون بالفعل"
+  },
+  "Спочатку продай всю забудову групи": {
+    "de": "Zuerst alle Gebäude der Gruppe verkaufen",
+    "en": "Sell all buildings in the group first",
+    "tr": "Önce gruptaki tüm binaları sat",
+    "ar": "بع جميع مباني المجموعة أولًا"
+  },
+  "Немає застави": {
+    "de": "Keine Hypothek",
+    "en": "No mortgage",
+    "tr": "İpotek yok",
+    "ar": "لا يوجد رهن"
+  },
+  "Будувати тут не можна": {
+    "de": "Hier darf nicht gebaut werden",
+    "en": "Cannot build here",
+    "tr": "Burada inşaat yapılamaz",
+    "ar": "لا يمكن البناء هنا"
+  },
+  "Потрібна повна група без застав": {
+    "de": "Vollständige unbelastete Gruppe erforderlich",
+    "en": "Complete unmortgaged group required",
+    "tr": "İpoteksiz tam grup gerekli",
+    "ar": "تلزم مجموعة كاملة غير مرهونة"
+  },
+  "Будуй рівномірно": {
+    "de": "Gleichmäßig bauen",
+    "en": "Build evenly",
+    "tr": "Eşit inşa et",
+    "ar": "ابنِ بالتساوي"
+  },
+  "Банк не має вільних будівель": {
+    "de": "Bank hat keine freien Gebäude",
+    "en": "Bank has no available buildings",
+    "tr": "Bankada boş bina yok",
+    "ar": "لا توجد مبانٍ متاحة لدى البنك"
+  },
+  "Ставка не нижча за ціну будівлі": {
+    "de": "Gebot mindestens zum Gebäudepreis",
+    "en": "Bid must meet building price",
+    "tr": "Teklif bina fiyatından düşük olamaz",
+    "ar": "يجب ألا يقل العرض عن سعر المبنى"
+  },
+  "Немає будівель": {
+    "de": "Keine Gebäude",
+    "en": "No buildings",
+    "tr": "Bina yok",
+    "ar": "لا توجد مبانٍ"
+  },
+  "Продавай рівномірно": {
+    "de": "Gleichmäßig verkaufen",
+    "en": "Sell evenly",
+    "tr": "Eşit sat",
+    "ar": "بع بالتساوي"
+  },
+  "У банку немає 4 будинків для заміни готелю": {
+    "de": "Bank hat keine 4 Häuser zum Hoteltausch",
+    "en": "Bank lacks 4 houses to replace hotel",
+    "tr": "Oteli değiştirmek için bankada 4 ev yok",
+    "ar": "لا يملك البنك ٤ منازل لاستبدال الفندق"
+  },
+  "Обери іншого гравця": {
+    "de": "Anderen Spieler wählen",
+    "en": "Choose another player",
+    "tr": "Başka oyuncu seç",
+    "ar": "اختر لاعبًا آخر"
+  },
+  "Спочатку продай забудову групи": {
+    "de": "Zuerst Gebäude der Gruppe verkaufen",
+    "en": "Sell group buildings first",
+    "tr": "Önce grup binalarını sat",
+    "ar": "بع مباني المجموعة أولًا"
+  },
+  "Невідома операція": {
+    "de": "Unbekannter Vorgang",
+    "en": "Unknown transaction",
+    "tr": "Bilinmeyen işlem",
+    "ar": "معاملة غير معروفة"
+  },
+  "Неправильний файл гри": {
+    "de": "Ungültige Spieldatei",
+    "en": "Invalid game file",
+    "tr": "Geçersiz oyun dosyası",
+    "ar": "ملف لعبة غير صالح"
+  },
+  "Некоректні гравці": {
+    "de": "Ungültige Spieler",
+    "en": "Invalid players",
+    "tr": "Geçersiz oyuncular",
+    "ar": "لاعبون غير صالحين"
+  },
+  "Некоректний список власності": {
+    "de": "Ungültige Besitzliste",
+    "en": "Invalid property list",
+    "tr": "Geçersiz mülk listesi",
+    "ar": "قائمة ممتلكات غير صالحة"
+  },
+  "Некоректна власність": {
+    "de": "Ungültiger Besitz",
+    "en": "Invalid property",
+    "tr": "Geçersiz mülk",
+    "ar": "ممتلكات غير صالحة"
+  },
+  "Некоректна забудова": {
+    "de": "Ungültige Bebauung",
+    "en": "Invalid building state",
+    "tr": "Geçersiz yapılaşma",
+    "ar": "حالة مبانٍ غير صالحة"
+  },
+  "Нерівномірна забудова": {
+    "de": "Ungleichmäßige Bebauung",
+    "en": "Uneven building",
+    "tr": "Dengesiz yapılaşma",
+    "ar": "بناء غير متوازن"
+  },
+  "Перевищено запас будівель": {
+    "de": "Gebäudebestand überschritten",
+    "en": "Building stock exceeded",
+    "tr": "Bina stoku aşıldı",
+    "ar": "تم تجاوز مخزون المباني"
+  },
+  "Некоректний журнал": {
+    "de": "Ungültiger Verlauf",
+    "en": "Invalid history",
+    "tr": "Geçersiz geçmiş",
+    "ar": "سجل غير صالح"
+  },
+  "Збереження не завантажено": {
+    "de": "Spielstand nicht geladen",
+    "en": "Save not loaded",
+    "tr": "Kayıt yüklenemedi",
+    "ar": "لم يُحمّل الحفظ"
+  },
+  "Спочатку виконайте попередній лист": {
+    "de": "Zuerst vorherigen Brief erledigen",
+    "en": "Complete previous letter first",
+    "tr": "Önce önceki mektubu tamamla",
+    "ar": "أكمل الرسالة السابقة أولًا"
+  },
+  "Невідома колода": {
+    "de": "Unbekannter Stapel",
+    "en": "Unknown deck",
+    "tr": "Bilinmeyen deste",
+    "ar": "مجموعة غير معروفة"
+  },
+  "Некоректна початкова позиція": {
+    "de": "Ungültige Startposition",
+    "en": "Invalid starting position",
+    "tr": "Geçersiz başlangıç konumu",
+    "ar": "موضع بداية غير صالح"
+  },
+  "У колоді немає карток": {
+    "de": "Keine Karten im Stapel",
+    "en": "Deck is empty",
+    "tr": "Deste boş",
+    "ar": "مجموعة البطاقات فارغة"
+  },
+  "Невідомий ефект картки": {
+    "de": "Unbekannter Karteneffekt",
+    "en": "Unknown card effect",
+    "tr": "Bilinmeyen kart etkisi",
+    "ar": "تأثير بطاقة غير معروف"
+  },
+  "Лист": {
+    "de": "Brief",
+    "en": "Letter",
+    "tr": "Mektup",
+    "ar": "رسالة"
+  },
+  "Недостатньо грошей": {
+    "de": "Nicht genügend Geld",
+    "en": "Insufficient funds",
+    "tr": "Yetersiz para",
+    "ar": "أموال غير كافية"
+  },
+  "Недостатньо грошей для виконання листа. Після поповнення або застави ефект виконається автоматично.": {
+    "de": "Nicht genug Geld für den Brief. Nach Einzahlung oder Hypothek erfolgt der Effekt automatisch.",
+    "en": "Insufficient funds to execute letter. After funding or mortgaging, the effect runs automatically.",
+    "tr": "Mektup için para yetersiz. Para eklenince veya ipotekle etki otomatik gerçekleşir.",
+    "ar": "الأموال غير كافية لتنفيذ الرسالة. يُنفّذ التأثير تلقائيًا بعد الإيداع أو الرهن."
+  },
+  "Лист виконано": {
+    "de": "Brief erledigt",
+    "en": "Letter completed",
+    "tr": "Mektup tamamlandı",
+    "ar": "تم تنفيذ الرسالة"
+  },
+  "Лише банкір видає листи": {
+    "de": "Nur der Bankier gibt Briefe aus",
+    "en": "Only banker issues letters",
+    "tr": "Yalnızca bankacı mektup verir",
+    "ar": "المصرفي وحده يصدر الرسائل"
+  },
+  "Листа не знайдено": {
+    "de": "Brief nicht gefunden",
+    "en": "Letter not found",
+    "tr": "Mektup bulunamadı",
+    "ar": "لم يُعثر على الرسالة"
+  },
+  "Лист адресований іншому гравцеві": {
+    "de": "Brief an anderen Spieler adressiert",
+    "en": "Letter addressed to another player",
+    "tr": "Mektup başka oyuncuya ait",
+    "ar": "الرسالة موجهة للاعب آخر"
+  },
+  "Лише банкір уточнює позицію": {
+    "de": "Nur Bankier bestätigt Position",
+    "en": "Only banker confirms position",
+    "tr": "Yalnızca bankacı konumu doğrular",
+    "ar": "المصرفي وحده يؤكد الموضع"
+  },
+  "Спочатку відкрийте лист": {
+    "de": "Zuerst den Brief öffnen",
+    "en": "Open the letter first",
+    "tr": "Önce mektubu aç",
+    "ar": "افتح الرسالة أولًا"
+  },
+  "Позиція вже визначена або не потрібна": {
+    "de": "Position bereits festgelegt oder nicht nötig",
+    "en": "Position already set or not needed",
+    "tr": "Konum zaten belirli veya gereksiz",
+    "ar": "الموضع محدد بالفعل أو غير مطلوب"
+  },
+  "Лише банкір": {
+    "de": "Nur Bankier",
+    "en": "Banker only",
+    "tr": "Yalnızca bankacı",
+    "ar": "للمصرفي فقط"
+  },
+  "Лист уже виконано або не відкрито": {
+    "de": "Brief bereits erledigt oder ungeöffnet",
+    "en": "Letter already completed or unopened",
+    "tr": "Mektup tamamlanmış veya açılmamış",
+    "ar": "الرسالة منفذة أو لم تُفتح"
+  },
+  "Картку не знайдено": {
+    "de": "Karte nicht gefunden",
+    "en": "Card not found",
+    "tr": "Kart bulunamadı",
+    "ar": "لم يُعثر على البطاقة"
+  },
+  "Банкір підтверджує операцію": {
+    "de": "Bankier bestätigt Vorgang",
+    "en": "Banker confirms transaction",
+    "tr": "Bankacı işlemi onaylar",
+    "ar": "المصرفي يؤكد المعاملة"
+  },
+  "Використано картку виходу": {
+    "de": "Freikarte verwendet",
+    "en": "Release card used",
+    "tr": "Çıkış kartı kullanıldı",
+    "ar": "استُخدمت بطاقة الخروج"
+  },
+  "Некоректна ціна": {
+    "de": "Ungültiger Preis",
+    "en": "Invalid price",
+    "tr": "Geçersiz fiyat",
+    "ar": "سعر غير صالح"
+  },
+  "Обмін картки виходу": {
+    "de": "Freikartentausch",
+    "en": "Release card trade",
+    "tr": "Çıkış kartı takası",
+    "ar": "تبادل بطاقة الخروج"
+  },
+  "Передано картку виходу": {
+    "de": "Freikarte übertragen",
+    "en": "Release card transferred",
+    "tr": "Çıkış kartı devredildi",
+    "ar": "تم نقل بطاقة الخروج"
+  },
+  "Некоректний JSON": {
+    "de": "Ungültiges JSON",
+    "en": "Invalid JSON",
+    "tr": "Geçersiz JSON",
+    "ar": "JSON غير صالح"
+  },
+  "Некоректний запит": {
+    "de": "Ungültige Anfrage",
+    "en": "Invalid request",
+    "tr": "Geçersiz istek",
+    "ar": "طلب غير صالح"
+  },
+  "Запит завеликий": {
+    "de": "Anfrage zu groß",
+    "en": "Request too large",
+    "tr": "İstek çok büyük",
+    "ar": "الطلب كبير جدًا"
+  },
+  "Недійсний ключ сесії": {
+    "de": "Ungültiger Sitzungsschlüssel",
+    "en": "Invalid session key",
+    "tr": "Geçersiz oturum anahtarı",
+    "ar": "مفتاح جلسة غير صالح"
+  },
+  "Некоректне ім’я": {
+    "de": "Ungültiger Name",
+    "en": "Invalid name",
+    "tr": "Geçersiz ad",
+    "ar": "اسم غير صالح"
+  },
+  "Не вдалося створити кімнату": {
+    "de": "Raum konnte nicht erstellt werden",
+    "en": "Could not create room",
+    "tr": "Oda oluşturulamadı",
+    "ar": "تعذر إنشاء الغرفة"
+  },
+  "Некоректний код": {
+    "de": "Ungültiger Code",
+    "en": "Invalid code",
+    "tr": "Geçersiz kod",
+    "ar": "رمز غير صالح"
+  },
+  "Кімнату не знайдено": {
+    "de": "Raum nicht gefunden",
+    "en": "Room not found",
+    "tr": "Oda bulunamadı",
+    "ar": "لم يُعثر على الغرفة"
+  },
+  "Кімнату закрито": {
+    "de": "Raum geschlossen",
+    "en": "Room closed",
+    "tr": "Oda kapatıldı",
+    "ar": "تم إغلاق الغرفة"
+  },
+  "Банкір входить зі свого збереженого браузера": {
+    "de": "Bankier tritt über gespeicherten Browser bei",
+    "en": "Banker joins from saved browser",
+    "tr": "Bankacı kayıtlı tarayıcısıyla girer",
+    "ar": "ينضم المصرفي من متصفحه المحفوظ"
+  },
+  "Запит уже подано для іншого гравця": {
+    "de": "Anfrage bereits für anderen Spieler gestellt",
+    "en": "Request already submitted for another player",
+    "tr": "İstek başka oyuncu için gönderildi",
+    "ar": "تم تقديم الطلب للاعب آخر"
+  },
+  "Банкір відхилив запит": {
+    "de": "Bankier hat Anfrage abgelehnt",
+    "en": "Banker rejected request",
+    "tr": "Bankacı isteği reddetti",
+    "ar": "رفض المصرفي الطلب"
+  },
+  "Забагато запитів. Спробуй пізніше": {
+    "de": "Zu viele Anfragen. Später erneut versuchen",
+    "en": "Too many requests. Try again later",
+    "tr": "Çok fazla istek. Daha sonra dene",
+    "ar": "طلبات كثيرة. حاول لاحقًا"
+  },
+  "Партія вже почалася. Введи ім’я наявного гравця.": {
+    "de": "Partie läuft bereits. Namen eines vorhandenen Spielers eingeben.",
+    "en": "Game already started. Enter an existing player's name.",
+    "tr": "Oyun başladı. Mevcut bir oyuncunun adını gir.",
+    "ar": "بدأت اللعبة بالفعل. أدخل اسم لاعب موجود."
+  },
+  "Кімната заповнена": {
+    "de": "Raum voll",
+    "en": "Room full",
+    "tr": "Oda dolu",
+    "ar": "الغرفة ممتلئة"
+  },
+  "Немає доступу до кімнати": {
+    "de": "Kein Raumzugriff",
+    "en": "No access to room",
+    "tr": "Odaya erişim yok",
+    "ar": "لا يمكن الوصول للغرفة"
+  },
+  "Потрібно 2–6 гравців": {
+    "de": "2–6 Spieler erforderlich",
+    "en": "2–6 players required",
+    "tr": "2–6 oyuncu gerekli",
+    "ar": "يلزم ٢–٦ لاعبين"
+  },
+  "Невідомий дизайн": {
+    "de": "Unbekanntes Design",
+    "en": "Unknown design",
+    "tr": "Bilinmeyen tasarım",
+    "ar": "تصميم غير معروف"
+  },
+  "Партія ще не почалася": {
+    "de": "Partie noch nicht gestartet",
+    "en": "Game has not started yet",
+    "tr": "Oyun henüz başlamadı",
+    "ar": "لم تبدأ اللعبة بعد"
+  },
+  "Некоректний ID платежу": {
+    "de": "Ungültige Zahlungs-ID",
+    "en": "Invalid payment ID",
+    "tr": "Geçersiz ödeme kimliği",
+    "ar": "معرّف دفع غير صالح"
+  },
+  "Операція відсутня": {
+    "de": "Vorgang fehlt",
+    "en": "Transaction missing",
+    "tr": "İşlem eksik",
+    "ar": "المعاملة غير موجودة"
+  },
+  "Обери іншого отримувача": {
+    "de": "Anderen Empfänger wählen",
+    "en": "Choose another recipient",
+    "tr": "Başka alıcı seç",
+    "ar": "اختر مستلمًا آخر"
+  },
+  "Оплата карткою": {
+    "de": "Kartenzahlung",
+    "en": "Card payment",
+    "tr": "Kartla ödeme",
+    "ar": "دفع بالبطاقة"
+  },
+  "Некоректний об’єкт": {
+    "de": "Ungültiges Objekt",
+    "en": "Invalid property",
+    "tr": "Geçersiz mülk",
+    "ar": "عقار غير صالح"
+  },
+  "Це не твоя власність": {
+    "de": "Das ist nicht dein Besitz",
+    "en": "This is not your property",
+    "tr": "Bu senin mülkün değil",
+    "ar": "هذه ليست ممتلكاتك"
+  },
+  "Операція лише для банкіра": {
+    "de": "Vorgang nur für Bankier",
+    "en": "Banker-only transaction",
+    "tr": "İşlem yalnızca bankacı için",
+    "ar": "معاملة للمصرفي فقط"
+  },
+  "Запит не знайдено": {
+    "de": "Anfrage nicht gefunden",
+    "en": "Request not found",
+    "tr": "İstek bulunamadı",
+    "ar": "لم يُعثر على الطلب"
+  },
+  "Запит прострочено": {
+    "de": "Anfrage abgelaufen",
+    "en": "Request expired",
+    "tr": "İstek süresi doldu",
+    "ar": "انتهت صلاحية الطلب"
+  },
+  "Запит уже оброблено": {
+    "de": "Anfrage bereits bearbeitet",
+    "en": "Request already processed",
+    "tr": "İstek zaten işlendi",
+    "ar": "تمت معالجة الطلب مسبقًا"
+  },
+  "Невідома дія": {
+    "de": "Unbekannte Aktion",
+    "en": "Unknown action",
+    "tr": "Bilinmeyen eylem",
+    "ar": "إجراء غير معروف"
+  },
+  "Сервер зайнятий, повтори операцію": {
+    "de": "Server beschäftigt, Vorgang wiederholen",
+    "en": "Server busy, retry transaction",
+    "tr": "Sunucu meşgul, işlemi tekrarla",
+    "ar": "الخادم مشغول، أعد المعاملة"
+  },
+  "Внутрішня помилка сервера": {
+    "de": "Interner Serverfehler",
+    "en": "Internal server error",
+    "tr": "Sunucu iç hatası",
+    "ar": "خطأ داخلي في الخادم"
+  },
+  "Некоректна відповідь сервера": {
+    "de": "Ungültige Serverantwort",
+    "en": "Invalid server response",
+    "tr": "Geçersiz sunucu yanıtı",
+    "ar": "استجابة خادم غير صالحة"
+  },
+  "Помилка сервера": {
+    "de": "Serverfehler",
+    "en": "Server error",
+    "tr": "Sunucu hatası",
+    "ar": "خطأ في الخادم"
+  },
+  "Старт": {
+    "de": "Start",
+    "en": "GO",
+    "tr": "Başlangıç",
+    "ar": "البداية"
+  },
+  "Коричнева": {
+    "de": "Braun",
+    "en": "Brown",
+    "tr": "Kahverengi",
+    "ar": "بني"
+  },
+  "Блакитна": {
+    "de": "Hellblau",
+    "en": "Light blue",
+    "tr": "Açık mavi",
+    "ar": "أزرق فاتح"
+  },
+  "Рожева": {
+    "de": "Rosa",
+    "en": "Pink",
+    "tr": "Pembe",
+    "ar": "وردي"
+  },
+  "Помаранчева": {
+    "de": "Orange",
+    "en": "Orange",
+    "tr": "Turuncu",
+    "ar": "برتقالي"
+  },
+  "Червона": {
+    "de": "Rot",
+    "en": "Red",
+    "tr": "Kırmızı",
+    "ar": "أحمر"
+  },
+  "Жовта": {
+    "de": "Gelb",
+    "en": "Yellow",
+    "tr": "Sarı",
+    "ar": "أصفر"
+  },
+  "Зелена": {
+    "de": "Grün",
+    "en": "Green",
+    "tr": "Yeşil",
+    "ar": "أخضر"
+  },
+  "Темно-синя": {
+    "de": "Dunkelblau",
+    "en": "Dark blue",
+    "tr": "Koyu mavi",
+    "ar": "أزرق داكن"
+  },
+  "Громадська колода": {
+    "de": "Gemeinschaft",
+    "en": "Community chest",
+    "tr": "Kamu sandığı",
+    "ar": "صندوق المجتمع"
+  },
+  "Податок": {
+    "de": "Steuer",
+    "en": "Tax",
+    "tr": "Vergi",
+    "ar": "ضريبة"
+  },
+  "Додатковий податок": {
+    "de": "Zusatzsteuer",
+    "en": "Additional tax",
+    "tr": "Ek vergi",
+    "ar": "ضريبة إضافية"
+  },
+  "В'язниця": {
+    "de": "Gefängnis",
+    "en": "Jail",
+    "tr": "Hapishane",
+    "ar": "السجن"
+  },
+  "Безкоштовна стоянка": {
+    "de": "Frei parken",
+    "en": "Free parking",
+    "tr": "Ücretsiz park",
+    "ar": "موقف مجاني"
+  },
+  "Відправлення до в'язниці": {
+    "de": "Gehe ins Gefängnis",
+    "en": "Go to jail",
+    "tr": "Hapishaneye git",
+    "ar": "اذهب إلى السجن"
+  },
+  "Витягнути картку": {
+    "de": "Karte ziehen",
+    "en": "Draw card",
+    "tr": "Kart çek",
+    "ar": "اسحب بطاقة"
+  },
+  "Правила в'язниці": {
+    "de": "Gefängnisregeln",
+    "en": "Jail rules",
+    "tr": "Hapishane kuralları",
+    "ar": "قواعد السجن"
+  },
+  "Нічого не відбувається": {
+    "de": "Nichts passiert",
+    "en": "Nothing happens",
+    "tr": "Hiçbir şey olmaz",
+    "ar": "لا يحدث شيء"
+  },
+  "Бабки зайшли!": {
+    "de": "Geld ist da!",
+    "en": "Money's in!",
+    "tr": "Para geldi!",
+    "ar": "وصلت النقود!"
+  },
+  "Податкова: держава теж хоче їсти": {
+    "de": "Finanzamt: Der Staat hat auch Hunger",
+    "en": "Tax office: The state is hungry too",
+    "tr": "Vergi dairesi: Devlet de acıkır",
+    "ar": "الضرائب: الدولة جائعة أيضًا"
+  },
+  "Міграційна служба / просто в гостях": {
+    "de": "Ausländerbehörde / nur zu Besuch",
+    "en": "Immigration office / just visiting",
+    "tr": "Göç dairesi / sadece ziyaret",
+    "ar": "مكتب الهجرة / زيارة فقط"
+  },
+  "Міграційна служба / в гостях": {
+    "de": "Ausländerbehörde / Besuch",
+    "en": "Immigration office / visiting",
+    "tr": "Göç dairesi / ziyaret",
+    "ar": "مكتب الهجرة / زيارة"
+  },
+  "Неділя: все закрито": {
+    "de": "Sonntag: Alles geschlossen",
+    "en": "Sunday: Everything is closed",
+    "tr": "Pazar: Her yer kapalı",
+    "ar": "الأحد: كل شيء مغلق"
+  },
+  "Все закрито": {
+    "de": "Alles geschlossen",
+    "en": "Everything closed",
+    "tr": "Her yer kapalı",
+    "ar": "كل شيء مغلق"
+  },
+  "Не вистачає документа!": {
+    "de": "Ein Dokument fehlt!",
+    "en": "Missing document!",
+    "tr": "Belge eksik!",
+    "ar": "مستند مفقود!"
+  },
+  "На 10": {
+    "de": "Auf Feld 10",
+    "en": "Go to 10",
+    "tr": "10'a git",
+    "ar": "اذهب إلى ١٠"
+  },
+  "Нахцалюнг: ти надто добре грівся": {
+    "de": "Nachzahlung: Zu gut geheizt",
+    "en": "Extra bill: You heated too much",
+    "tr": "Ek fatura: Fazla ısındın",
+    "ar": "فاتورة إضافية: استخدمت التدفئة كثيرًا"
+  },
+  "Шенау": {
+    "de": "Schönau",
+    "en": "Schönau",
+    "tr": "Schönau",
+    "ar": "شوناو"
+  },
+  "Вальдгоф": {
+    "de": "Waldhof",
+    "en": "Waldhof",
+    "tr": "Waldhof",
+    "ar": "فالد هوف"
+  },
+  "Центральний вокзал DB": {
+    "de": "DB Hauptbahnhof",
+    "en": "DB central station",
+    "tr": "DB merkez istasyonu",
+    "ar": "محطة DB المركزية"
+  },
+  "Фогельштанг": {
+    "de": "Vogelstang",
+    "en": "Vogelstang",
+    "tr": "Vogelstang",
+    "ar": "فوغلشتانغ"
+  },
+  "Неккарштадт-Захід": {
+    "de": "Neckarstadt-West",
+    "en": "Neckarstadt-West",
+    "tr": "Neckarstadt-West",
+    "ar": "نيكارشتات الغربية"
+  },
+  "Кеферталь": {
+    "de": "Käfertal",
+    "en": "Käfertal",
+    "tr": "Käfertal",
+    "ar": "كيفرتال"
+  },
+  "Гартенштадт": {
+    "de": "Gartenstadt",
+    "en": "Gartenstadt",
+    "tr": "Gartenstadt",
+    "ar": "غارتنشتات"
+  },
+  "MVV: електрика": {
+    "de": "MVV: Strom",
+    "en": "MVV: electricity",
+    "tr": "MVV: elektrik",
+    "ar": "MVV: الكهرباء"
+  },
+  "Райнау": {
+    "de": "Rheinau",
+    "en": "Rheinau",
+    "tr": "Rheinau",
+    "ar": "رايناو"
+  },
+  "Неккарау": {
+    "de": "Neckarau",
+    "en": "Neckarau",
+    "tr": "Neckarau",
+    "ar": "نيكاراو"
+  },
+  "Трамвай RNV": {
+    "de": "RNV Straßenbahn",
+    "en": "RNV tram",
+    "tr": "RNV tramvayı",
+    "ar": "ترام RNV"
+  },
+  "Юнгбуш": {
+    "de": "Jungbusch",
+    "en": "Jungbusch",
+    "tr": "Jungbusch",
+    "ar": "يونغبوش"
+  },
+  "Франклін": {
+    "de": "Franklin",
+    "en": "Franklin",
+    "tr": "Franklin",
+    "ar": "فرانكلين"
+  },
+  "Спінеллі": {
+    "de": "Spinelli",
+    "en": "Spinelli",
+    "tr": "Spinelli",
+    "ar": "سبينيلي"
+  },
+  "Лінденгоф": {
+    "de": "Lindenhof",
+    "en": "Lindenhof",
+    "tr": "Lindenhof",
+    "ar": "ليندن هوف"
+  },
+  "Фойденгайм": {
+    "de": "Feudenheim",
+    "en": "Feudenheim",
+    "tr": "Feudenheim",
+    "ar": "فويدنهايم"
+  },
+  "Остштадт": {
+    "de": "Oststadt",
+    "en": "Oststadt",
+    "tr": "Oststadt",
+    "ar": "أوستشتات"
+  },
+  "Автобус RNV": {
+    "de": "RNV Bus",
+    "en": "RNV bus",
+    "tr": "RNV otobüsü",
+    "ar": "حافلة RNV"
+  },
+  "Музей технологій": {
+    "de": "Technoseum",
+    "en": "Technoseum",
+    "tr": "Teknoloji müzesi",
+    "ar": "متحف التكنولوجيا"
+  },
+  "Луїзенпарк": {
+    "de": "Luisenpark",
+    "en": "Luisenpark",
+    "tr": "Luisenpark",
+    "ar": "لويزن بارك"
+  },
+  "MVV: вода": {
+    "de": "MVV: Wasser",
+    "en": "MVV: water",
+    "tr": "MVV: su",
+    "ar": "MVV: المياه"
+  },
+  "САП Арена": {
+    "de": "SAP Arena",
+    "en": "SAP Arena",
+    "tr": "SAP Arena",
+    "ar": "ساب أرينا"
+  },
+  "Ринкова площа": {
+    "de": "Marktplatz",
+    "en": "Market square",
+    "tr": "Pazar meydanı",
+    "ar": "ساحة السوق"
+  },
+  "Парадна площа": {
+    "de": "Paradeplatz",
+    "en": "Paradeplatz",
+    "tr": "Paradeplatz",
+    "ar": "ساحة باراده"
+  },
+  "Планкен": {
+    "de": "Planken",
+    "en": "Planken",
+    "tr": "Planken",
+    "ar": "بلانكن"
+  },
+  "Мангаймський порт": {
+    "de": "Mannheimer Hafen",
+    "en": "Mannheim port",
+    "tr": "Mannheim limanı",
+    "ar": "ميناء مانهايم"
+  },
+  "Мангаймський палац": {
+    "de": "Mannheimer Schloss",
+    "en": "Mannheim Palace",
+    "tr": "Mannheim Sarayı",
+    "ar": "قصر مانهايم"
+  },
+  "Водонапірна вежа": {
+    "de": "Wasserturm",
+    "en": "Water tower",
+    "tr": "Su kulesi",
+    "ar": "برج المياه"
+  },
+  "+200 € при проходженні або зупинці": {
+    "de": "+200 € beim Passieren oder Landen",
+    "en": "+€200 when passing or landing",
+    "tr": "Geçerken veya durunca +200 €",
+    "ar": "+٢٠٠ يورو عند المرور أو الوقوف"
+  },
+  "Безпосередньо на 10; без зарплати; кінець ходу": {
+    "de": "Direkt auf Feld 10; kein Gehalt; Zugende",
+    "en": "Go directly to 10; no salary; end turn",
+    "tr": "Doğrudan 10'a git; maaş yok; tur sonu",
+    "ar": "اذهب مباشرة إلى ١٠؛ بلا راتب؛ نهاية الدور"
+  },
+  "Ігрове поле Мангайм: термінів немає": {
+    "de": "Spielfeld Mannheim: Keine Termine frei",
+    "en": "Mannheim board: No appointments available",
+    "tr": "Mannheim oyun tahtası: Randevu yok",
+    "ar": "لوحة مانهايم: لا مواعيد متاحة"
+  }
+}
