@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createServer } from 'node:http';
 import { Script } from 'node:vm';
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const dict=JSON.parse(html.match(/const dict=(\{[^\n]+\});\nconst languages/)[1]);
 const data=JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
@@ -199,7 +201,7 @@ async function verifyBankerModes(source,gameData,crypto,assert){
   }
  }
  const module={exports:{}};
- new Function('require','module','process',source)(name=>name==='pg'?{Pool}:name==='node:crypto'?crypto:gameData,module,{env:{}});
+ new Function('require','module','process',source)(name=>name==='pg'?{Pool}:name==='node:crypto'?crypto:name==='../auction.js'?require('../server/auction.js'):gameData,module,{env:{}});
  const keys=Array.from({length:10},()=>randomBytes(16).toString('hex'));
  async function call(secret,action,extra={}){let status,result;const res={setHeader(){},status(s){status=s;return this},json(x){result=x;return this}};await module.exports({method:'POST',body:{secret,action,...extra}},res);return {status,...result}}
  const std=await call(keys[0],'create',{name:'Host'});
@@ -220,6 +222,29 @@ async function verifyBankerModes(source,gameData,crypto,assert){
  assert.equal((await call(keys[2],'op',{code:bank.code,asPlayer:true,request:randomBytes(16).toString('hex'),op:{type:'pay',to:begun.state.players[0].id,amount:50}})).status,403);
  const admin=await call(keys[2],'op',{code:bank.code,request:randomBytes(16).toString('hex'),op:{type:'pay',from:'bank',to:begun.state.players[0].id,amount:200}});assert.equal(admin.state.players[0].money,1700);
  const resume=await call(keys[2],'state',{code:bank.code});assert.equal(resume.bankerMode,'banker-only');assert.equal(resume.state.players.length,6);
+ // Drive real API handler through a mortgage bankruptcy and two authenticated bids.
+ const req=()=>randomBytes(16).toString('hex');
+ const hostOp=op=>call(keys[0],'op',{code:std.code,request:req(),op});
+ const playerOp=(secret,op,request=req())=>call(secret,'op',{code:std.code,request,op});
+ assert.equal((await hostOp({type:'buy',actor:std.id,id:1})).status,200);
+ const mortgage=await hostOp({type:'mortgage',actor:std.id,id:1});assert.equal(mortgage.status,200);
+ const debtor=mortgage.state.players.find(p=>p.id===std.id);
+ const bankrupted=await hostOp({type:'pay',from:std.id,to:'bank',amount:debtor.money});
+ assert.equal(bankrupted.status,200);assert.equal(bankrupted.state.players.find(p=>p.id===std.id).bankrupt,true);
+ assert.equal(bankrupted.state.assets[1].owner,null);
+ const auction=bankrupted.state.auction.active;assert.equal(auction.turn,j.id);
+ const forbidden=await hostOp({type:'pay',from:'bank',to:j.id,amount:10});assert.equal(forbidden.status,409);
+ const wrong=await playerOp(keys[0],{type:'auctionBid',auctionId:auction.id,turnNo:auction.turnNo,amount:10});assert.equal(wrong.status,403);
+ const opBid={type:'auctionBid',auctionId:auction.id,turnNo:auction.turnNo,amount:10},bidRequest=req();
+ const before=bankrupted.state.players.find(p=>p.id===j.id).money;
+ const won=await playerOp(keys[1],opBid,bidRequest);assert.equal(won.status,200);assert.equal(won.state.assets[1].owner,j.id);assert.equal(won.state.players.find(p=>p.id===j.id).money,before-10);
+ const duplicate=await playerOp(keys[1],opBid,bidRequest);assert.equal(duplicate.status,200);assert.equal(duplicate.state.players.find(p=>p.id===j.id).money,before-10);
+ const badPay=await playerOp(keys[0],{type:'pay',to:j.id,amount:1});assert.equal(badPay.status,400);
+ // Banker-only host can run an auction but cannot make bids.
+ const startedAuction=await call(keys[2],'op',{code:bank.code,request:req(),op:{type:'auction',id:3}});assert.equal(startedAuction.status,200);
+ const lot=startedAuction.state.auction.active;
+ assert.equal((await call(keys[2],'op',{code:bank.code,request:req(),op:{type:'auctionBid',auctionId:lot.id,turnNo:lot.turnNo,amount:10}})).status,403);
+
 }
 
 test('banker modes and player-scoped room operations',async()=>verifyBankerModes(readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8'),JSON.parse(readFileSync(new URL('../server/game-data.json',import.meta.url),'utf8')),await import('node:crypto'),assert));
