@@ -282,3 +282,22 @@ if(process.env.MM_BROWSER==='1'){
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
  });
 }
+
+
+test('guided turns enforce ownership, phase, stale requests, rent, doubles and jail',()=>{
+ const source=readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8');
+ const body=source.slice(source.indexOf('function createTurnEngine('),source.indexOf('const Turn=createTurnEngine('));
+ const factory=new Script(body+'\ncreateTurnEngine').runInNewContext();
+ const D=JSON.parse(readFileSync(new URL('../server/game-data.json',import.meta.url),'utf8'));
+ let dice=[2,3,1,1,1,1,1,1];
+ const E={rent:()=>25},Mail={issue:()=>({id:'letter'})},check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const T=factory(D,E,Mail,()=>dice.shift(),check);
+ const p={gameMode:'assisted',state:{players:[{id:'a'},{id:'b'}],assets:{5:{owner:'b',level:0,mortgaged:false}}}};
+ T.init(p);
+ const act=(id,type,serial=p.state.turn.serial)=>T.operate(p,id,{type,serial});
+ assert.throws(()=>act('b','turnRoll'));act('a','turnRoll');assert.equal(p.state.turn.landing.cell,5);assert.equal(p.state.turn.landing.amount,25);
+ assert.throws(()=>act('a','turnRoll'));assert.throws(()=>act('a','turnEnd'));act('a','turnArrive');act('a','turnEnd');assert.equal(p.state.turn.actor,'b');
+ p.state.turn.positions.b=9;
+ for(let i=0;i<2;i++){act('b','turnRoll');act('b','turnArrive');act('b','turnEnd');}
+ act('b','turnRoll');assert.equal(p.state.turn.positions.b,10);assert.equal(p.state.turn.landing.kind,'jail');assert.equal(p.state.turn.jail.b,1);
+});
