@@ -24,4 +24,16 @@ node build.mjs ../../.. /tmp/mm-art /tmp/mm-out
 python3 -I install.py /tmp/mm-out <folder with print/assets/...zip> ../../..
 ```
 
+## Card sheets
+
+`cards/mannheim-cards-{properties,chance,chest}-{uk,de,en,tr,ar}.pdf`: the 28 deeds and both 16-card decks, A4, 63 × 88 mm, nine cards per sheet. Pages alternate front / back; backs are mirrored for duplex printing flipped on the long edge. For single-sided printing print the odd pages. Print at 100% / actual size.
+
+On phones the print studio's «Друк / PDF» button opens these files, because mobile browsers rescale the live page when printing. `tests/print-cards.test.mjs` checks every file and its page count.
+
+Rebuild (fonts as above):
+
+```
+node print/build/cards/build.mjs . print/build/illustrated/node_modules/@fontsource print/cards
+```
+
 The older vector edition (`mannheim-board-*.svg`, `build/board-generator.js`) is kept for reference.
