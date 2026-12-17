@@ -30,6 +30,14 @@ function startNext(s,D,now){
   advance(s,D,now);
  }
 }
+function declare(p,D,id,now=Date.now()){
+ const s=p.state,q=s.players.find(x=>x.id===id&&!x.bankrupt);if(!q)return false;
+ q.bankrupt=true;q.bankruptAt=now;const owned=D.properties.filter(d=>s.assets[d.id]?.owner===id);
+ if(owned.length){const b=book(s);for(const d of owned){s.assets[d.id]={owner:null,level:0,mortgaged:false};b.queue.push({property:d.id,debtor:id})}}
+ log(s,q.name+" · Банкрутство",0,id,"bank",now);
+ const m=p.mail;if(m){if(m.active?.actor===id){m.decks[m.active.deck].push(m.active.card);m.active=null}for(const h of m.held.filter(x=>x.actor===id))m.decks[h.deck].push(h.card);m.held=m.held.filter(x=>x.actor!==id)}
+ return true
+}
 function reconcile(p,D,now=Date.now()){
  if(!p.started||p.closed)return false;
  const s=p.state;let changed=false;
@@ -39,11 +47,12 @@ function reconcile(p,D,now=Date.now()){
   if(q.money!==0)continue;
   const owned=D.properties.filter(d=>s.assets[d.id]?.owner===q.id);
   if(!owned.length||!owned.every(d=>{const a=s.assets[d.id];return a.mortgaged&&!a.level}))continue;
-  q.bankrupt=true;q.bankruptAt=now;changed=true;
-  const b=book(s);
-  for(const d of owned){s.assets[d.id]={owner:null,level:0,mortgaged:false};b.queue.push({property:d.id,debtor:q.id})}
-  log(s,q.name+" · Банкрутство",0,q.id,"bank",now);
-  const m=p.mail;if(m){if(m.active?.actor===q.id){m.decks[m.active.deck].push(m.active.card);m.active=null}for(const h of m.held.filter(x=>x.actor===q.id))m.decks[h.deck].push(h.card);m.held=m.held.filter(x=>x.actor!==q.id)}
+  if(s.economy?.investments?.[q.id]>0||p.variant==="business"&&(s.economy?.loans?.[q.id]||0)+200<=1000)continue;
+  if(s.turn?.obligations?.some(d=>!d.paid&&d.to===q.id))continue;
+  if(s.turn?.actor===q.id&&s.turn.phase==="move"&&s.turn.landing?.salary)continue;
+  if(p.mail?.active?.actor===q.id)continue;
+  if(p.mail?.active?.blockedMoves?.some(d=>d.to===q.id))continue;
+  declare(p,D,q.id,now);changed=true;
  }
  const b=s.auction;if(!b)return changed;
  if(b.active&&now>=b.active.deadline){b.active.passed.push(b.active.turn);advance(s,D,now);changed=true}
@@ -66,4 +75,4 @@ function open(p,D,property,now=Date.now()){
  const s=p.state,b=book(s),asset=s.assets[property];check(Number.isInteger(property)&&D.properties.some(d=>d.id===property)&&asset&&!asset.owner,"Об’єкт уже має власника",400);check(!b.active&&!b.queue.length,"Триває аукціон");b.queue.push({property,debtor:null});startNext(s,D,now);
 }
 function blocked(s,id){return id!=="bank"&&s.players.some(p=>p.id===id&&p.bankrupt)}
-module.exports={reconcile,operate,open,blocked,TURN_MS,MIN_BID};
+module.exports={reconcile,operate,open,blocked,declare,TURN_MS,MIN_BID};

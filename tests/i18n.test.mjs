@@ -342,3 +342,28 @@ test('optional modes: quick winner, crisis, hardcore and team rules',()=>{
  const h=make('hardcore');h.state.turn.deadline=0+1;assert.equal(R.reconcile(h),true);assert.equal(h.state.turn.actor,'p1');
  const t=make('team',4);t.state.players[1].bankrupt=t.state.players[3].bankrupt=true;assert.equal(R.reconcile(t),true);assert.equal(t.state.economy.winners.join(','),'p0,p2');
 });
+
+
+test('regressions: exact debts, mail insolvency, investment protection, hardcore pause and manual history',()=>{
+ const source=readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8'),D=JSON.parse(readFileSync(new URL('../server/game-data.json',import.meta.url),'utf8'));
+ const extract=(name,after)=>source.slice(source.indexOf('function '+name+'('),source.indexOf(after))+'\n'+name;
+ const E=new Script(extract('createBankEngine','const E=createBankEngine(')).runInNewContext()(D),Auction=require('../server/auction.js');
+ let seq=0,dice=[];const randomInt=(a,b)=>b===undefined?0:(dice.shift()??a),check=(v,m)=>{if(!v)throw Error(m)};
+ const Mail=new Script(extract('createMailEngine','const Mail=createMailEngine(')).runInNewContext()(D,E,randomInt,()=>String(++seq));
+ const R=new Script(extract('createRules','const Rules=createRules(')).runInNewContext({randomInt})(D,E,Auction,check);
+ const T=new Script(extract('createTurnEngine','const Turn=createTurnEngine(')).runInNewContext({Rules:R})(D,E,Mail,randomInt,check);
+ const make=(variant='classic')=>{const p={started:true,gameMode:'assisted',rulesVersion:2,variant,state:E.fresh(['A','B','C'])};T.init(p);R.init(p);Mail.init(p);return p};
+ const p=make();p.state.assets[5].owner='p1';dice=[2,3];T.operate(p,'p0',{type:'turnRoll',serial:1});T.operate(p,'p0',{type:'turnArrive',serial:2});
+ const ref={serial:3,keys:['rent'],remaining:25};R.checkDebtRef(p,'p0','p1',ref);
+ p.state=E.apply(p.state,{type:'pay',from:'p0',to:'p1',amount:10});R.credit(p,'p0','p1',10);assert.throws(()=>R.checkDebtRef(p,'p0','p1',ref));
+ assert.equal(p.state.turn.obligations[0].settled,10);R.operate(p,'p0',{type:'turnSettle',key:'rent',serial:3},'r');assert.equal(p.state.players[0].money,1475);assert.equal(p.state.players[1].money,1525);assert.equal(R.clear(p),true);
+ const m=make();m.state.players[0].money=0;m.state.turn.phase='mail';m.state.turn.mailId='m';m.mail.active={id:'m',actor:'p0',deck:'chest',cell:2,card:'J11',phase:'revealed'};Mail.autoSettle(m);assert.equal(R.mailRecovery(m,'p0'),true);R.operate(m,'p0',{type:'turnBankrupt',serial:1},'b');assert.equal(m.state.players[0].bankrupt,true);assert.equal(m.mail.active,null);
+ const j=make();j.state.players[1].money=5;j.state.turn.phase='mail';j.state.turn.mailId='j';j.mail.active={id:'j',actor:'p0',deck:'chest',cell:2,card:'J06',phase:'revealed'};Mail.autoSettle(j);R.operate(j,'p1',{type:'turnBankrupt',serial:1},'b');Mail.autoSettle(j);T.reconcile(j);assert.equal(j.state.players[0].money,1515);assert.equal(j.state.turn.phase,'land');
+ const b=make('business');b.state.players[0].money=0;b.state.assets[1]={owner:'p0',level:0,mortgaged:true};b.state.economy.investments.p0=500;Auction.reconcile(b,D);assert.equal(!!b.state.players[0].bankrupt,false);
+ const k=make();k.state.players[0].money=100;k.state.turn.phase='land';k.state.turn.obligations=[{key:'fee',from:'p0',to:'bank',amount:50,paid:false},{key:'rent',from:'p0',to:'p1',amount:60,paid:false}];R.operate(k,'p0',{type:'turnBankrupt',serial:1},'b');assert.equal(k.state.players[1].money,1550);
+ const hc=make('hardcore');hc.state.turn.deadline=1;assert.throws(()=>T.operate(hc,'p0',{type:'turnRoll',serial:1}));R.reconcile(hc);assert.equal(hc.state.turn.actor,'p1');
+ const pause=make('hardcore'),now=Date.now();pause.state.turn.deadline=now+20000;Auction.open(pause,D,1,now);R.clock(pause,now);assert.equal(pause.state.turn.clockRemaining,20000);
+ for(let i=0;pause.state.auction.active&&i<10;i++){const lot=pause.state.auction.active;Auction.operate(pause,D,lot.turn,{type:'auctionPass',auctionId:lot.id,turnNo:lot.turnNo},now+1000)}
+ R.clock(pause,now+90000);assert.equal(pause.state.turn.deadline,now+110000);assert.equal(pause.state.turn.actor,'p0');
+ const manual=make();delete manual.state.turn;manual.state.economy.history=[];R.manualSnapshot(manual);assert.equal(R.manualSnapshot(manual),false);manual.state=E.apply(manual.state,{type:'pay',from:'p0',to:'p1',amount:25});assert.equal(R.manualSnapshot(manual),true);assert.equal(manual.state.economy.history.length,2);
+});
