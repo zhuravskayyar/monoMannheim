@@ -729,6 +729,117 @@ window.mmLocale=Object.freeze({get language(){return current},set:apply,t,covera
 .bt-shell .bt-tabs button>span,.bt-shell .bt-segments button>span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:560px){.bt-shell .bt-tabs button,.bt-shell .bt-segments button{flex-direction:row;gap:6px!important}}
 body[data-mode="host"] #room-panel .room-host-head small{color:#6d5a96;font-weight:800}
+
+/* Compact turn panel: fewer screens to scroll */
+#mm-turn{padding:13px 14px}
+#mm-turn .mm-turn-top strong{font-size:20px}
+#mm-turn .mm-turn-cash{flex-shrink:0;padding:5px 10px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;font-weight:850;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#mm-turn p{margin:6px 0}
+#mm-turn .mm-dice{margin:8px 0;gap:10px}
+#mm-turn .mm-die{width:48px;height:48px}
+#mm-turn .mm-turn-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+#mm-turn .mm-turn-pair>button{margin:0;padding:10px 8px;line-height:1.2}
+#mm-turn .mm-rule-debt.mm-turn-pair{border:0;padding:0;margin:9px 0 0}
+#mm-turn .mm-rule-debt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 10px;margin:8px 0}
+#mm-turn .mm-rule-debt>span{flex:1 1 auto}
+#mm-turn .mm-rule-debt>b{font-size:18px}
+#mm-turn .mm-rule-debt>button{flex:1 1 110px;margin:0;width:auto}
+#mm-turn .mm-rule-debt>small{flex:1 1 100%}
+#mm-turn .mm-turn-hint{margin-top:8px}
+#mm-turn .mm-turn-deed.mm-land{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;align-items:center;margin:8px 0;padding:10px 12px}
+#mm-turn .mm-turn-deed.mm-land>.mm-land-art{grid-column:1;grid-row:1/3;width:72px;height:72px;margin:0}
+#mm-turn .mm-turn-deed.mm-land>small,#mm-turn .mm-turn-deed.mm-land>strong{grid-column:2}
+#mm-turn .mm-turn-deed.mm-land>small{align-self:end}
+#mm-turn .mm-turn-deed.mm-land>strong{align-self:start;font-size:18px;line-height:1.2}
+#mm-turn .mm-turn-deed.mm-land:not(:has(>.mm-land-art))>small,#mm-turn .mm-turn-deed.mm-land:not(:has(>.mm-land-art))>strong{grid-column:1/-1}
+#mm-turn .mm-turn-deed.mm-land>div{grid-column:1/-1;margin-top:8px;padding:8px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+#mm-turn .mm-turn-deed.mm-land>div>span{flex:1 1 auto}
+#mm-turn .mm-turn-deed.mm-land>div>b{font-size:22px}
+#mm-turn .mm-turn-deed.mm-land>div>small{flex:1 1 100%}
+#mm-turn .mm-turn-deed>.mm-land-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px 8px;margin:8px 0 0;padding:8px 0}
+#mm-turn .mm-turn-deed>.mm-land-facts>span{display:grid;gap:1px;min-width:0}
+#mm-turn .mm-turn-deed>.mm-land-facts small{color:#6e657e;font-size:10.5px;line-height:1.15}
+#mm-turn .mm-turn-deed>.mm-land-facts b{font-size:13px;font-weight:800;text-align:start;white-space:nowrap}
+body:is([data-mode="player"],[data-mode="host"]) #mm-language{margin-bottom:8px;padding:2px;border-radius:12px}
+body:is([data-mode="player"],[data-mode="host"]) #mm-language .mm-lang-button{flex-basis:36px;width:36px;height:34px;min-width:36px;min-height:34px;border-radius:9px}
+body:is([data-mode="player"],[data-mode="host"]) #mm-language .mm-lang-button svg{width:24px;height:16px}
+
+/* Compact wallet */
+#room-panel .wallet-top{padding:2px 1px 2px}
+#room-panel .wallet-top h2{font-size:clamp(21px,6vw,26px);margin:2px 0}
+#room-panel .wallet-top>button{min-height:40px}
+#room-panel .wallet-balance-panel{min-height:0;padding:11px 16px 12px;border-radius:19px;margin-top:6px}
+#room-panel .wallet-balance-panel>strong{font-size:clamp(30px,8.6vw,40px);margin-top:1px}
+#room-panel .uc-card-flip{margin-top:10px;max-width:310px;margin-inline:auto}
+#room-panel .uc-card-flip .uc-card-face{min-height:0;aspect-ratio:1.72}
+#room-panel .mm-card-tools{margin-top:2px}
+#room-panel .mm-card-tools button{min-height:36px}
+#room-panel .wallet-actions button{min-height:56px!important;grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr);justify-content:center;justify-items:start;text-align:start;gap:8px;padding:8px 10px;line-height:1.2}
+#room-panel .wallet-actions button span,#room-panel .wallet-actions button svg{width:22px;height:22px}
+
+/* Compact auction */
+.mm-auction-card{padding:14px}
+.mm-auction-clock{margin:8px 0 10px}
+.mm-auction-lot{padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:end}
+.mm-auction-lot>*{grid-column:1}
+.mm-auction-card .mm-auction-lot h2{font-size:19px;margin:2px 0 6px}
+.mm-auction-lot>.mm-auction-price{grid-column:2;font-size:clamp(26px,7.5vw,36px)}
+.mm-auction-lot>.mm-auction-row{grid-column:1/-1;margin-top:4px}
+.mm-auction-card>.mm-auction-row[style]{margin-top:8px!important}
+.mm-auction-players{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:8px 0}
+.mm-auction-person{padding:6px 8px}
+.mm-auction-actions{margin-top:8px;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);align-items:end}
+.mm-auction-actions label{grid-column:auto}
+.mm-auction-actions input{margin-top:3px;padding:9px 10px;font-size:18px;min-height:48px}
+.mm-auction-actions button{line-height:1.15;padding:4px 6px;overflow-wrap:normal;font-size:13px}
+.mm-auction-card>.mm-auction-caption{display:inline;margin:0;font-size:11.5px;line-height:1.4}
+.mm-auction-card>.mm-auction-caption:first-of-type:before{content:"";display:block;margin-top:8px}
+.mm-auction-card>.mm-auction-caption+.mm-auction-caption:before{content:" "}
+.mm-auction-error:empty{display:none}
+
+.mm-auction-lot>small:nth-of-type(2){grid-column:2;grid-row:1;text-align:end}
+.mm-auction-lot>small:first-of-type{grid-row:1}
+.mm-auction-lot>h2{grid-row:2}
+.mm-auction-lot>.mm-auction-price{grid-row:2;align-self:start}
+.mm-auction-lot>.mm-auction-row{grid-row:3}
+.mm-auction-person{overflow-wrap:normal}
+
+/* Compact banker */
+#view .bt-shell .bt-title{margin:8px 0 10px}
+#view .bt-shell .bt-players{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+#view .bt-shell .bt-player{min-height:96px!important;padding:8px 9px}
+#view .bt-shell .bt-player>strong{font-size:clamp(17px,5vw,24px)}
+.bt-picked{font-style:normal}
+@media(max-width:560px){#view .bt-shell .bt-picked{display:none}}
+#view .bt-shell .bt-tabs{margin:12px 0 10px}
+#view .bt-shell .bt-quick{gap:6px;margin-bottom:10px}
+#view .bt-shell .bt-quickpay{min-height:56px;padding:7px 10px}
+#view .bt-shell .bt-route{margin:10px 0;padding:9px 11px}
+#view .bt-shell .bt-amountbox{padding:2px 0 8px}
+#view .bt-shell .bt-proprow{min-height:46px;padding:6px 10px}
+#room-panel .mm-host-send{min-height:52px;padding-top:7px;padding-bottom:7px}
+
+/* Compact deed sheet */
+#uc-deed-dialog .uc-deed-top{margin-bottom:6px}
+#uc-deed-dialog .uc-deed-art{padding:10px 12px;border-top-width:9px}
+#uc-deed-dialog .uc-deed-art h2{font-size:22px;margin:2px 0}
+#uc-deed-dialog .uc-deed-art p{margin:4px 0}
+#uc-deed-dialog .uc-deed-art strong{font-size:20px}
+#uc-deed-dialog .uc-deed-art .uc-set-mark{margin-top:4px}
+#uc-deed-dialog .uc-deed-info{grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:8px 0}
+#uc-deed-dialog .uc-deed-info>div{padding:6px 8px}
+#uc-deed-dialog .uc-deed-info small{font-size:10.5px;line-height:1.15}
+#uc-deed-dialog .uc-deed-info b{font-size:15px;margin-top:2px}
+#uc-deed-dialog .uc-deed-rents{padding:4px 8px}
+#uc-deed-dialog .uc-deed-rent{padding:4px 7px}
+#uc-deed-dialog .uc-deed-actions{margin-top:8px;gap:6px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+
+/* Compact lobby header: logo beside title */
+#room-panel .room-lobby{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px}
+#room-panel .room-lobby>*{grid-column:1/-1;min-width:0}
+#room-panel .room-lobby>.room-logo{grid-column:1;grid-row:1/3;margin:0 0 4px;align-self:center}
+#room-panel .room-lobby>h2{grid-column:2;grid-row:1;margin:0;align-self:end;font-size:clamp(32px,9vw,50px)}
+#room-panel .room-lobby>.mm-brand-subtitle{grid-column:2;grid-row:2;margin:0 0 14px;align-self:start}
 </style></head>
 <body data-mode="lobby"><header><p>Quadratestadt / настільна гра / банк та друкарня</p><h1>Мангайм: термінів немає</h1><div class="sub">40 клітинок · 60 карток · класичний баланс · українською</div></header>
 <main><section id="room-panel"></section><dialog id="wallet-pay"></dialog><button id="back-game" type="button">← Назад до гри</button><nav aria-label="Компоненти"><button data-view="bank">Банк і облік</button><button data-view="board" aria-pressed="true">Поле</button><button data-view="properties">Власність · 28</button><button data-view="chance">Німецькі пригоди · 16</button><button data-view="chest">Джобцентр · 16</button><button data-view="rules">Правила</button></nav>
@@ -866,7 +977,7 @@ function mountBank(D,root,escape,color,createBankEngine){
  const levelName=a=>a.mortgaged?"Заставлено":a.level===5?"Готель":a.level?a.level+" буд.":"Без забудови";
  function card(q,i){
    const count=Object.values(state.assets).filter(x=>x.owner===q.id).length, delta=q.money-(previous[q.id]??q.money);
-   return '<button type="button" data-bt-player="'+esc(q.id)+'" data-bankrupt="'+!!q.bankrupt+'" class="bt-player '+(q.id===actor?"is-selected":"")+(delta>0?" mf-credit":delta<0?" mf-debit":"")+'" aria-pressed="'+(q.id===actor)+'" style="'+mmSkinStyle(q.design,i)+'"><div class="bt-cardtop"><span class="bt-avatar" translate="no">'+esc(initials(q.name))+'</span><span class="bt-cardmark">M<span>€</span></span></div><div class="bt-cardname" translate="no">'+esc(q.name)+'</div>'+(q.bankrupt?'<small>Банкрут</small>':"")+'<strong data-balance="'+q.money+'" data-old="'+(previous[q.id]??q.money)+'">'+fmt(q.money)+'</strong><div class="bt-cardbottom"><span>'+count+' власн.</span><span>'+(q.id===actor?ico("check")+" Обрано":"••••")+'</span></div>'+(delta?'<span class="bt-delta '+(delta<0?"negative":"")+'">'+(delta>0?"↑ +":"↓ −")+fmt(Math.abs(delta))+'</span>'+mannheimMoneyFX(delta):"")+'</button>';
+   return '<button type="button" data-bt-player="'+esc(q.id)+'" data-bankrupt="'+!!q.bankrupt+'" class="bt-player '+(q.id===actor?"is-selected":"")+(delta>0?" mf-credit":delta<0?" mf-debit":"")+'" aria-pressed="'+(q.id===actor)+'" style="'+mmSkinStyle(q.design,i)+'"><div class="bt-cardtop"><span class="bt-avatar" translate="no">'+esc(initials(q.name))+'</span><span class="bt-cardmark">M<span>€</span></span></div><div class="bt-cardname" translate="no">'+esc(q.name)+'</div>'+(q.bankrupt?'<small>Банкрут</small>':"")+'<strong data-balance="'+q.money+'" data-old="'+(previous[q.id]??q.money)+'">'+fmt(q.money)+'</strong><div class="bt-cardbottom"><span>'+count+' власн.</span><span>'+(q.id===actor?ico("check")+'<i class="bt-picked">Обрано</i>':"••••")+'</span></div>'+(delta?'<span class="bt-delta '+(delta<0?"negative":"")+'">'+(delta>0?"↑ +":"↓ −")+fmt(Math.abs(delta))+'</span>'+mannheimMoneyFX(delta):"")+'</button>';
  }
  function cashView(me){
   const n=amountValue(),from=direction==="give"?"bank":actor,to=direction==="take"?"bank":direction==="give"?actor:recipient;
@@ -1109,28 +1220,29 @@ function roomApp(D,bank,E){
  function dieSvg(n){const dots=[[40,40],[20,20],[60,60],[60,20],[20,60],[20,40],[60,40]],indices=[[],[0],[1,2],[1,0,2],[1,2,3,4],[1,2,3,4,0],[1,2,3,4,5,6]][n]||[0];return '<svg class="mm-die" viewBox="0 0 80 80" aria-hidden="true"><rect x="3" y="6" width="74" height="72" rx="17" fill="#b9bbca"/><rect x="3" y="2" width="74" height="72" rx="17" fill="#fff"/>'+indices.map(i=>'<circle cx="'+dots[i][0]+'" cy="'+dots[i][1]+'" r="6" fill="#272139"/>').join("")+'</svg>'}
  function renderTurn(force=false){
  const t=remote?.turn,m=document.body.dataset.mode;if(!room||!started||!t||!["host","player"].includes(m)){turnPanel.hidden=true;turnKey="";return}if(t.phase==="finished"){turnPanel.hidden=false;turnPanel.innerHTML='<div class="mm-turn-top"><div><small>'+rt("result")+'</small><strong>'+(remote.economy?.winners?.length?rt("winner")+' · '+remote.economy.winners.map(id=>esc(remote.players.find(x=>x.id===id)?.name||"")).join(", "):rt("result"))+'</strong></div></div>';return}
- const me=t.actor===room.id&&hasWallet()&&m==="player",current=remote.players.find(x=>x.id===t.actor),cell=D.board[t.positions[t.actor]??0],l=t.landing,prop=l&&D.properties.find(x=>x.id===l.cell),asset=prop&&remote.assets[prop.id],locale=window.mmLocale?.language||"uk",key=JSON.stringify([t,me,locale,online,turnBusy,remote.economy,remote.mail?.active?.shortfalls,remote.auction?.active?.id,asset,remote.players.map(x=>[x.id,x.name,x.money,x.bankrupt]),remote.assets]);if(!force&&key===turnKey)return;turnKey=key;turnPanel.hidden=false;
+ const me=t.actor===room.id&&hasWallet()&&m==="player",current=remote.players.find(x=>x.id===t.actor),cell=D.board[t.positions[t.actor]??0],l=t.landing,prop=l&&D.properties.find(x=>x.id===l.cell),asset=prop&&remote.assets[prop.id],locale=window.mmLocale?.language||"uk",key=JSON.stringify([t,me,locale,online,turnBusy,remote.economy,remote.mail?.active?.shortfalls,remote.auction?.active?.id,remote.mail?.held,asset,remote.players.map(x=>[x.id,x.name,x.money,x.bankrupt]),remote.assets]);if(!force&&key===turnKey)return;turnKey=key;turnPanel.hidden=false;
  const name=x=>esc(window.mmLocale?.t?.(x)||x),where=x=>x?'#'+x.id+' · '+name(x.name):"",money=n=>esc(fmt(n)),btn=(k,label,attr="")=>'<button type="button" data-turn="'+k+'" '+attr+'>'+(ruleWords[label]?rt(label):turnText(label))+'</button>',disabled=!online||turnBusy||!!remote.auction?.active;
  const art=id=>'<img class="mm-land-art" src="img/cells/cell-'+String(id).padStart(2,"0")+'.webp" alt="" decoding="async">';
  const landInfo=()=>{let kind=l.kind,amount=l.amount,owner=l.owner;if(prop&&asset&&kind!=="mailDone"){owner=asset.owner;kind=!owner?"free":owner===t.actor?"own":asset.mortgaged?"mortgaged":"rent";amount=kind==="free"?prop.price:kind==="rent"?E.rent(remote,prop.id,(t.dice||[3,4]).reduce((a,b)=>a+b,0)):0}const fixed=t.obligations?.find(d=>d.key==="rent"||d.key==="tax");if(fixed){kind=fixed.key;owner=fixed.to;amount=fixed.paid?0:Math.max(0,fixed.amount-(fixed.settled||0))}if(kind==="free"&&remote.economy)kind="freeBuy";return {kind,amount,owner}};
  const status=k=>turnText(k==="rest"?"done":k==="chance"||k==="chest"?"mail":k);
- const deedFacts=p=>{const label=x=>esc(window.mmT?.(x)||x);const rows=p.kind==="street"?p.rents.map((n,i)=>[["Базова оренда","Повна група","1 будинок","2 будинки","3 будинки","4 будинки","Готель"][i],money(n)]):p.kind==="transport"?[25,50,100,200].map((n,i)=>[(i+1)+" транспорт",money(n)]):[["1 підприємство","4 × кубики"],["2 підприємства","10 × кубики"]];return '<div class="mm-land-facts">'+rows.map(([a,b])=>'<span>'+label(a)+'</span><b>'+(/^[0-9]/.test(b)?b:label(b))+'</b>').join("")+(p.build?'<span>'+turnText("house")+'</span><b>'+money(p.build)+'</b>':'')+'<span>'+turnText("mortgageValue")+'</span><b>'+money(p.mortgage)+'</b></div>'};
- let body='<div class="mm-turn-top"><div><small>'+turnText("round")+' '+t.round+'</small><strong>'+(me?turnText("my"):turnText("waiting")+' · <bdi class="mm-nm" translate="no">'+esc(current?.name||"")+'</bdi>')+'</strong></div><span class="mm-turn-status">'+(me?'●':'○')+'</span></div>'+(t.jail?.[t.actor]&&t.phase==="roll"?'<p class="mm-turn-position mm-turn-jail">'+turnText("jailed")+' '+Math.min(3,t.jail[t.actor])+'/3</p>':'<p class="mm-turn-position">'+turnText("position")+' · '+where(cell)+'</p>');
+ const deedFacts=p=>{const label=x=>esc(window.mmT?.(x)||x);const rows=p.kind==="street"?p.rents.map((n,i)=>[["Базова оренда","Повна група","1 будинок","2 будинки","3 будинки","4 будинки","Готель"][i],money(n)]):p.kind==="transport"?[25,50,100,200].map((n,i)=>[(i+1)+" транспорт",money(n)]):[["1 підприємство","4 × кубики"],["2 підприємства","10 × кубики"]];return '<div class="mm-land-facts">'+rows.map(([a,b])=>'<span><small>'+label(a)+'</small><b>'+(/^[0-9]/.test(b)?b:label(b))+'</b></span>').join("")+(p.build?'<span><small>'+turnText("house")+'</small><b>'+money(p.build)+'</b></span>':'')+'<span><small>'+turnText("mortgageValue")+'</small><b>'+money(p.mortgage)+'</b></span></div>'};
+ const mine=remote.players.find(x=>x.id===room.id&&!x.bankrupt),lot=remote.auction?.active?.property===l?.cell;
+ let body='<div class="mm-turn-top"><div><small>'+turnText("round")+' '+t.round+'</small><strong>'+(me?turnText("my"):turnText("waiting")+' · <bdi class="mm-nm" translate="no">'+esc(current?.name||"")+'</bdi>')+'</strong></div>'+(mine?'<span class="mm-turn-cash" title="'+esc(window.mmT?.("Баланс")||"Баланс")+'">'+money(mine.money)+'</span>':'<span class="mm-turn-status">'+(me?'●':'○')+'</span>')+'</div>'+(t.jail?.[t.actor]&&t.phase==="roll"?'<p class="mm-turn-position mm-turn-jail">'+turnText("jailed")+' '+Math.min(3,t.jail[t.actor])+'/3</p>':l&&t.phase!=="roll"?'':'<p class="mm-turn-position">'+turnText("position")+' · '+where(cell)+'</p>');
  if(t.round===1&&t.starter&&t.firstRolls?.[t.starter]){const r=t.firstRolls[t.starter],d=r[r.length-1];body+='<p class="mm-turn-first">'+turnText("first")+' · <bdi translate="no">'+esc(remote.players.find(x=>x.id===t.starter)?.name||"")+'</bdi> · '+d[0]+' + '+d[1]+' = '+(d[0]+d[1])+'</p>'}
- if(!me&&l&&["move","land","mail"].includes(t.phase)){const x=landInfo(),ownerName=x.owner&&x.owner!=="bank"?remote.players.find(q=>q.id===x.owner)?.name:"";body+='<div class="mm-turn-deed mm-land" style="--turn-color:'+(prop?color(prop):"#6053b7")+'">'+art(l.cell)+'<small><bdi translate="no">'+esc(current?.name||"")+'</bdi> · '+turnText("landed")+'</small><strong>#'+l.cell+' · '+name(D.board[l.cell].name)+'</strong>'+(t.phase==="move"?'':'<div><span>'+status(x.kind)+'</span>'+(x.amount?'<b>'+money(x.amount)+'</b>':'')+(ownerName?'<small>'+turnText("owner")+' · <bdi translate="no">'+esc(ownerName)+'</bdi></small>':'')+'</div>')+'</div>'}
+ if(!me&&l&&["move","land","mail"].includes(t.phase)){const x=landInfo(),ownerName=x.owner&&x.owner!=="bank"?remote.players.find(q=>q.id===x.owner)?.name:"";body+='<div class="mm-turn-deed mm-land" style="--turn-color:'+(prop?color(prop):"#6053b7")+'">'+(lot?'':art(l.cell))+'<small><bdi translate="no">'+esc(current?.name||"")+'</bdi> · '+turnText("landed")+'</small><strong>#'+l.cell+' · '+name(D.board[l.cell].name)+'</strong>'+(t.phase==="move"?'':'<div><span>'+status(x.kind)+'</span>'+(x.amount?'<b>'+money(x.amount)+'</b>':'')+(ownerName?'<small>'+turnText("owner")+' · <bdi translate="no">'+esc(ownerName)+'</bdi></small>':'')+'</div>')+'</div>'}
  if(t.clockRemaining!=null&&t.phase==="roll")body+='<p id="mm-turn-clock">'+Math.ceil(t.clockRemaining/1000)+" "+rt("seconds")+' · '+rt("paused")+'</p>';else if(t.deadline&&t.phase==="roll")body+='<p id="mm-turn-clock">'+Math.max(0,Math.ceil((t.deadline-Date.now())/1000))+" "+rt("seconds")+'</p>';if(remote.economy?.event)body+='<p>'+rt("event")+' · '+turnText("round")+' '+remote.economy.event.round+' · '+(remote.economy.event.bonus?"+100 €":"−50 €")+'</p>';if(!me&&hasWallet()&&m==="player"&&mailRecoveryUI())body+=rulesTurnMarkup(t,disabled,btn,money);if(!me&&t.actor===room.id&&hasWallet()&&m==="host")body+=btn("wallet","wallet");
  if(me){
- if(t.phase==="roll"){body+='<div class="mm-dice">'+dieSvg(1)+dieSvg(1)+'</div>'+btn("turnRoll","roll",disabled?'disabled':'');if(t.jail[room.id])body+=btn("turnRelease",!remote.economy?"release":(remote.mail?.held||[]).some(x=>x.actor===room.id)?"releaseCard":"releasePay",disabled?'disabled':'');body+=rulesTurnMarkup(t,disabled,btn,money)}
+ if(t.phase==="roll"){body+='<div class="mm-dice">'+dieSvg(1)+dieSvg(1)+'</div>'+(t.jail[room.id]?'<div class="mm-turn-pair">':'')+btn("turnRoll","roll",disabled?'disabled':'');if(t.jail[room.id])body+=btn("turnRelease",!remote.economy?"release":(remote.mail?.held||[]).some(x=>x.actor===room.id)?"releaseCard":"releasePay",disabled?'disabled':'')+'</div>';body+=rulesTurnMarkup(t,disabled,btn,money)}
  else if(l){
  const diceKey=room.code+":"+t.actor+":"+t.round+":"+JSON.stringify(t.dice)+":"+t.positions[t.actor];const animate=t.phase==="move"&&animatedRoll!==diceKey;if(animate)animatedRoll=diceKey;
  if(t.dice)body+='<div class="mm-dice '+(animate?"mm-dice-enter":"")+'">'+t.dice.map(dieSvg).join("")+'<b>'+t.dice.reduce((a,b)=>a+b,0)+' '+turnText(t.dice.reduce((a,b)=>a+b,0)<5?"steps2":"steps")+'</b></div>';
- if(t.phase==="move")body+='<div class="mm-turn-deed mm-land" style="--turn-color:'+(prop?color(prop):"#6053b7")+'">'+art(l.cell)+'<small>'+turnText("move")+'</small><strong>'+where(D.board[l.cell])+'</strong>'+(prop&&!asset?.owner?deedFacts(prop):'')+'</div>'+btn("turnArrive","arrive",disabled?'disabled':'');
+ if(t.phase==="move")body+='<div class="mm-turn-deed mm-land" style="--turn-color:'+(prop?color(prop):"#6053b7")+'">'+art(l.cell)+'<small>'+turnText("move")+'</small><strong>'+where(D.board[l.cell])+'</strong>'+(prop&&!asset?.owner&&!lot?deedFacts(prop):'')+'</div>'+btn("turnArrive","arrive",disabled?'disabled':'');
  else{
  let {kind,amount,owner}=landInfo();
- body+='<div class="mm-turn-deed mm-land" style="--turn-color:'+ (prop?color(prop):"#6053b7")+'">'+art(l.cell)+'<small>#'+l.cell+'</small><strong>'+name(D.board[l.cell].name)+'</strong>'+((kind==="free"||kind==="freeBuy")&&prop?deedFacts(prop):'')+'<div><span>'+status(kind)+'</span>'+(amount&&!(remote.economy&&((t.obligations||[]).length||t.purchase?.status==="pending"))?'<b>'+money(amount)+'</b>':'')+(owner&&owner!=="bank"&&owner!==room.id?'<small>'+turnText("owner")+' · '+esc(remote.players.find(x=>x.id===owner)?.name||"")+'</small>':'')+'</div></div>';
+ body+='<div class="mm-turn-deed mm-land" style="--turn-color:'+ (prop?color(prop):"#6053b7")+'">'+(lot?'':art(l.cell))+'<small>#'+l.cell+'</small><strong>'+name(D.board[l.cell].name)+'</strong>'+((kind==="free"||kind==="freeBuy")&&prop&&!lot?deedFacts(prop):'')+'<div><span>'+status(kind)+'</span>'+(amount&&!(remote.economy&&((t.obligations||[]).length||t.purchase?.status==="pending"))?'<b>'+money(amount)+'</b>':'')+(owner&&owner!=="bank"&&owner!==room.id?'<small>'+turnText("owner")+' · '+esc(remote.players.find(x=>x.id===owner)?.name||"")+'</small>':'')+'</div></div>';
  if(!remote.economy&&(kind==="rent"||kind==="tax")&&amount>0)body+=btn("pay","pay",'data-target="'+esc(owner)+'" data-amount="'+amount+'" '+(disabled?'disabled':''));
  if(t.phase==="mail"&&remote.mail?.active?.actor===room.id){body+=rulesTurnMarkup(t,disabled,btn,money);body+=btn("mail","mail",disabled?'disabled':'')}
- if(t.phase==="land"){body+=rulesTurnMarkup(t,disabled,btn,money);if(t.extra)body+='<p>'+turnText("double")+'</p>';body+='<small class="mm-turn-hint">'+turnText("confirm")+'</small>'+btn("turnEnd",t.extra?"again":"end",disabled||t.obligations?.some(x=>!x.paid)||t.purchase?.status==="pending"?'disabled':'')}
+ if(t.phase==="land"){body+=rulesTurnMarkup(t,disabled,btn,money);if(t.extra)body+='<p>'+turnText("double")+'</p>';{const blocked=t.obligations?.some(x=>!x.paid)||t.purchase?.status==="pending";if(blocked)body+='<small class="mm-turn-hint">'+turnText("confirm")+'</small>';body+=btn("turnEnd",t.extra?"again":"end",disabled||blocked?'disabled':'')}}
  }
  if(!remote.economy&&l.salary)body+='<p class="mm-turn-income">'+turnText("salary")+' · +'+money(l.salary)+'</p>';
  if(!remote.economy&&l.fee)body+='<p>'+turnText("fee")+' · '+money(l.fee)+'</p>'+btn("pay","pay",'data-target="bank" data-amount="'+l.fee+'" '+(disabled?'disabled':''));
@@ -1220,7 +1332,7 @@ function roomApp(D,bank,E){
  window.addEventListener("mm:locale",()=>{renderTradeNotice();renderTradeDialog(true);if(deedDialog.open)renderDeed()});
 
 
- const ruleWords={"variant":["Правила партії","Spielregeln","Game rules","Oyun kuralları","قواعد اللعبة"],"classic":["Класичний","Klassisch","Classic","Klasik","كلاسيكي"],"quick":["Швидка партія · 15 раундів","Schnell · 15 Runden","Quick · 15 rounds","Hızlı · 15 tur","سريع · 15 جولة"],"crisis":["Економічна криза","Wirtschaftskrise","Economic crisis","Ekonomik kriz","أزمة اقتصادية"],"business":["Бізнесмен · кредити","Geschäft · Kredite","Business · loans","İş · krediler","أعمال · قروض"],"hardcore":["Хардкор · 60 с на кидок","Hardcore · 60 s zum Würfeln","Hardcore · 60 s to roll","Zor · zar için 60 sn","صعب · 60 ثانية للرمي"],"team":["Командний · 2×2 / 3×3","Team · 2×2 / 3×3","Teams · 2×2 / 3×3","Takım · 2×2 / 3×3","فرق · 2×2 / 3×3"],"buy":["Купити власність","Grundstück kaufen","Buy property","Mülkü satın al","شراء الملكية"],"decline":["Відмовитися · аукціон","Ablehnen · Auktion","Decline · auction","Reddet · açık artırma","رفض · مزاد"],"due":["До сплати","Offener Betrag","Amount due","Ödenecek tutar","المبلغ المستحق"],"claim":["Отримати","Erhalten","Collect","Al","استلام"],"settle":["Підтвердити розрахунок","Zahlung bestätigen","Confirm payment","Ödemeyi onayla","تأكيد الدفع"],"paid":["Виконано","Erledigt","Settled","Tamamlandı","تم"],"debt":["Спочатку завершіть розрахунки","Zuerst Zahlungen erledigen","Settle outstanding amounts first","Önce ödemeleri tamamla","سوّ المدفوعات أولاً"],"mortgage":["Закласти власність","Hypothek aufnehmen","Mortgage property","İpotek et","رهن الملكية"],"redeem":["Викупити власність","Hypothek ablösen","Redeem property","İpoteği kaldır","فك الرهن"],"stats":["Статистика","Statistik","Statistics","İstatistik","الإحصائيات"],"net":["Капітал","Vermögen","Net worth","Servet","صافي الثروة"],"liquid":["Гроші","Bargeld","Cash","Nakit","نقد"],"assets":["Активи","Besitz","Assets","Varlıklar","أصول"],"loan":["Кредитний борг","Kreditschuld","Loan debt","Kredi borcu","دين القرض"],"take":["Взяти кредит +200 €","Kredit +200 €","Borrow +€200","Kredi +200 €","اقتراض +200 €"],"repay":["Погасити до 200 €","Bis 200 € tilgen","Repay up to €200","200 € kadar öde","سداد حتى 200 €"],"income":["Надходження","Einnahmen","Income","Gelir","دخل"],"expenses":["Витрати","Ausgaben","Expenses","Gider","نفقات"],"rentIncome":["Дохід від оренди","Mieteinnahmen","Rental income","Kira geliri","دخل الإيجار"],"monopolies":["Монополії","Monopole","Monopolies","Tekeller","احتكارات"],"expensive":["Найдорожча власність","Teuerstes Grundstück","Most valuable property","En pahalı mülk","أغلى ملكية"],"history":["Капітал за раундами","Vermögen nach Runden","Net worth by round","Turlara göre servet","الثروة حسب الجولات"],"winner":["Переможці","Gewinner","Winners","Kazananlar","الفائزون"],"group":["Команда","Team","Team","Takım","فريق"],"event":["Економічна подія","Wirtschaftsereignis","Economic event","Ekonomik olay","حدث اقتصادي"],"seconds":["сек.","Sek.","sec","sn","ث"],"release":["Вихід: картка або 50 €","Raus: Karte oder 50 €","Leave: card or €50","Çıkış: kart veya 50 €","الخروج: بطاقة أو 50 €"],"releaseCard":["Вийти за карткою","Mit Freikarte raus","Use release card","Çıkış kartını kullan","استخدم بطاقة الخروج"],"releasePay":["Сплатити 50 € і вийти","50 € zahlen, raus","Pay €50 and leave","50 € öde, çık","ادفع 50 € واخرج"],"interest":["5% за раунд · ліміт нового кредиту 1000 €","5 % pro Runde · Kreditlimit 1000 €","5% per round · €1000 new loan limit","Tur başına %5 · 1000 € kredi limiti","5% لكل جولة · حد قرض جديد 1000 €"],"investment":["Інвестиції","Anlagen","Investments","Yatırımlar","استثمارات"],"invest":["Інвестувати 100 €","100 € anlegen","Invest €100","100 € yatır","استثمر 100 €"],"withdraw":["Вивести до 100 €","Bis 100 € auszahlen","Withdraw up to €100","100 € çek","اسحب حتى 100 €"],"yield":["3% доходу за раунд","3 % Rendite pro Runde","3% yield per round","Tur başına %3 getiri","عائد 3% لكل جولة"],"bankruptcy":["Оголосити банкрутство","Insolvenz erklären","Declare bankruptcy","İflas ilan et","إعلان الإفلاس"],"result":["Партію завершено","Spiel beendet","Game finished","Oyun bitti","انتهت اللعبة"],"paused":["Пауза","Pausiert","Paused","Duraklatıldı","متوقف مؤقتًا"],"mailDebt":["Борг за листом","Offene Briefzahlung","Letter payment due","Mektup borcu","مبلغ الرسالة المستحق"],"historyManual":["Історія капіталу за операціями","Vermögen nach Transaktionen","Net worth by transaction","İşlemlere göre servet","الثروة حسب المعاملات"],"eventNo":["Операція","Vorgang","Transaction","İşlem","معاملة"],"recover":["Повернутися до розрахунків","Zurück zu Zahlungen","Return to payments","Ödemelere dön","العودة إلى المدفوعات"]};
+ const ruleWords={"variant":["Правила партії","Spielregeln","Game rules","Oyun kuralları","قواعد اللعبة"],"classic":["Класичний","Klassisch","Classic","Klasik","كلاسيكي"],"quick":["Швидка партія · 15 раундів","Schnell · 15 Runden","Quick · 15 rounds","Hızlı · 15 tur","سريع · 15 جولة"],"crisis":["Економічна криза","Wirtschaftskrise","Economic crisis","Ekonomik kriz","أزمة اقتصادية"],"business":["Бізнесмен · кредити","Geschäft · Kredite","Business · loans","İş · krediler","أعمال · قروض"],"hardcore":["Хардкор · 60 с на кидок","Hardcore · 60 s zum Würfeln","Hardcore · 60 s to roll","Zor · zar için 60 sn","صعب · 60 ثانية للرمي"],"team":["Командний · 2×2 / 3×3","Team · 2×2 / 3×3","Teams · 2×2 / 3×3","Takım · 2×2 / 3×3","فرق · 2×2 / 3×3"],"buy":["Купити","Kaufen","Buy","Satın al","شراء"],"decline":["На аукціон","Zur Auktion","To auction","Açık artırmaya","إلى المزاد"],"due":["До сплати","Offener Betrag","Amount due","Ödenecek tutar","المبلغ المستحق"],"claim":["Отримати","Erhalten","Collect","Al","استلام"],"settle":["Сплатити","Bezahlen","Pay","Öde","ادفع"],"paid":["Виконано","Erledigt","Settled","Tamamlandı","تم"],"debt":["Спочатку завершіть розрахунки","Zuerst Zahlungen erledigen","Settle outstanding amounts first","Önce ödemeleri tamamla","سوّ المدفوعات أولاً"],"mortgage":["Закласти власність","Hypothek aufnehmen","Mortgage property","İpotek et","رهن الملكية"],"redeem":["Викупити власність","Hypothek ablösen","Redeem property","İpoteği kaldır","فك الرهن"],"stats":["Статистика","Statistik","Statistics","İstatistik","الإحصائيات"],"net":["Капітал","Vermögen","Net worth","Servet","صافي الثروة"],"liquid":["Гроші","Bargeld","Cash","Nakit","نقد"],"assets":["Активи","Besitz","Assets","Varlıklar","أصول"],"loan":["Кредитний борг","Kreditschuld","Loan debt","Kredi borcu","دين القرض"],"take":["Взяти кредит +200 €","Kredit +200 €","Borrow +€200","Kredi +200 €","اقتراض +200 €"],"repay":["Погасити до 200 €","Bis 200 € tilgen","Repay up to €200","200 € kadar öde","سداد حتى 200 €"],"income":["Надходження","Einnahmen","Income","Gelir","دخل"],"expenses":["Витрати","Ausgaben","Expenses","Gider","نفقات"],"rentIncome":["Дохід від оренди","Mieteinnahmen","Rental income","Kira geliri","دخل الإيجار"],"monopolies":["Монополії","Monopole","Monopolies","Tekeller","احتكارات"],"expensive":["Найдорожча власність","Teuerstes Grundstück","Most valuable property","En pahalı mülk","أغلى ملكية"],"history":["Капітал за раундами","Vermögen nach Runden","Net worth by round","Turlara göre servet","الثروة حسب الجولات"],"winner":["Переможці","Gewinner","Winners","Kazananlar","الفائزون"],"group":["Команда","Team","Team","Takım","فريق"],"event":["Економічна подія","Wirtschaftsereignis","Economic event","Ekonomik olay","حدث اقتصادي"],"seconds":["сек.","Sek.","sec","sn","ث"],"release":["Вихід: картка або 50 €","Raus: Karte oder 50 €","Leave: card or €50","Çıkış: kart veya 50 €","الخروج: بطاقة أو 50 €"],"releaseCard":["Вийти за карткою","Mit Freikarte raus","Use release card","Çıkış kartını kullan","استخدم بطاقة الخروج"],"releasePay":["Сплатити 50 € і вийти","50 € zahlen, raus","Pay €50 and leave","50 € öde, çık","ادفع 50 € واخرج"],"interest":["5% за раунд · ліміт нового кредиту 1000 €","5 % pro Runde · Kreditlimit 1000 €","5% per round · €1000 new loan limit","Tur başına %5 · 1000 € kredi limiti","5% لكل جولة · حد قرض جديد 1000 €"],"investment":["Інвестиції","Anlagen","Investments","Yatırımlar","استثمارات"],"invest":["Інвестувати 100 €","100 € anlegen","Invest €100","100 € yatır","استثمر 100 €"],"withdraw":["Вивести до 100 €","Bis 100 € auszahlen","Withdraw up to €100","100 € çek","اسحب حتى 100 €"],"yield":["3% доходу за раунд","3 % Rendite pro Runde","3% yield per round","Tur başına %3 getiri","عائد 3% لكل جولة"],"bankruptcy":["Оголосити банкрутство","Insolvenz erklären","Declare bankruptcy","İflas ilan et","إعلان الإفلاس"],"result":["Партію завершено","Spiel beendet","Game finished","Oyun bitti","انتهت اللعبة"],"paused":["Пауза","Pausiert","Paused","Duraklatıldı","متوقف مؤقتًا"],"mailDebt":["Борг за листом","Offene Briefzahlung","Letter payment due","Mektup borcu","مبلغ الرسالة المستحق"],"historyManual":["Історія капіталу за операціями","Vermögen nach Transaktionen","Net worth by transaction","İşlemlere göre servet","الثروة حسب المعاملات"],"eventNo":["Операція","Vorgang","Transaction","İşlem","معاملة"],"recover":["Повернутися до розрахунків","Zurück zu Zahlungen","Return to payments","Ödemelere dön","العودة إلى المدفوعات"]};
  const rt=k=>ruleWords[k]?.[Math.max(0,["uk","de","en","tr","ar"].indexOf(window.mmLocale?.language))]||k;
  const statPanel=document.createElement("section");statPanel.id="mm-stat-panel";statPanel.hidden=true;statPanel.setAttribute("translate","no");panel.after(statPanel);
  const statToggle=document.createElement("button");statToggle.type="button";statToggle.id="mm-stat-toggle";statToggle.hidden=true;statToggle.setAttribute("translate","no");statPanel.before(statToggle);
@@ -1238,7 +1350,7 @@ function roomApp(D,bank,E){
  function rulesTurnMarkup(t,disabled,btn,money){
   if(!remote.economy||t.phase==="finished")return "";let body="";
   if(t.actor===room.id&&["land","mail"].includes(t.phase))for(const d of t.obligations||[])body+='<div class="mm-rule-debt"><span>'+turnText(d.key==="fee"?"fee":d.key==="salary"?"salary":d.key)+'</span><b>'+money(d.paid?d.amount:Math.max(0,d.amount-(d.settled||0)))+'</b>'+(d.paid?'<small>'+rt("paid")+'</small>':btn("turnSettle",d.from==="bank"?"claim":"settle",'data-key="'+d.key+'" '+(disabled?'disabled':'')))+'</div>';
-  if(["land","mail"].includes(t.phase)){const q=remote.players.find(x=>x.id===room.id),due=(t.obligations||[]).filter(d=>!d.paid&&d.from===room.id).reduce((n,d)=>n+Math.max(0,d.amount-(d.settled||0)),0);if(mailRecoveryUI())body+='<div class="mm-rule-debt"><span>'+rt("mailDebt")+'</span><b>'+money(remote.mail.active.shortfalls.find(x=>x.id===room.id).amount)+'</b></div>';if((due>q.money||mailRecoveryUI())&&!D.properties.some(p=>{const a=remote.assets[p.id];return a.owner===room.id&&(!a.mortgaged||a.level)})&&!remote.economy.investments?.[room.id]&&(remote.economy.variant!=="business"||(remote.economy.loans[room.id]||0)+200>1000)&&!(t.obligations||[]).some(d=>!d.paid&&d.to===room.id))body+=btn("turnBankrupt","bankruptcy",disabled?"disabled":"")}if(t.actor===room.id&&t.phase==="land"&&t.purchase?.status==="pending"){const p=D.properties.find(x=>x.id===t.purchase.cell);body+='<div class="mm-rule-debt"><b>'+money(p.price)+'</b>'+btn("turnBuy","buy",disabled?'disabled':'')+btn("turnDecline","decline",disabled?'disabled':'')+'</div>'}
+  if(["land","mail"].includes(t.phase)){const q=remote.players.find(x=>x.id===room.id),due=(t.obligations||[]).filter(d=>!d.paid&&d.from===room.id).reduce((n,d)=>n+Math.max(0,d.amount-(d.settled||0)),0);if(mailRecoveryUI())body+='<div class="mm-rule-debt"><span>'+rt("mailDebt")+'</span><b>'+money(remote.mail.active.shortfalls.find(x=>x.id===room.id).amount)+'</b></div>';if((due>q.money||mailRecoveryUI())&&!D.properties.some(p=>{const a=remote.assets[p.id];return a.owner===room.id&&(!a.mortgaged||a.level)})&&!remote.economy.investments?.[room.id]&&(remote.economy.variant!=="business"||(remote.economy.loans[room.id]||0)+200>1000)&&!(t.obligations||[]).some(d=>!d.paid&&d.to===room.id))body+=btn("turnBankrupt","bankruptcy",disabled?"disabled":"")}if(t.actor===room.id&&t.phase==="land"&&t.purchase?.status==="pending"){const p=D.properties.find(x=>x.id===t.purchase.cell);body+='<div class="mm-rule-debt mm-turn-pair">'+btn("turnBuy","buy",disabled?'disabled':'').replace('</button>',' · '+money(p.price)+'</button>')+btn("turnDecline","decline",disabled?'disabled':'')+'</div>'}
   if(remote.economy.variant==="business"&&["roll","land","mail"].includes(t.phase)){const loan=remote.economy.loans[room.id]||0;body+='<div class="mm-rule-debt"><span>'+rt("loan")+' · '+money(loan)+'</span><small>'+rt("interest")+'</small>'+btn("loanTake","take",disabled||loan+200>1000?'disabled':'')+btn("loanRepay","repay",disabled||!loan||t.actor!==room.id?'disabled':'')+'</div>';const investment=remote.economy.investments?.[room.id]||0;body+='<div class="mm-rule-debt"><span>'+rt("investment")+' · '+money(investment)+'</span><small>'+rt("yield")+'</small>'+btn("invest","invest",disabled||t.actor!==room.id?'disabled':'')+btn("withdraw","withdraw",disabled||!investment?'disabled':'')+'</div>'}
   return body
  }
