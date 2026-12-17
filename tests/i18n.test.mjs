@@ -301,3 +301,22 @@ test('guided turns enforce ownership, phase, stale requests, rent, doubles and j
  for(let i=0;i<2;i++){act('b','turnRoll');act('b','turnArrive');act('b','turnEnd');}
  act('b','turnRoll');assert.equal(p.state.turn.positions.b,10);assert.equal(p.state.turn.landing.kind,'jail');assert.equal(p.state.turn.jail.b,1);
 });
+
+
+test('player trade is restricted to the active turn and settles both deeds atomically',()=>{
+ const source=readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8');
+ const bank=new Script(source.slice(source.indexOf('function createBankEngine('),source.indexOf('const E=createBankEngine('))+'\ncreateBankEngine').runInNewContext();
+ const factory=new Script(source.slice(source.indexOf('function createTradeEngine('),source.indexOf('const Trade=createTradeEngine('))+'\ncreateTradeEngine').runInNewContext();
+ const D=JSON.parse(readFileSync(new URL('../server/game-data.json',import.meta.url),'utf8')),E=bank(D);
+ const check=(v,m)=>{if(!v)throw Error(m)},T=factory(D,E,()=>'offer1',check);
+ const p={gameMode:'assisted',state:E.fresh(['A','B','C'])};
+ p.state.turn={actor:'p0',phase:'land',serial:1};p.state.assets[1].owner='p0';p.state.assets[3].owner='p1';
+ const propose={type:'tradePropose',give:1,want:3,to:'p1',cash:50,serial:1};
+ assert.throws(()=>T.operate(p,'p1',propose,'r1'));T.operate(p,'p0',propose,'r2');
+ assert.throws(()=>T.operate(p,'p2',{type:'tradeAccept',offer:'offer1'},'r3'));
+ p.state.players[1].money=0;assert.throws(()=>T.operate(p,'p1',{type:'tradeAccept',offer:'offer1'},'r4'));assert.equal(p.state.assets[1].owner,'p0');assert.equal(p.state.assets[3].owner,'p1');
+ p.state.players[1].money=1500;T.operate(p,'p1',{type:'tradeAccept',offer:'offer1'},'r5');
+ assert.equal(p.state.assets[1].owner,'p1');assert.equal(p.state.assets[3].owner,'p0');assert.equal(p.state.players[0].money,1550);assert.equal(p.state.players[1].money,1450);
+ assert.throws(()=>T.operate(p,'p1',{type:'tradeAccept',offer:'offer1'},'r6'));
+ T.operate(p,'p0',{...propose,give:3,want:null,cash:0},'r7');p.state.turn.actor='p1';assert.equal(T.reconcile(p),true);assert.equal(p.state.tradeOffer,null);
+});
