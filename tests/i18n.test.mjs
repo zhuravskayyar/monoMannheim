@@ -320,3 +320,25 @@ test('player trade is restricted to the active turn and settles both deeds atomi
  assert.throws(()=>T.operate(p,'p1',{type:'tradeAccept',offer:'offer1'},'r6'));
  T.operate(p,'p0',{...propose,give:3,want:null,cash:0},'r7');p.state.turn.actor='p1';assert.equal(T.reconcile(p),true);assert.equal(p.state.tradeOffer,null);
 });
+
+
+test('new guided room rules block debt and allow explicit settlement and purchase',()=>{
+ const source=readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8'),D=JSON.parse(readFileSync(new URL('../server/game-data.json',import.meta.url),'utf8'));
+ const E=new Script(source.slice(source.indexOf('function createBankEngine('),source.indexOf('const E=createBankEngine('))+'\ncreateBankEngine').runInNewContext()(D);
+ const R=new Script(source.slice(source.indexOf('function createRules('),source.indexOf('const Rules=createRules('))+'\ncreateRules').runInNewContext({randomInt:()=>1})(D,E,require('../server/auction.js'),(v,m)=>{if(!v)throw Error(m)});
+ const p={rulesVersion:2,variant:'business',state:E.fresh(['A','B'])};p.state.turn={actor:'p0',phase:'land',serial:2,dice:[2,3],round:1,landing:{cell:5,kind:'rent',salary:0,fee:0}};p.state.assets[5].owner='p1';R.init(p);R.arrive(p);assert.equal(R.clear(p),false);R.operate(p,'p0',{type:'turnSettle',key:'rent',serial:2},'rent');assert.equal(R.clear(p),true);assert.equal(p.state.players[0].money,1475);
+ p.state.turn.landing={cell:3,kind:'free',salary:0,fee:0};R.arrive(p);R.operate(p,'p0',{type:'turnBuy',serial:2},'buy');assert.equal(p.state.assets[3].owner,'p0');assert.equal(R.clear(p),true);
+ R.operate(p,'p0',{type:'loanTake',serial:2},'loan');R.operate(p,'p0',{type:'invest',serial:2},'invest');p.state.turn.round=2;R.onNext(p,1);assert.equal(p.state.economy.loans.p0,210);assert.equal(p.state.economy.investments.p0,103);
+});
+
+
+test('optional modes: quick winner, crisis, hardcore and team rules',()=>{
+ const source=readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8'),D=JSON.parse(readFileSync(new URL('../server/game-data.json',import.meta.url),'utf8'));
+ const E=new Script(source.slice(source.indexOf('function createBankEngine('),source.indexOf('const E=createBankEngine('))+'\ncreateBankEngine').runInNewContext()(D);
+ const R=new Script(source.slice(source.indexOf('function createRules('),source.indexOf('const Rules=createRules('))+'\ncreateRules').runInNewContext({randomInt:()=>1})(D,E,require('../server/auction.js'),(v,m)=>{if(!v)throw Error(m)});
+ const make=(variant,n=2)=>{const p={rulesVersion:2,variant,state:E.fresh(Array.from({length:n},(_,i)=>'P'+i))};p.state.turn={actor:'p0',phase:'roll',serial:1,round:1};R.init(p);return p};
+ const q=make('quick');q.state.players[0].money=1600;q.state.turn.round=16;R.onNext(q,15);assert.equal(q.state.turn.phase,'finished');assert.equal(q.state.economy.winners[0],'p0');
+ const c=make('crisis');c.state.turn.round=3;R.onNext(c,2);assert.equal(c.state.players[0].money,1600);assert.equal(c.state.economy.event.round,3);
+ const h=make('hardcore');h.state.turn.deadline=0+1;assert.equal(R.reconcile(h),true);assert.equal(h.state.turn.actor,'p1');
+ const t=make('team',4);t.state.players[1].bankrupt=t.state.players[3].bankrupt=true;assert.equal(R.reconcile(t),true);assert.equal(t.state.economy.winners.join(','),'p0,p2');
+});
