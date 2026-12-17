@@ -1,0 +1,154 @@
+{
+  "assets/Mono_Mannheim_original_illustrations.zip": {
+    "sha256": "e7f9f99e4df8dfbf956ec24f6171a691a2b5f9e119c9f5857bb6109032e8c460",
+    "bytes": 15550760
+  },
+  "mannheim-a2-4xa4-ar.pdf": {
+    "sha256": "115d11fc6d7673632712a5399d31b349f6156ca3f555fe0536025061cd9e8ed1",
+    "bytes": 14711813
+  },
+  "mannheim-a2-4xa4-de.pdf": {
+    "sha256": "013126b73bc0c93bf118f1a6cdfaee4fa7f948ee4ef2c42d0ce41bda165dfa2f",
+    "bytes": 14695337
+  },
+  "mannheim-a2-4xa4-en.pdf": {
+    "sha256": "1a5b25dfbb86976d12273da9253a18d39b3f8fdb374085b7c4d5c23043a7a62f",
+    "bytes": 14695892
+  },
+  "mannheim-a2-4xa4-tr.pdf": {
+    "sha256": "f24600f28fa6d5bc4a4d47ec49feed712144f121419a7f27b6038b6b8c388764",
+    "bytes": 14698398
+  },
+  "mannheim-a2-4xa4-uk.pdf": {
+    "sha256": "2ff50790c595743868d28266fa722214d61613ea9422f360cb1ac700f6135c83",
+    "bytes": 14702681
+  },
+  "mannheim-a2-4xa4.pdf": {
+    "sha256": "013126b73bc0c93bf118f1a6cdfaee4fa7f948ee4ef2c42d0ce41bda165dfa2f",
+    "bytes": 14695337
+  },
+  "mannheim-a2-ar-300dpi.png": {
+    "sha256": "354a02d07bafef5e881e0864291412e0008f9ef2dc6bdaa6d57c34282c862586",
+    "bytes": 15218260
+  },
+  "mannheim-a2-ar.pdf": {
+    "sha256": "9d00d12c6519cc1fab59ad42ce37f5f6b8321cd3080fecc88a5a052a01420178",
+    "bytes": 14661167
+  },
+  "mannheim-a2-de-300dpi.png": {
+    "sha256": "c8489f8699cba1b7ade2abc068651b73570aa20248504a188d84c4ab4d5d3f93",
+    "bytes": 15202391
+  },
+  "mannheim-a2-de.pdf": {
+    "sha256": "b9c94057c8b90ec9e3aeef51cfc878e20d15648bcd13a46a37464533e38bf144",
+    "bytes": 14646592
+  },
+  "mannheim-a2-en-300dpi.png": {
+    "sha256": "1b23b19d373af0e7ea120b2556760fb3968bfed47682752a1a1392ab6d0792b7",
+    "bytes": 15210629
+  },
+  "mannheim-a2-en.pdf": {
+    "sha256": "384a5956354abef5af18583d68e8b144e85f0ca722bf5d5e2fd1ab3fa2e3dca3",
+    "bytes": 14647347
+  },
+  "mannheim-a2-tr-300dpi.png": {
+    "sha256": "19ac26d4d2b84cf2ff636f2fcef07ea192cdcd511092add4d897ca6801384afb",
+    "bytes": 15178198
+  },
+  "mannheim-a2-tr.pdf": {
+    "sha256": "55bbb043e4f5fe79803b647f3cda2e7c2258cff5de1b093c47c71b05b557052f",
+    "bytes": 14649662
+  },
+  "mannheim-a2-uk-300dpi.png": {
+    "sha256": "c2d88eba7e891b0de4cf880625d49180b143985d779bf72ea3ed4be16757cd88",
+    "bytes": 15212421
+  },
+  "mannheim-a2-uk.pdf": {
+    "sha256": "ac2a3a201dc434123a74ae04d43579eb2f8c80b519c31dae0c1843ce4b0729ae",
+    "bytes": 14653299
+  },
+  "mannheim-a3-2xa4-ar.pdf": {
+    "sha256": "3575e0a943c9811dac2d9f29610ad7aa69da98d00b1dabe9ab4bae906d251d58",
+    "bytes": 14642063
+  },
+  "mannheim-a3-2xa4-de.pdf": {
+    "sha256": "13f530808008a8a7d80b8254d8ec30859ee5968a4f79dac4714467f13bfe6b14",
+    "bytes": 14626371
+  },
+  "mannheim-a3-2xa4-en.pdf": {
+    "sha256": "23eafd53421776633dd7c36cc041cb55edf058fd897fef4db74a87c5d840410b",
+    "bytes": 14626935
+  },
+  "mannheim-a3-2xa4-tr.pdf": {
+    "sha256": "dae712becf781a6ecb4c8d5140df7c7874bc447ccf1df54850f99e6d22bde75c",
+    "bytes": 14629458
+  },
+  "mannheim-a3-2xa4-uk.pdf": {
+    "sha256": "7370bb5737d07ca241efb7a5da705f23472a9a7ab1a456f4dd90d52472a81b96",
+    "bytes": 14633529
+  },
+  "mannheim-a3-2xa4.pdf": {
+    "sha256": "13f530808008a8a7d80b8254d8ec30859ee5968a4f79dac4714467f13bfe6b14",
+    "bytes": 14626371
+  },
+  "mannheim-a3-ar-300dpi.png": {
+    "sha256": "7fed76a65b6490e1686bf3a803ea2767bbe0be9b0385d2257f6921307316a226",
+    "bytes": 8604340
+  },
+  "mannheim-a3-ar.pdf": {
+    "sha256": "8c5ab4d425c1af145a65870bcdc9e207251d43d7f2054089116d990d9748a7f9",
+    "bytes": 14659257
+  },
+  "mannheim-a3-de-300dpi.png": {
+    "sha256": "a6f00733182b5c9acbd69f2bebca88bf88df680c730369b0024e6d873fa01381",
+    "bytes": 8598576
+  },
+  "mannheim-a3-de.pdf": {
+    "sha256": "a4c81776da950f6aabbcabcba09d8181ffcbd034767f41ed80977c603ad40e09",
+    "bytes": 14644756
+  },
+  "mannheim-a3-en-300dpi.png": {
+    "sha256": "b1343ef666f8617cf085c0c5a04ea42cbb5ccebac221b29937ee861da97d3d55",
+    "bytes": 8602824
+  },
+  "mannheim-a3-en.pdf": {
+    "sha256": "2c19962a0cb678df284f0441006bed2c57d8dcc4a52c30d134a6768b9c564e85",
+    "bytes": 14645526
+  },
+  "mannheim-a3-tr-300dpi.png": {
+    "sha256": "8dcde1424667e457b7dad07b2810a8ee8c9d0aa6c1240ac6413bab13dc29dd4b",
+    "bytes": 8583460
+  },
+  "mannheim-a3-tr.pdf": {
+    "sha256": "e5d0f60653124ddfe6e3814912c023ea20dfc35b5098e4fe8fe8698553508bee",
+    "bytes": 14647831
+  },
+  "mannheim-a3-uk-300dpi.png": {
+    "sha256": "8447eb63bda247e2905ca701ee57ced9655ee46fbfeacf6178cd47512663059f",
+    "bytes": 8612816
+  },
+  "mannheim-a3-uk.pdf": {
+    "sha256": "bfdd1e249ee2b42b604de00442fee8dd7b0da288c5c90030ae88c6f1b3576db2",
+    "bytes": 14651501
+  },
+  "previews/mannheim-ar.png": {
+    "sha256": "6d3f536142f28a9061f6d099614b451c5d0ee9c7219dae2f37880696ab40a261",
+    "bytes": 654051
+  },
+  "previews/mannheim-de.png": {
+    "sha256": "e9a3a318a06682141631ac8cb596d34198cbc67359759ba97017e60916bdea33",
+    "bytes": 658106
+  },
+  "previews/mannheim-en.png": {
+    "sha256": "b733e403365b052dae8bcf731caac54d36c8ec378b39f8cfea7d032db2385ac7",
+    "bytes": 658617
+  },
+  "previews/mannheim-tr.png": {
+    "sha256": "38546b9a9fe16d5ac996424318037f6de778bfd6cf125b3a4f4f30553df36b49",
+    "bytes": 656544
+  },
+  "previews/mannheim-uk.png": {
+    "sha256": "d92e3593866012c481592504f115a67d9074594aa6d845b9a162c09c05aa996a",
+    "bytes": 660707
+  }
+}

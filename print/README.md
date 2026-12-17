@@ -1,5 +1,27 @@
-# Mannheim print kit
+# Mono Mannheim — illustrated print edition
 
-Five editions: uk, de, en, tr, ar. Each has one SVG and four vector PDF layouts. Board: 390 or 287 mm square; tiled overlap: 10 mm. PNG export: 300 DPI. Lettering is converted to vector outlines, including contextual Arabic shaping. The PDFs reuse a compressed board Form XObject and do not depend on device fonts. Unsuffixed PDF filenames retain German compatibility.
+The board artwork uses the original illustrations from `assets/Mono_Mannheim_original_illustrations.zip` (40 board spaces and six central pictures; logos inside the illustrations are kept). Names, prices and labels come from the game catalogue in `../index.html` and translations in `../i18n/ui.json`.
 
-Artwork lettering generated with Noto Sans Bold and Noto Sans Arabic Bold (SIL Open Font License, https://github.com/notofonts/noto-fonts), shaping via opentype.js 1.3.4, compression via pako 2.1.0. No font files are distributed. No runtime third-party services are required. The build/board-generator.js module exports a generator accepting opentype.js, pako, parsed Latin and Arabic fonts, the game's D catalogue, the locale dictionary and a language array.
+Five languages: uk, de, en, tr, ar. Each language has four PDFs, two 300 DPI PNGs and a preview in `previews/`.
+
+- A2: 594 × 420 mm, landscape, one sheet.
+- A3: 420 × 297 mm, landscape, one sheet.
+- A2 tiled: four landscape A4 pages, 2 × 2 (1–2 top, 3–4 bottom).
+- A3 tiled: two portrait A4 pages side by side (1 left, 2 right).
+- 5 mm print margins; 10 mm overlap marked with a dashed guide. The tiled board is slightly smaller than the single-sheet version.
+- Print at 100% / actual size, without fit-to-page.
+
+Unsuffixed `mannheim-a2.pdf`, `mannheim-a3.pdf`, `mannheim-a2-4xa4.pdf` and `mannheim-a3-2xa4.pdf` are German copies for old links. `illustrated-manifest.json` holds SHA-256 checksums checked by `tests/print-locales.test.mjs`.
+
+## Rebuild
+
+`build/illustrated/build.mjs` lays out the board in HTML and renders it with Chromium (Playwright); fonts are Noto Sans and Noto Sans Arabic from `@fontsource/noto-sans` and `@fontsource/noto-sans-arabic` (SIL Open Font License), installed next to the script. `build/illustrated/install.py` (Pillow) fixes the PNG pixel size to exactly 300 DPI, copies the release here and rewrites the manifest.
+
+```
+cd print/build/illustrated && npm install @fontsource/noto-sans @fontsource/noto-sans-arabic
+unzip ../../assets/Mono_Mannheim_original_illustrations.zip -d /tmp/mm-art
+node build.mjs ../../.. /tmp/mm-art /tmp/mm-out
+python3 -I install.py /tmp/mm-out <folder with print/assets/...zip> ../../..
+```
+
+The older vector edition (`mannheim-board-*.svg`, `build/board-generator.js`) is kept for reference.
