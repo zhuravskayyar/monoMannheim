@@ -229,7 +229,10 @@ async function verifyBankerModes(source,gameData,crypto,assert){
  assert.equal((await hostOp({type:'buy',actor:std.id,id:1})).status,200);
  const mortgage=await hostOp({type:'mortgage',actor:std.id,id:1});assert.equal(mortgage.status,200);
  const debtor=mortgage.state.players.find(p=>p.id===std.id);
- const bankrupted=await hostOp({type:'pay',from:std.id,to:'bank',amount:debtor.money});
+ const zero=await hostOp({type:'pay',from:std.id,to:'bank',amount:debtor.money});
+ assert.equal(zero.status,200);assert.equal(!!zero.state.players.find(p=>p.id===std.id).bankrupt,false);assert.equal(zero.state.assets[1].owner,std.id);
+ assert.equal((await hostOp({type:'bankrupt',actor:std.id,to:std.id})).status,400);assert.equal((await playerOp(keys[1],{type:'bankrupt',actor:std.id,to:'bank'})).status,403);
+ const bankrupted=await hostOp({type:'bankrupt',actor:std.id,to:'bank'});
  assert.equal(bankrupted.status,200);assert.equal(bankrupted.state.players.find(p=>p.id===std.id).bankrupt,true);
  assert.equal(bankrupted.state.assets[1].owner,null);
  const auction=bankrupted.state.auction.active;assert.equal(auction.turn,j.id);

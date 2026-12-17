@@ -1,7 +1,8 @@
-name: Localization QA
+name: Tests
 on:
   push:
-    branches: [i18n-global]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
