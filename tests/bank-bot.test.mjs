@@ -174,6 +174,7 @@ if(process.env.MM_BROWSER==='1'){
    await host.locator('[data-turn="turnRoll"]').waitFor();assert.equal(await host.locator('#mm-turn .mm-die').count(),0);
    assert.equal(await host.locator('[data-room="show-bank"]').count(),0);
    assert.equal(await host.locator('.mm-bot-label').innerText(),'Bank bot');
+   assert.equal(await host.locator('.wallet-status').innerText(),'Synced with server');
    // Dashboard reflow: the identity precedes the turn, the balance and card share
    // the account, and the four live actions fit inside the viewport.
    await host.bringToFront();
@@ -202,11 +203,6 @@ if(process.env.MM_BROWSER==='1'){
      await host.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
      assert.ok(await host.evaluate(()=>document.querySelector('.wallet-actions').getBoundingClientRect().bottom<=document.querySelector('.uc-wallet-nav').getBoundingClientRect().top+1));
      await host.evaluate(()=>scrollTo(0,0));
-    }
-    // A compact visual QA sample in CI diagnostics; uses the mock room, never a real player's data.
-    if(process.env.GITHUB_ACTIONS==='true'&&width===360){
-     const preview=(await host.screenshot({type:'jpeg',quality:48,animations:'disabled'})).toString('base64');
-     for(let i=0;i<preview.length;i+=3000)console.log('MM_WALLET_PREVIEW '+(i/3000)+' '+preview.slice(i,i+3000));
     }
    }
    await host.setViewportSize({width:360,height:800});
