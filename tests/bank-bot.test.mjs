@@ -115,3 +115,58 @@ test('manual rooms also permit player-to-player offers, without pretending to tr
  assert.equal(accepted.status,200);assert.equal(accepted.state.assets[1].owner,h.id);
  assert.deepEqual(accepted.state.players.map(p=>p.money),[1475,1525]);
 });
+if(process.env.MM_BROWSER==='1'){
+ test('Chromium: bot lobby, online players, actual dice, purchase, player trade and next turn',async()=>{
+  const {chromium}=await import('playwright'),{createServer}=await import('node:http');
+  const api=setup(),server=createServer((req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end(html)});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  let browser;const errors=[];
+  try{
+   browser=await chromium.launch({headless:true});
+   const url='http://127.0.0.1:'+server.address().port;
+   const page=async()=>{
+    const page=await browser.newPage({locale:'en-US',viewport:{width:360,height:800}});
+    page.on('pageerror',err=>errors.push(err.message));
+    page.on('dialog',d=>d.accept());
+    await page.route('**/api/room',async route=>{
+     const {secret,action,...body}=route.request().postDataJSON();
+     const {status,...result}=await api.call(secret,action,body);
+     await route.fulfill({status,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(result)});
+    });
+    await page.goto(url);return page;
+   };
+   const host=await page();
+   assert.equal(await host.locator('#mm-game-mode-choice').inputValue(),'assisted');
+   await host.locator('input[name="mm-banker-mode"][value="bot"]').check();
+   assert.equal(await host.locator('#mm-game-mode-choice').isDisabled(),true);
+   await host.locator('#room-name').fill('QA host');
+   await host.locator('[data-room="create"]').click();
+   await host.locator('.room-host-head strong').waitFor();
+   const code=await host.locator('.room-host-head strong').innerText();
+   assert.match(code,/^\d{6}$/);
+   const guest=await page();await guest.locator('#room-name').fill('QA guest');await guest.locator('#room-code').fill(code);
+   await guest.locator('[data-room="join"]').click();await guest.locator('.wallet-shell').waitFor();
+   api.roll(6,5,1,2);
+   await host.locator('[data-room="begin"]').click();
+   await host.locator('[data-turn="turnRoll"]').waitFor();assert.equal(await host.locator('.mm-die').count(),2);
+   assert.equal(await host.locator('[data-room="show-bank"]').count(),0);
+   assert.equal(await host.locator('.mm-bot-label').innerText(),'Bank bot');
+   api.roll(2,3);
+   await host.locator('[data-turn="turnRoll"]').click();
+   await host.locator('[data-turn="turnArrive"]').waitFor();
+   assert.match(await host.locator('#mm-turn .mm-dice b').innerText(),/5/);
+   await host.locator('[data-turn="turnArrive"]').click();
+   await host.locator('[data-turn="turnBuy"]').click();
+   await host.locator('[data-wallet-view="home"] [data-room="trade-new"]').click();
+   await host.locator('[data-trade-check="giveIds"][value="5"]').check();
+   await host.locator('#mm-trade-dialog [data-trade="submit"]').click();
+   await guest.locator('#mm-trade-notice [data-trade="open"]').click();
+   await guest.locator('#mm-trade-dialog [data-trade="accept"]').click();
+   await host.locator('#mm-trade-notice').waitFor({state:'hidden'});
+   assert.equal(api.rooms.get(code).payload.state.assets[5].owner,api.rooms.get(code).payload.state.players[1].id);
+   await host.locator('[data-turn="turnEnd"]').click();
+   await guest.locator('[data-turn="turnRoll"]').waitFor();
+   assert.deepEqual(errors,[]);
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
+ });
+}

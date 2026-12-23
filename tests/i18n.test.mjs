@@ -144,6 +144,12 @@ if(process.env.MM_BROWSER==='1'){
     if(role==='player')await page.locator('#room-code').fill('123456');
     await page.locator('[data-room="'+(role==='host'?'create':'join')+'"]').click();
     await page.locator(role==='host'?'.bt-shell':'.wallet-shell').waitFor();
+    // Joining now enters the real browser fullscreen mode. Leave it before resizing
+    // the emulated viewport so the existing responsive-layout checks still run.
+    if(await page.evaluate(()=>!!document.fullscreenElement)){
+     await page.locator('#mm-fullscreen').click();
+     await page.waitForFunction(()=>!document.fullscreenElement);
+    }
     for(const width of [320,390,430]){
      await page.setViewportSize({width,height:844});
      const bar=page.locator('#mm-language'),panel=page.locator('#room-panel');
