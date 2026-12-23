@@ -174,6 +174,33 @@ if(process.env.MM_BROWSER==='1'){
    await host.locator('[data-turn="turnRoll"]').waitFor();assert.equal(await host.locator('#mm-turn .mm-die').count(),0);
    assert.equal(await host.locator('[data-room="show-bank"]').count(),0);
    assert.equal(await host.locator('.mm-bot-label').innerText(),'Bank bot');
+   // Dashboard reflow: the identity precedes the turn, the balance and card share
+   // the account, and the four live actions fit inside the viewport.
+   await host.bringToFront();
+   if(await host.evaluate(()=>!!document.fullscreenElement)){
+    await host.locator('#mm-fullscreen').click();await host.waitForFunction(()=>!document.fullscreenElement);
+   }
+   for(const [width,height] of [[320,700],[360,800],[390,844],[430,932]]){
+    await host.setViewportSize({width,height});
+    await host.waitForFunction(()=>document.querySelector('.wallet-shell')?.getAnimations().every(x=>x.playState!=='running'));
+    const layout=await host.evaluate(()=>{
+     const rect=s=>document.querySelector(s).getBoundingClientRect();
+     const account=rect('.mm-wallet-account'),card=rect('.uc-card-front'),actions=rect('.wallet-actions');
+     return {fits:document.documentElement.scrollWidth<=innerWidth+1,headerBeforeTurn:rect('.wallet-top').bottom<=rect('#mm-turn').top+1,
+      cardInside:card.left>=account.left&&card.right<=account.right&&card.bottom<=account.bottom,
+      actionCount:document.querySelectorAll('.wallet-actions>button:not([hidden])').length,
+      actionsVisible:actions.bottom<=rect('.uc-wallet-nav').top+1};
+    });
+    assert.ok(layout.fits&&layout.headerBeforeTurn&&layout.cardInside,JSON.stringify({width,height,layout}));
+    assert.equal(layout.actionCount,4);
+    assert.ok(layout.actionsVisible,JSON.stringify({width,height,layout}));
+   }
+   await host.setViewportSize({width:360,height:800});
+   await host.locator('#mm-stat-toggle').click();
+   await host.locator('#mm-stat-panel').waitFor();
+   await host.locator('#mm-stat-toggle').click();
+   await host.locator('#mm-stat-panel').waitFor({state:'hidden'});
+   await host.evaluate(()=>scrollTo(0,0));
    api.roll(2,3);
    await host.locator('[data-turn="turnRoll"]').click();
    await host.locator('[data-turn="turnArrive"]').waitFor();
@@ -229,6 +256,7 @@ if(process.env.MM_BROWSER==='1'){
    await guest.bringToFront();api.roll(1,2);
    await guest.locator('[data-turn="turnRoll"]').click();
    await guest.locator('[data-turn="turnArrive"]').click();
+   await guest.locator('[data-turn="turnSettle"][data-key="rent"]').waitFor();
    const rent=api.rooms.get(code).payload.state.turn.obligations.find(d=>d.key==='rent');
    assert.ok(rent&&!rent.paid);const before=api.rooms.get(code).payload.state.players[1].money;
    await guest.locator('[data-turn="turnSettle"][data-key="rent"]').click();

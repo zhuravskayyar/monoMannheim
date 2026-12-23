@@ -799,7 +799,7 @@ function fullscreenUI(){const on=activeFullscreen(),label=t(on?"Вийти з п
 window.mmEnterFullscreen=async(force=false)=>{if(activeFullscreen()||matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches||navigator.standalone)return;const root=document.documentElement,request=root.requestFullscreen||root.webkitRequestFullscreen;if(request){try{await request.call(root);return}catch{}}if(force)alert(t("Для повного екрана додайте гру на головний екран браузера."))};
 immersive.onclick=async()=>{if(activeFullscreen()){try{const exit=document.exitFullscreen||document.webkitExitFullscreen;await exit?.call(document)}catch{}}else await window.mmEnterFullscreen(true)};
 document.addEventListener("fullscreenchange",fullscreenUI);document.addEventListener("webkitfullscreenchange",fullscreenUI);window.addEventListener("mm:locale",fullscreenUI);fullscreenUI();
-if(main&&panel)main.insertBefore(top,document.getElementById("mm-turn")||document.getElementById("mm-auction")||panel);else document.body.prepend(top);apply(current);
+if(main&&panel)main.insertBefore(top,[document.getElementById("mm-turn"),document.getElementById("mm-auction"),panel].find(el=>el?.parentNode===main)||panel);else document.body.prepend(top);apply(current);
 const observer=new MutationObserver(records=>{for(const r of records){if(r.type==="characterData")textNode(r.target);else if(r.type==="attributes")element(r.target);else for(const node of r.addedNodes)scan(node)}});observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrNames})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
 window.mmLocale=Object.freeze({get language(){return current},set:apply,t,coverage(){return Object.keys(dict).length},missing(){const out=new Set();const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode;if(!n.parentElement||n.parentElement.closest(ignored))continue;const s=(original.get(n)?.source??n.data).trim();if(/[А-Яа-яІіЇїЄєҐґ]/u.test(s)&&!dict[s])out.add(s)}return [...out]}}); 
@@ -1107,6 +1107,258 @@ body[data-mode="player"] #mm-turn button:disabled{opacity:.42}
 @media(max-height:700px){#room-panel .uc-card-flip{max-width:236px}body[data-mode="player"] #mm-turn{padding:8px 10px}#room-panel .wallet-top h2{font-size:16px}#room-panel .wallet-balance-panel{padding:5px 10px}}
 @media(prefers-reduced-motion:reduce){.mm-die-launch,.mm-die-cube,.mm-roll-total,#mm-cash-receipt{animation:none!important}.mm-die-cube{transform:rotateX(-18deg) rotateY(20deg)}.mm-die-launch-1 .mm-die-cube{transform:rotateX(-16deg) rotateY(-20deg)}}
 @media print{#mm-cash-receipt,#mm-dice-flight{display:none!important}}
+/* Player dashboard — a cohesive, original Mannheim banking identity. */
+body[data-mode="player"] {
+ --mm-bg:#10171b;--mm-surface:#182226;--mm-raised:#202d31;--mm-line:#304046;
+ --mm-text:#f2f6f5;--mm-muted:#aabbbd;--mm-accent:#a8ebd1;--mm-accent-ink:#142e27;
+ background:radial-gradient(ellipse at 82% 0%,#203733 0,transparent 380px),var(--mm-bg);
+ color:var(--mm-text);
+}
+body[data-mode="player"] main {
+ width:100%;max-width:480px;padding:8px 14px calc(83px + env(safe-area-inset-bottom));min-width:0;
+}
+body[data-mode="player"] #mm-topbar {
+ justify-content:flex-end;align-items:center;gap:6px;margin:0 0 11px;padding:0;
+}
+body[data-mode="player"] #mm-topbar:before {
+ content:"mannheim.";margin-inline-end:auto;color:var(--mm-text);font-size:19px;font-weight:850;
+ letter-spacing:-1.3px;white-space:nowrap;line-height:1;
+}
+body[data-mode="player"] #mm-topbar #mm-language {
+ padding:0;gap:1px;border:0;border-radius:10px;background:transparent;
+}
+body[data-mode="player"] #mm-topbar #mm-language .mm-lang-button {
+ width:31px;height:40px;min-width:31px;min-height:40px;flex:0 0 31px;border-radius:8px;
+}
+body[data-mode="player"] #mm-language .mm-lang-button svg {width:23px;height:16px;box-shadow:none}
+body[data-mode="player"] #mm-language .mm-lang-button[aria-pressed=true] {
+ border-color:#6aaf99;background:#335149;
+}
+body[data-mode="player"] #mm-fullscreen {
+ width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:var(--mm-raised);border-color:var(--mm-line);
+}
+body[data-mode="player"] #mm-fullscreen svg {width:19px;height:19px}
+body[data-mode="player"] #room-panel .wallet-top {
+ display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;margin:0 0 12px;
+}
+.mm-wallet-profile {display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.mm-wallet-avatar {
+ flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;
+ border-radius:14px;background:linear-gradient(145deg,#35564b,#233b36);border:1px solid #527a6a;
+ color:#cef6e4;font-size:21px;font-weight:800;
+}
+.mm-wallet-identity {flex:1;min-width:0}
+body[data-mode="player"] #room-panel .wallet-top h2 {
+ font-size:clamp(17px,5vw,22px);line-height:1.15;letter-spacing:-.55px;margin:0 0 4px;overflow-wrap:anywhere;
+}
+.mm-wallet-meta {display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px}
+body[data-mode="player"] #room-panel .wallet-top .mm-wallet-meta small {
+ font-size:9px;letter-spacing:.035em;color:var(--mm-muted);font-weight:550;line-height:1.2;
+}
+body[data-mode="player"] #room-panel .wallet-top .mm-bot-label {
+ display:inline-flex;align-items:center;gap:3px;color:var(--mm-accent);margin:0;font-weight:650;font-size:10px;line-height:1.2;
+}
+.mm-bot-label:before {content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+body[data-mode="player"] #room-panel .mm-wallet-role-actions {
+ display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-shrink:0;
+}
+body[data-mode="player"] #room-panel .mm-wallet-role-actions button {
+ display:grid;place-items:center;border:1px solid var(--mm-line);background:var(--mm-raised);
+ color:var(--mm-text);box-shadow:none;border-radius:11px;min-height:40px;padding:7px 10px;font-size:11px;
+ font-weight:650;line-height:1.2;max-width:100%;
+}
+body[data-mode="player"] #room-panel .mm-wallet-role-actions .mm-sound-toggle {width:40px;padding:8px}
+body[data-mode="player"] #room-panel .mm-wallet-role-actions .mm-sound-toggle svg {width:20px;height:20px}
+body[data-mode="player"] #room-panel .mm-wallet-role-actions .mm-sound-toggle[aria-pressed=true] {color:var(--mm-accent)}
+body[data-mode="player"] #room-panel .mm-wallet-role-actions [aria-current=page] {border-color:#6aaf99;color:var(--mm-accent)}
+/* All turn actions stay above the account, with a single dominant next action. */
+body[data-mode="player"] #mm-turn {
+ background:var(--mm-surface);border:1px solid var(--mm-line);border-radius:18px;margin:0 0 10px;padding:10px 11px;box-shadow:none;
+}
+body[data-mode="player"] #mm-turn[data-mine=true] {
+ background:linear-gradient(135deg,#223931,#19292a 65%);border-color:#4c7064;
+}
+body[data-mode="player"] #mm-turn .mm-turn-top {gap:6px;margin:0 0 5px}
+body[data-mode="player"] #mm-turn .mm-turn-top small {font-size:10px;font-weight:550;letter-spacing:.03em;color:var(--mm-muted)}
+body[data-mode="player"] #mm-turn .mm-turn-top strong {font-size:16px;line-height:1.2;color:var(--mm-text);font-weight:740}
+body[data-mode="player"] #mm-turn[data-mine=true] .mm-turn-top strong {color:var(--mm-accent)}
+body[data-mode="player"] #mm-turn .mm-turn-map {
+ color:var(--mm-muted);background:#ffffff09;box-shadow:none;min-height:36px;width:36px;height:36px;border-color:#ffffff20;
+}
+body[data-mode="player"] #mm-turn .mm-turn-map svg {width:19px;height:19px}
+body[data-mode="player"] #mm-turn .mm-dice {
+ color:var(--mm-text);background:#101b1cc4;border:1px solid #ffffff0f;border-radius:8px;padding:5px 7px;margin:0;
+ flex-shrink:0;white-space:nowrap;
+}
+body[data-mode="player"] #mm-turn .mm-dice b {font-size:11px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+body[data-mode="player"] #mm-turn .mm-turn-position,body[data-mode="player"] #mm-turn .mm-turn-first,
+body[data-mode="player"] #mm-turn .mm-turn-hint {color:var(--mm-muted)}
+body[data-mode="player"] #mm-turn .mm-turn-deed.mm-land {
+ background:#111e21a6;color:var(--mm-text);border:1px solid #ffffff0f;border-inline-start:3px solid var(--turn-color,#8aa8af);
+ border-radius:11px;padding:7px 9px;margin:6px 0;grid-template-columns:42px minmax(0,1fr);column-gap:9px;
+}
+body[data-mode="player"] #mm-turn .mm-turn-deed.mm-land>.mm-land-art {width:42px;height:42px}
+body[data-mode="player"] #mm-turn .mm-turn-deed.mm-land>small {color:var(--mm-muted);font-size:10px}
+body[data-mode="player"] #mm-turn .mm-turn-deed.mm-land>strong {color:var(--mm-text);font-size:14px;font-weight:730}
+body[data-mode="player"] #mm-turn .mm-turn-deed.mm-land>div {
+ color:var(--mm-muted);border-top:1px solid #ffffff17;font-size:11px;gap:2px 6px;margin-top:5px;padding-top:5px;
+}
+body[data-mode="player"] #mm-turn .mm-turn-deed.mm-land>div>b {font-size:17px;color:var(--mm-text)}
+body[data-mode="player"] #mm-turn .mm-turn-deed.mm-land>div>small,
+body[data-mode="player"] #mm-turn .mm-land-details,body[data-mode="player"] #mm-turn .mm-land-details .mm-land-facts small {color:var(--mm-muted)}
+body[data-mode="player"] #mm-turn .mm-mail-redundant {display:none!important}
+body[data-mode="player"] #mm-turn button:not(.mm-turn-map) {
+ min-height:42px;padding:7px 9px;margin:4px 0 0;border-radius:11px;border:1px solid transparent;
+ background:var(--mm-accent);color:var(--mm-accent-ink);box-shadow:none;font-size:13px;font-weight:750;
+}
+body[data-mode="player"] #mm-turn button:is([data-turn="turnDecline"],[data-turn="turnEnd"]:disabled,[data-turn="turnAgain"]:disabled) {
+ background:var(--mm-raised);border-color:var(--mm-line);color:var(--mm-muted);
+}
+body[data-mode="player"] #mm-turn .mm-rule-debt {background:#111e21b0;border-color:#ffffff19;color:var(--mm-text)}
+body[data-mode="player"] #mm-turn .mm-rule-debt>small {color:var(--mm-muted)}
+body[data-mode="player"] #mm-turn .mm-rule-debt>span {font-size:12px}
+body[data-mode="player"] #mm-turn .mm-rule-debt>b {font-size:17px}
+/* Account and chosen card: one continuous surface, rather than disconnected bars. */
+body[data-mode="player"] #room-panel .mm-wallet-account {
+ border:1px solid var(--mm-line);border-radius:21px;padding:12px 13px 10px;
+ background:linear-gradient(155deg,#243639 0%,#1c292d 50%,#182226);
+ box-shadow:0 10px 24px #00000018;margin:0 0 10px;
+}
+body[data-mode="player"] #room-panel .wallet-balance-panel {
+ background:transparent;border:0;border-radius:12px;padding:0;margin:0;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;align-items:end;box-shadow:none;
+}
+body[data-mode="player"] #room-panel .wallet-balance-panel>small {
+ grid-column:1/-1;color:var(--mm-muted);font-size:12px;line-height:1.3;font-weight:600;
+}
+body[data-mode="player"] #room-panel .wallet-balance-panel>strong {
+ color:#f7faf9;font-size:clamp(29px,9vw,39px);line-height:1.12;letter-spacing:-.06em;font-weight:770;
+ margin:0;overflow-wrap:anywhere;min-width:0;
+}
+body[data-mode="player"] #room-panel .wallet-balance-panel .wallet-delta {margin:0;font-size:11px;align-self:center;white-space:normal}
+body[data-mode="player"] #room-panel .wallet-status {
+ color:var(--mm-muted);font-size:10px;line-height:1.25;margin:5px 0 0;min-height:0;
+}
+body[data-mode="player"] #room-panel .wallet-status:before {width:6px;height:6px;background:#a8ebd1;box-shadow:none}
+body[data-mode="player"] #room-panel .wallet-status[data-online=false]:before {background:#f8bc73}
+body[data-mode="player"] #room-panel .mm-wallet-card-view {
+ margin-top:10px;padding-top:10px;border-top:1px solid #ffffff13;
+}
+body[data-mode="player"] #room-panel .uc-card-flip {width:100%;max-width:min(100%,290px);margin:0 auto}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-face {min-height:0;aspect-ratio:1.78;border-radius:14px}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-front {padding:14px;box-shadow:0 7px 19px #0005,inset 0 1px 0 #ffffff32}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back {box-shadow:0 7px 19px #0005}
+body[data-mode="player"] #room-panel .uc-card-flip .wallet-line {font-size:clamp(13px,4.4vw,17px)}
+body[data-mode="player"] #room-panel .uc-card-flip .wallet-line svg {width:22px;height:22px}
+body[data-mode="player"] #room-panel .uc-card-flip .wallet-foot {font-size:10px}
+body[data-mode="player"] #room-panel .uc-card-flip .wallet-chip {width:40px;height:30px}
+body[data-mode="player"] #room-panel .mm-card-tools {margin:6px 0 0}
+body[data-mode="player"] #room-panel .mm-card-tools button {
+ color:var(--mm-accent);font-weight:630;font-size:11px;padding:5px 12px;min-height:32px;
+ background:transparent;border:0;box-shadow:none;
+}
+body[data-mode="player"] #room-panel .mm-card-tools svg {width:14px;height:14px}
+body[data-mode="player"] #room-panel .wallet-actions {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0!important;
+}
+body[data-mode="player"] #room-panel .wallet-actions>button {
+ display:flex;align-items:center;justify-content:flex-start;gap:8px;
+ min-width:0;min-height:54px!important;width:100%;margin:0;padding:8px 9px;font-size:12px;line-height:1.25;
+ border-radius:14px;background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-text);
+ box-shadow:none;text-align:start;font-weight:650;
+}
+body[data-mode="player"] #room-panel .wallet-actions>button:first-child {
+ background:#29473e;border-color:#527f6e;color:#d4f5e6;
+}
+body[data-mode="player"] #room-panel .wallet-actions>button>span:not(.mm-quick-label) {
+ flex:0 0 31px;width:31px;height:31px;display:grid;place-items:center;
+ background:#30433f;border-radius:10px;color:var(--mm-accent);padding:4px;
+}
+body[data-mode="player"] #room-panel .wallet-actions>button>svg {
+ flex:0 0 31px;width:31px;height:31px;padding:6px;background:#30433f;border-radius:10px;color:var(--mm-accent);
+}
+body[data-mode="player"] #room-panel .wallet-actions>button>span:not(.mm-quick-label) svg {width:19px;height:19px}
+body[data-mode="player"] #room-panel .wallet-actions>button>.mm-quick-label {
+ width:auto;height:auto;flex:1;min-width:0;background:transparent;color:inherit;display:block;padding:0;
+ overflow-wrap:anywhere;border-radius:0;font-size:inherit;
+}
+body[data-mode="player"] #room-panel .wallet-actions>button:disabled {
+ opacity:1;color:#859496;background:#172025;border-color:#28373a;cursor:not-allowed;
+}
+body[data-mode="player"] #room-panel .wallet-actions>button:disabled>svg {background:#253134;color:#829694}
+body[data-mode="player"] #room-panel .wallet-actions #mm-stat-toggle[aria-expanded=true] {border-color:#6aa891;color:var(--mm-accent)}
+body[data-mode="player"] #room-panel button:focus-visible,
+body[data-mode="player"] #mm-fullscreen:focus-visible,
+body[data-mode="player"] #mm-language button:focus-visible {outline:2px solid #82c9b0;outline-offset:1px}
+body[data-mode="player"] #room-panel .uc-wallet-nav {
+ left:0;right:0;width:min(calc(100% - 20px),460px);bottom:max(7px,env(safe-area-inset-bottom));
+ background:#202c30f7;border:1px solid #39494c;padding:4px;gap:2px;border-radius:19px;
+ box-shadow:0 8px 27px #0005;backdrop-filter:blur(16px);
+}
+body[data-mode="player"] #room-panel .uc-wallet-nav button {
+ min-height:53px;padding:6px 1px;line-height:1.15;color:#acbdc0;background:transparent;
+ font-size:10px;gap:3px;font-weight:600;border-radius:14px;
+}
+body[data-mode="player"] #room-panel .uc-wallet-nav button svg {width:22px;height:22px}
+body[data-mode="player"] #room-panel .uc-wallet-nav button[aria-current=page] {
+ background:#34584a;color:#d6fae8;box-shadow:inset 0 0 0 1px #537966;
+}
+body[data-mode="player"] #room-panel .uc-wallet-nav button[aria-current=page] svg {transform:none}
+body[data-mode="player"] #room-panel .uc-wallet-nav .mm-unread:after {background:#f4ae75;border-color:#202c30}
+/* The rest of the player wallet shares the same surfaces and type. */
+body[data-mode="player"] #room-panel .wallet-section,body[data-mode="player"] #mm-stat-panel {
+ border:1px solid var(--mm-line);border-radius:18px;background:var(--mm-surface);color:var(--mm-text);
+ box-shadow:none;margin:10px 0 0;padding:12px;scroll-margin:12px;
+}
+body[data-mode="player"] #room-panel .wallet-section h3 {color:var(--mm-text);font-size:17px;letter-spacing:-.025em;margin:0 0 8px}
+body[data-mode="player"] #room-panel .wallet-section small:not(.mm-board *),body[data-mode="player"] #room-panel .wallet-section p {color:var(--mm-muted)!important}
+body[data-mode="player"] #room-panel .uc-empty {color:var(--mm-muted)!important}
+body[data-mode="player"] #room-panel .mm-inbox-letter {
+ background:#202d31!important;color:var(--mm-text)!important;border-color:var(--mm-line)!important;box-shadow:none;
+}
+body[data-mode="player"] #room-panel .mm-inbox-letter small {color:var(--mm-muted)!important}
+body[data-mode="player"] #room-panel .mm-history-row {background:var(--mm-raised);color:var(--mm-text);border-color:var(--mm-line)}
+body[data-mode="player"] #room-panel .wallet-row i {color:var(--mm-accent)}
+body[data-mode="player"] #room-panel .uc-set-mark {background:#335647;color:#dcfae8}
+
+body[data-mode="player"] #room-panel .uc-ledger-row,body[data-mode="player"] #room-panel .uc-set,
+body[data-mode="player"] #room-panel .wallet-row {
+ background:var(--mm-raised);border:1px solid var(--mm-line);color:var(--mm-text);box-shadow:none;border-radius:13px;
+}
+body[data-mode="player"] #room-panel .uc-ledger-icon {background:#344745;color:var(--mm-accent)}
+body[data-mode="player"] #room-panel .uc-ledger-row[data-flow=in] .uc-ledger-icon {background:#2c4b3b;color:#b8f4c9}
+body[data-mode="player"] #room-panel .uc-ledger-row[data-flow=out] .uc-ledger-icon {background:#503b39;color:#ffc2ac}
+body[data-mode="player"] #room-panel .uc-ledger-row[data-flow=in]>strong {color:#b8f4c9}
+body[data-mode="player"] #room-panel .uc-ledger-row[data-flow=out]>strong {color:#ffc2ac}
+body[data-mode="player"] #room-panel .uc-set.complete {border-color:#6c9b85}
+body[data-mode="player"] #room-panel .uc-deed-row {color:var(--mm-text);background:#162125;border-color:var(--mm-line);border-inline-start-color:var(--prop)}
+body[data-mode="player"] #room-panel .uc-session-code {color:var(--mm-accent)}
+body[data-mode="player"] #room-panel .uc-session-actions button {color:var(--mm-text);background:var(--mm-raised);border-color:var(--mm-line);box-shadow:none}
+body[data-mode="player"] #mm-action-confirm[data-card-payment=true] {background:#182629;border-color:#416358;color:#fff}
+body[data-mode="player"] #mm-action-confirm[data-card-payment=true] .mm-action-ok {background:#a8ebd1;color:#142e27;box-shadow:none}
+body[data-mode="player"] #mm-cash-receipt {background:#233532;border-color:#527f6e}
+@media(max-width:350px){
+ body[data-mode="player"] main {padding-inline:10px}
+ body[data-mode="player"] #mm-topbar:before {content:"m.";font-size:24px}
+ .mm-wallet-profile {gap:6px}
+ .mm-wallet-avatar {width:34px;height:34px;flex-basis:34px;border-radius:11px}
+ body[data-mode="player"] #room-panel .mm-wallet-role-actions {gap:4px}
+ body[data-mode="player"] #room-panel .mm-wallet-role-actions button {padding:5px 7px;font-size:10px}
+ body[data-mode="player"] #room-panel .mm-wallet-role-actions .mm-sound-toggle {width:36px}
+ body[data-mode="player"] #room-panel .wallet-actions>button {font-size:11px;gap:6px;padding:7px 8px}
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back-top,
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back-footer {padding-inline:8px}
+}
+@media(max-height:700px){
+ body[data-mode="player"] #room-panel .uc-card-flip {max-width:min(100%,240px)}
+ body[data-mode="player"] #room-panel .mm-wallet-account {padding:9px 11px 8px}
+ body[data-mode="player"] #room-panel .mm-wallet-card-view {margin-top:7px;padding-top:7px}
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back .uc-card-magnetic {height:23px}
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back {padding-block:7px;gap:2px}
+ body[data-mode="player"] #room-panel .wallet-actions>button {min-height:48px!important}
+}
+@media(prefers-reduced-motion:reduce){body[data-mode=player] #room-panel button {transition:none!important}}
+
 </style></head>
 <body data-mode="lobby">
 <section id="mm-browser-gate" aria-labelledby="mm-gate-title" translate="no">
@@ -1568,7 +1820,7 @@ function roomApp(D,bank,E){
   panel.querySelectorAll("[data-wallet-view]").forEach(el=>{const visible=el.dataset.walletView===walletTab;el.hidden=!visible;if(visible&&animate){el.classList.remove("uc-reveal");void el.offsetWidth;el.classList.add("uc-reveal")}});
   panel.querySelectorAll("[data-wallet-tab]").forEach(b=>{if(b.dataset.walletTab===walletTab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  }
- function chooseWalletTab(tab){if(tab!=="session"&&!navItems.some(x=>x[0]===tab)||tab===walletTab)return;const order=[...navItems.map(x=>x[0]),"session"],direction=order.indexOf(tab)>=order.indexOf(walletTab)?1:-1;panel.style.setProperty("--tab-shift",direction*14+"px");if(tab!=="home")hideCardCvv();walletTab=tab;applyWalletTab(true);window.scrollTo({top:0,behavior:"instant"})}
+ function chooseWalletTab(tab){if(tab!=="session"&&!navItems.some(x=>x[0]===tab)||tab===walletTab)return;if(statsOpen){statsOpen=false;renderStats()}const order=[...navItems.map(x=>x[0]),"session"],direction=order.indexOf(tab)>=order.indexOf(walletTab)?1:-1;panel.style.setProperty("--tab-shift",direction*14+"px");if(tab!=="home")hideCardCvv();walletTab=tab;applyWalletTab(true);window.scrollTo({top:0,behavior:"instant"})}
  function ledgerRows(me){
   const logs=remote.log.filter(l=>l.from===me.id||l.to===me.id||(!l.from&&!l.to&&l.title.includes(me.name))).slice(0,50);
   const first=logs[0],head=first?JSON.stringify([first.request,first.at,first.title,first.amount]):null,newHead=ledgerHead!==null&&head!==ledgerHead;ledgerHead=head;
@@ -1588,7 +1840,7 @@ function roomApp(D,bank,E){
  function snapshot(){return {state:bank.getState(),started,online:[...links.keys()]}}
  function broadcast(){if(room?.role==="host")for(const c of links.values())emit(c,{type:"state",...snapshot()})}
  bank.setListener(()=>{});
- function mode(m){if(m!=="player"){walletSeen=false;hideCardCvv();cardFlipped=false;}document.body.dataset.mode=m;if(m==="print"){auctionPanel.hidden=true;panel.inert=false;view.inert=false;clearInterval(auctionTimer);auctionTimer=0;auctionKey=""}if(m==="lobby"||m==="print"){turnPanel.hidden=true;turnKey="";tradeNotice.hidden=true;if(tradeDialog.open)tradeDialog.close()}else{renderTurn();renderTradeNotice()}renderStats();panel.hidden=m==="print";view.hidden=m==="lobby"||m==="player"||(m==="host"&&!started)}
+ function mode(m){if(m!=="player"){restoreWalletPanels();walletSeen=false;hideCardCvv();cardFlipped=false;}document.body.dataset.mode=m;if(m==="print"){auctionPanel.hidden=true;panel.inert=false;view.inert=false;clearInterval(auctionTimer);auctionTimer=0;auctionKey=""}if(m==="lobby"||m==="print"){turnPanel.hidden=true;turnKey="";tradeNotice.hidden=true;if(tradeDialog.open)tradeDialog.close()}else{renderTurn();renderTradeNotice()}renderStats();panel.hidden=m==="print";view.hidden=m==="lobby"||m==="player"||(m==="host"&&!started)}
  function lobby(){mode("lobby");const profile=readProfile(),urlCode=new URLSearchParams(location.search).get("room"),c=validCode(urlCode)?urlCode:profile.code;panel.innerHTML='<div class="room-lobby uc-enter"><div class="room-logo">M<span>€</span></div><h2>Мангайм<span class="mm-brand-period">.</span></h2><p class="mm-brand-subtitle">Термінів немає</p><label>Твоє ім’я<input id="room-name" maxlength="32" autocomplete="nickname" placeholder="Ім’я" value="'+esc(profile.name)+'"></label><fieldset class="mm-role-choice"><legend>Режим банкіра</legend><label><input type="radio" name="mm-banker-mode" value="standard" checked><span><b>Стандартний</b><small>Банкір також грає</small></span></label><label><input type="radio" name="mm-banker-mode" value="banker-only"><span><b>Лише банкір</b><small>Веде гру без власного рахунку</small></span></label><label><input type="radio" name="mm-banker-mode" value="bot"><span><b>Банк-бот</b><small>Усі грають. Банк проводить розрахунки автоматично.</small></span></label></fieldset><div id="mm-game-mode" translate="no"></div><div id="mm-rule-mode" translate="no" hidden></div><button class="room-primary" data-room="create">Створити кімнату <span aria-hidden="true">+</span></button><div class="room-divider"><span>або</span></div><label>Код кімнати<input id="room-code" inputmode="numeric" maxlength="6" placeholder="000000" value="'+esc(validCode(c)?c:"")+'"></label><button data-room="join">Приєднатися <span aria-hidden="true">→</span></button><p id="room-notice" role="status">'+esc(notice)+'</p><button class="room-link" data-room="print">Матеріали для друку</button></div>';turnSelector();ruleSelect();panel.querySelectorAll('input[name="mm-banker-mode"]').forEach(el=>el.addEventListener("change",()=>{turnSelector();ruleSelect()}));$("room-name").addEventListener("change",()=>rememberInput($("room-name").value,$("room-code").value));$("room-code").addEventListener("change",()=>rememberInput($("room-name").value,$("room-code").value))}
  function rejoinMarkup(){return rejoinRequests.length?'<div class="room-rejoins"><h3>Повторний вхід</h3>'+rejoinRequests.map(r=>'<div class="room-rejoin-row"><b translate="no">'+esc(r.name)+'</b><div><button data-room="rejoinReject" data-request="'+esc(r.request)+'" aria-label="Відхилити запит">×</button><button data-room="rejoinApprove" data-request="'+esc(r.request)+'">Дозволити</button></div></div>').join("")+'</div>':""}
  function banker(){mode("host");const state=bank.getState();if(!state){panel.innerHTML="<p>Підключення до сервера…</p>";return}panel.innerHTML='<div class="room-host"><div class="room-host-head"><div><small>'+(isBot()?"Ігрова сесія":"КІМНАТА БАНКІРА")+'</small><span class="mm-role-status">'+(isBot()?"Банк-бот":hasWallet()?"Стандартний":"Лише банкір")+'</span><strong>'+esc(room.code)+'</strong><p id="room-notice" role="status">'+esc(notice)+'</p></div><div>'+(hasWallet()&&!isBot()?'<button data-room="show-wallet" class="mm-role-switch">Мій гаманець</button> ':"")+'<button data-room="share">Поділитися</button> <button data-room="leave">Вийти</button></div></div><div class="room-members">'+state.players.map(p=>'<span class="'+(!memberIds.has(p.id)?"uc-new":"")+'"><i class="'+(p.id===room.id||links.has(p.id)?"on":"")+'"></i>'+'<bdi translate="no">'+esc(p.name)+'</bdi>'+(p.id===room.id?' · <span>'+(isBot()?"Організатор":"банкір")+'</span>':"")+'</span>').join("")+'</div>'+rejoinMarkup()+(!started?'<button class="room-primary" data-room="begin" '+(!online||state.players.length<2?"disabled":"")+'>Почати партію · роздати 1 500 €</button><p>2–6 гравців</p>':state.turn&&!state.mail?.active?'':'<button type="button" class="mm-host-send" data-room="mail-compose">'+uiSvg("<rect x='3' y='5' width='18' height='14' rx='3'/><path d='m3 7 9 6 9-6'/>")+'<span><b>'+(state.mail?.active?"Лист у дорозі":"Надіслати лист")+'</b><small>'+(state.mail?.active?"Переглянути доставку":"Шанс / Джобцентр")+'</small></span><i>›</i></button>')+'</div>';memberIds=new Set(state.players.map(p=>p.id));if(started&&!isBot()){active="bank";render()}}
@@ -1601,13 +1853,20 @@ function roomApp(D,bank,E){
  function openCardDesign(){const me=designMe();if(!me)return;designDraft=mmSkin(me.design,designPlayers().indexOf(me))[0];renderCardDesign();designDialog.showModal()}
  designDialog.onclick=async e=>{const b=e.target.closest("button");if(!b||designBusy)return;if(b.hasAttribute("data-design-close")){designDialog.close();return}if(b.dataset.designSkin){designDraft=b.dataset.designSkin;renderCardDesign();designDialog.querySelector('[data-design-skin="'+designDraft+'"]')?.focus({preventScroll:true});return}if(b.hasAttribute("data-design-save")){const gen=seq,session=room;designBusy=true;b.disabled=true;b.textContent="Збереження…";try{const x=await call("cardDesign",{design:designDraft});if(gen!==seq||session!==room)return;sync(x,true);designDialog.close()}catch(e){if(gen===seq){b.disabled=false;b.textContent="Застосувати";$("mm-design-error").textContent=e.message||"Не вдалося зберегти"}}finally{designBusy=false}}};
  designDialog.addEventListener("cancel",e=>{if(designBusy)e.preventDefault()});
+ function restoreWalletPanels(){
+  if(panel.contains(turnPanel))panel.before(turnPanel);
+  if(panel.contains(statToggle))statPanel.before(statToggle);
+ }
+ function soundIcon(){return uiSvg(soundOn?"<path d='M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12'/>":"<path d='M11 5 6 9H3v6h3l5 4zM15 9l6 6m0-6-6 6'/>")}
  function wallet(){
-  mode("player");const me=remote?.players.find(p=>p.id===room.id);if(!me){panel.innerHTML='<div class="room-lobby"><h2>Підключення…</h2><p id="room-notice" role="status">'+esc(notice)+'</p><button data-room="leave">Назад</button></div>';return}
+  restoreWalletPanels();mode("player");const me=remote?.players.find(p=>p.id===room.id);if(!me){panel.innerHTML='<div class="room-lobby"><h2>Підключення…</h2><p id="room-notice" role="status">'+esc(notice)+'</p><button data-room="leave">Назад</button></div>';return}
   const fresh=!walletSeen,old=oldBalance??me.money,delta=me.money-old;walletSeen=true;oldBalance=me.money;
   if(delta)walletMotion={from:old,to:me.money,start:performance.now()};const motion=walletMotion&&walletMotion.to===me.money&&performance.now()-walletMotion.start<1000?walletMotion:null;
   const disabled=(!online||!started||pending||me.bankrupt||remote.auction?.active)?"disabled":"",others=remote.players.filter(p=>p.id!==me.id&&!p.bankrupt),owned=D.properties.filter(p=>remote.assets[p.id].owner===me.id),selected=document.activeElement?.dataset?.walletTab,focusedCard=document.activeElement?.closest(".uc-card-flip")?document.activeElement?.dataset?.room:null;
-  panel.innerHTML='<div class="wallet-shell '+(fresh?"uc-enter":"")+'"><div class="wallet-top"><div><small><span>КІМНАТА</span> <bdi translate="no">'+esc(room.code)+'</bdi></small><h2 translate="no">'+esc(me.name)+'</h2>'+(isBot()?'<span class="mm-bot-label">Банк-бот</span>':"")+'</div><div class="mm-wallet-role-actions">'+(room.role==="host"&&!isBot()?'<button data-room="show-bank" class="mm-role-switch">Банкір</button>':"")+'<button type="button" class="mm-sound-toggle" data-room="sound" translate="no" aria-label="'+esc(uiText("sound"))+'" aria-pressed="'+soundOn+'">'+(soundOn?"♪":"×")+'</button><button data-wallet-tab="session" aria-label="Сесія">Сесія</button></div></div><div class="wallet-balance-panel '+(delta>0?"uc-credit":delta<0?"uc-debit":"")+'"><small>Баланс</small><strong id="wallet-balance">'+fmt(me.money)+'</strong>'+(delta?'<span class="wallet-delta '+(delta<0?"negative":"")+'">'+(delta>0?"↑ +":"↓ −")+fmt(Math.abs(delta))+'</span>'+mannheimMoneyFX(delta):'')+'</div><p id="room-notice" role="status" class="wallet-status" data-online="'+online+'">'+esc(!online?"Немає зв’язку":!started?"Очікуємо початку партії":notice||"")+'</p>'+(isBot()&&room.role==="host"?rejoinMarkup():"")+'<div data-wallet-view="home">'+gameCard(me,fresh)+'<div class="mm-card-tools"><button type="button" data-room="card-design">'+uiSvg("<path d='M4 20l4-1 12-12-4-4L4 15zM13 6l4 4'/>")+'<span>Дизайн картки</span></button></div><div class="wallet-actions" style="margin-top:16px"><button data-room="pay" data-target="bank" '+disabled+'><span>'+uiSvg("<path d='m3 9 9-5 9 5H3Zm2 11h14M6 11v6m4-6v6m4-6v6m4-6v6'/>")+'</span>Заплатити банку</button><button data-room="pick" '+disabled+'><span>'+uiSvg("<path d='M3 8h17l-4-4M21 16H4l4 4'/>")+'</span>Переказ гравцю</button></div>'+(started?'<button type="button" class="mm-wallet-trade" data-room="trade-new" translate="no" '+(canTradeNow()?"":"disabled")+'>'+tt("title")+'</button>':"")+'</div><section class="wallet-section" data-wallet-view="players">'+mmBoard(remote,me.id)+'<h3>Гравці <small>'+others.length+'</small></h3>'+(others.length?others.map(p=>'<button class="wallet-row" data-room="pay" data-target="'+esc(p.id)+'" '+disabled+'><span translate="no" class="wallet-avatar" style="'+cardTheme(remote.players.indexOf(p))+'">'+esc(p.name.slice(0,2).toUpperCase())+'</span><span><b translate="no">'+esc(p.name)+'</b><small>'+fmt(p.money)+(remote.turn?.positions?.[p.id]!=null?' · #'+remote.turn.positions[p.id]:'')+'</small></span><i aria-hidden="true">↗</i></button>'+ownedChips(p.id)).join(""):'<p class="uc-empty">Немає гравців</p>')+'</section><section class="wallet-section" data-wallet-view="assets"><h3>Моя власність <small>'+owned.length+'</small></h3>'+(tradeMine()?'<div class="mm-trade-deed" translate="no"><button data-room="trade-new" '+(!online||remote.tradeOffer||remote.auction?.active||remote.mail?.active?'disabled':'')+'>'+tt("title")+'</button></div>':'')+(owned.length?assetGroups(me,owned):'<p class="uc-empty">Немає власності</p>')+'</section><section class="wallet-section" data-wallet-view="mail">'+mailInbox(me)+'</section><section class="wallet-section" data-wallet-view="history"><h3>Операції</h3>'+ledgerRows(me)+'</section><section class="wallet-section" data-wallet-view="session"><h3>Ігрова сесія</h3><small>Код кімнати</small><div class="uc-session-code">'+esc(room.code)+'</div><p>'+(started?"Партія активна":"Очікуємо банкіра")+' · '+remote.players.length+' учасники</p><div class="uc-session-actions"><button data-room="share">Поділитися</button><button data-room="leave">Вийти</button></div></section></div><div class="uc-wallet-nav" role="navigation" aria-label="Гаманець">'+navItems.map(([id,label,path])=>'<button type="button" data-wallet-tab="'+id+'">'+uiSvg(path)+'<span>'+label+'</span></button>').join("")+'</div>';
-  applyWalletTab();
+  panel.innerHTML='<div class="wallet-shell '+(fresh?"uc-enter":"")+'"><div class="wallet-top"><div class="mm-wallet-profile"><div class="mm-wallet-avatar" translate="no" aria-hidden="true">'+esc(Array.from(me.name.trim())[0]?.toUpperCase()||"M")+'</div><div class="mm-wallet-identity"><h2 translate="no">'+esc(me.name)+'</h2><div class="mm-wallet-meta"><small><span>КІМНАТА</span> <bdi translate="no">'+esc(room.code)+'</bdi></small>'+(isBot()?'<span class="mm-bot-label">Банк-бот</span>':"")+'</div></div></div><div class="mm-wallet-role-actions">'+(room.role==="host"&&!isBot()?'<button data-room="show-bank" class="mm-role-switch">Банкір</button>':"")+'<button type="button" class="mm-sound-toggle" data-room="sound" translate="no" aria-label="'+esc(uiText("sound"))+'" aria-pressed="'+soundOn+'">'+soundIcon()+'</button><button data-wallet-tab="session" aria-label="Сесія">Сесія</button></div></div><div class="mm-wallet-account"><div class="wallet-balance-panel '+(delta>0?"uc-credit":delta<0?"uc-debit":"")+'"><small>Баланс</small><strong id="wallet-balance">'+fmt(me.money)+'</strong>'+(delta?'<span class="wallet-delta '+(delta<0?"negative":"")+'">'+(delta>0?"↑ +":"↓ −")+fmt(Math.abs(delta))+'</span>'+mannheimMoneyFX(delta):'')+'</div><p id="room-notice" role="status" class="wallet-status" data-online="'+online+'">'+esc(!online?"Немає зв’язку":!started?"Очікуємо початку партії":notice||"")+'</p>'+'<div data-wallet-view="home" class="mm-wallet-card-view">'+gameCard(me,fresh)+'<div class="mm-card-tools"><button type="button" data-room="card-design">'+uiSvg("<path d='M4 20l4-1 12-12-4-4L4 15zM13 6l4 4'/>")+'<span>Дизайн картки</span></button></div></div></div>'+(isBot()&&room.role==="host"?rejoinMarkup():"")+'<div data-wallet-view="home" class="mm-wallet-home-actions"><div class="wallet-actions"><button data-room="pay" data-target="bank" '+disabled+'><span>'+uiSvg("<path d='m3 9 9-5 9 5H3Zm2 11h14M6 11v6m4-6v6m4-6v6m4-6v6'/>")+'</span><span class="mm-quick-label">Заплатити банку</span></button><button data-room="pick" '+disabled+'><span>'+uiSvg("<path d='M3 8h17l-4-4M21 16H4l4 4'/>")+'</span><span class="mm-quick-label">Переказ гравцю</span></button>'+(started?'<button type="button" class="mm-wallet-trade" data-room="trade-new" translate="no" '+(canTradeNow()?"":"disabled")+'>'+uiSvg("<path d='M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4'/>")+'<span class="mm-quick-label">'+tt("title")+'</span></button>':"")+'</div></div><section class="wallet-section" data-wallet-view="players">'+mmBoard(remote,me.id)+'<h3>Гравці <small>'+others.length+'</small></h3>'+(others.length?others.map(p=>'<button class="wallet-row" data-room="pay" data-target="'+esc(p.id)+'" '+disabled+'><span translate="no" class="wallet-avatar" style="'+cardTheme(remote.players.indexOf(p))+'">'+esc(p.name.slice(0,2).toUpperCase())+'</span><span><b translate="no">'+esc(p.name)+'</b><small>'+fmt(p.money)+(remote.turn?.positions?.[p.id]!=null?' · #'+remote.turn.positions[p.id]:'')+'</small></span><i aria-hidden="true">↗</i></button>'+ownedChips(p.id)).join(""):'<p class="uc-empty">Немає гравців</p>')+'</section><section class="wallet-section" data-wallet-view="assets"><h3>Моя власність <small>'+owned.length+'</small></h3>'+(tradeMine()?'<div class="mm-trade-deed" translate="no"><button data-room="trade-new" '+(!online||remote.tradeOffer||remote.auction?.active||remote.mail?.active?'disabled':'')+'>'+tt("title")+'</button></div>':'')+(owned.length?assetGroups(me,owned):'<p class="uc-empty">Немає власності</p>')+'</section><section class="wallet-section" data-wallet-view="mail">'+mailInbox(me)+'</section><section class="wallet-section" data-wallet-view="history"><h3>Операції</h3>'+ledgerRows(me)+'</section><section class="wallet-section" data-wallet-view="session"><h3>Ігрова сесія</h3><small>Код кімнати</small><div class="uc-session-code">'+esc(room.code)+'</div><p>'+(started?"Партія активна":"Очікуємо банкіра")+' · '+remote.players.length+' учасники</p><div class="uc-session-actions"><button data-room="share">Поділитися</button><button data-room="leave">Вийти</button></div></section></div><div class="uc-wallet-nav" role="navigation" aria-label="Гаманець">'+navItems.map(([id,label,path])=>'<button type="button" data-wallet-tab="'+id+'">'+uiSvg(path)+'<span>'+label+'</span></button>').join("")+'</div>';
+  panel.querySelector(".wallet-top").after(turnPanel);
+  panel.querySelector(".wallet-actions").append(statToggle);
+  applyWalletTab();renderStats();
   if(selected)panel.querySelector('[data-wallet-tab="'+selected+'"]')?.focus({preventScroll:true});else if(focusedCard&&walletTab==="home")panel.querySelector(focusedCard==="card-cvv"&&cardFlipped?".uc-card-cvv":cardFlipped?".uc-card-back-toggle":".uc-card-front")?.focus({preventScroll:true});
   if(motion)animateMannheimMoney($("wallet-balance"),motion.from,motion.to,fmt,motion.start,950);
  }
@@ -1625,7 +1884,7 @@ function roomApp(D,bank,E){
  function dieSvg(n){const dots=[[40,40],[20,20],[60,60],[60,20],[20,60],[20,40],[60,40]],indices=[[],[0],[1,2],[1,0,2],[1,2,3,4],[1,2,3,4,0],[1,2,3,4,5,6]][n]||[0];return '<svg class="mm-die" viewBox="0 0 80 80" aria-hidden="true"><rect x="3" y="6" width="74" height="72" rx="17" fill="#b9bbca"/><rect x="3" y="2" width="74" height="72" rx="17" fill="#fff"/>'+indices.map(i=>'<circle cx="'+dots[i][0]+'" cy="'+dots[i][1]+'" r="6" fill="#272139"/>').join("")+'</svg>'}
  function renderTurn(force=false){
  const t=remote?.turn,m=document.body.dataset.mode;if(!room||!started||!t||!["host","player"].includes(m)){turnPanel.hidden=true;turnKey="";return}if(t.phase==="finished"){turnPanel.hidden=false;turnPanel.innerHTML='<div class="mm-turn-top"><div><small>'+rt("result")+'</small><strong>'+(remote.economy?.winners?.length?rt("winner")+' · '+remote.economy.winners.map(id=>esc(remote.players.find(x=>x.id===id)?.name||"")).join(", "):rt("result"))+'</strong></div></div>';return}
- const me=t.actor===room.id&&hasWallet()&&m==="player",current=remote.players.find(x=>x.id===t.actor),cell=D.board[t.positions[t.actor]??0],l=t.landing,prop=l&&D.properties.find(x=>x.id===l.cell),asset=prop&&remote.assets[prop.id],locale=window.mmLocale?.language||"uk",key=JSON.stringify([t,me,locale,online,turnBusy,remote.economy,remote.mail?.active?.shortfalls,remote.mail?.active?.paymentRequests,remote.auction?.active?.id,remote.mail?.held,asset,remote.players.map(x=>[x.id,x.name,x.money,x.bankrupt]),remote.assets]);if(!force&&key===turnKey)return;turnKey=key;turnPanel.hidden=false;turnPanel.dataset.bot=String(isBot());showDice(t);
+ const me=t.actor===room.id&&hasWallet()&&m==="player",current=remote.players.find(x=>x.id===t.actor),cell=D.board[t.positions[t.actor]??0],l=t.landing,prop=l&&D.properties.find(x=>x.id===l.cell),asset=prop&&remote.assets[prop.id],locale=window.mmLocale?.language||"uk",key=JSON.stringify([t,me,locale,online,turnBusy,remote.economy,remote.mail?.active?.shortfalls,remote.mail?.active?.paymentRequests,remote.auction?.active?.id,remote.mail?.held,asset,remote.players.map(x=>[x.id,x.name,x.money,x.bankrupt]),remote.assets]);if(!force&&key===turnKey)return;turnKey=key;turnPanel.hidden=false;turnPanel.dataset.bot=String(isBot());turnPanel.dataset.mine=String(me);turnPanel.dataset.phase=t.phase;showDice(t);
  const name=x=>esc(window.mmLocale?.t?.(x)||x),where=x=>x?'#'+x.id+' · '+name(x.name):"",money=n=>esc(fmt(n)),btn=(k,label,attr="")=>'<button type="button" data-turn="'+k+'" '+attr+'>'+(ruleWords[label]?rt(label):turnText(label))+'</button>',disabled=!online||turnBusy||!!remote.auction?.active;
  const art=id=>'<img class="mm-land-art" src="img/cells/cell-'+String(id).padStart(2,"0")+'.webp" alt="" decoding="async">';
  const landInfo=()=>{let kind=l.kind,amount=l.amount,owner=l.owner;if(prop&&asset&&kind!=="mailDone"){owner=asset.owner;kind=!owner?"free":owner===t.actor?"own":asset.mortgaged?"mortgaged":"rent";amount=kind==="free"?prop.price:kind==="rent"?E.rent(remote,prop.id,(t.dice||[3,4]).reduce((a,b)=>a+b,0)):0}const fixed=t.obligations?.find(d=>d.key==="rent"||d.key==="tax");if(fixed){kind=fixed.key;owner=fixed.to;amount=fixed.paid?0:Math.max(0,fixed.amount-(fixed.settled||0))}if(kind==="free"&&remote.economy)kind="freeBuy";return {kind,amount,owner}};
@@ -1655,6 +1914,9 @@ function roomApp(D,bank,E){
  }
  }
  body+=mailPaymentMarkup(remote?.mail?.active);turnPanel.innerHTML=body;
+ const diceBadge=turnPanel.querySelector(".mm-dice"),turnHead=turnPanel.querySelector(".mm-turn-top");
+ if(diceBadge&&turnHead)turnHead.insertBefore(diceBadge,turnHead.querySelector(".mm-turn-map,.mm-turn-cash,.mm-turn-status"));
+ if(me&&t.phase==="mail"&&turnPanel.querySelector('[data-turn="mail"]'))turnPanel.querySelector(".mm-turn-deed.mm-land>div")?.classList.add("mm-mail-redundant");
  }
  turnPanel.onclick=async e=>{
  const b=e.target.closest("[data-turn]");if(b?.dataset.turn==="board"){if(document.body.dataset.mode!=="player")switchHostView("wallet");chooseWalletTab("players");renderTurn(true);return}if(!b||turnBusy||!online)return;const type=b.dataset.turn,t=remote?.turn;if(type==="mailConfirm"){await confirmMailPayment();return}if(!t||t.actor!==room.id&&!(mailRecoveryUI()&&["turnBankrupt","loanTake","withdraw"].includes(type)))return;
@@ -1758,11 +2020,11 @@ function roomApp(D,bank,E){
  const statPanel=document.createElement("section");statPanel.id="mm-stat-panel";statPanel.hidden=true;statPanel.setAttribute("translate","no");panel.after(statPanel);
  const statToggle=document.createElement("button");statToggle.type="button";statToggle.id="mm-stat-toggle";statToggle.hidden=true;statToggle.setAttribute("translate","no");statPanel.before(statToggle);
  let statsOpen=false,statsKey="",statsHistoryOpen=false;
- statToggle.onclick=()=>{statsOpen=!statsOpen;renderStats()};
+ statToggle.onclick=()=>{statsOpen=!statsOpen;renderStats();if(statsOpen)statPanel.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})};
  function ruleSelect(){const el=panel.querySelector("#mm-rule-mode");if(!el)return;const select=panel.querySelector("#mm-game-mode-choice"),v=el.querySelector("select")?.value||"classic";el.innerHTML='<label>'+rt("variant")+'<select id="mm-variant-choice">'+["classic"].map(k=>'<option value="'+k+'">'+rt(k)+'</option>').join("")+'</select></label>';el.querySelector("select").value="classic";el.hidden=true}
  function statHistoryChart(e,rows){const points=e.history.slice(-30),vals=points.flatMap(x=>rows.map(r=>x.values[r.q.id]||0)),lo=Math.min(0,...vals),hi=Math.max(1,...vals),colors=["#ffdf56","#9b83ff","#6ee7b7","#f5a1b5","#7dd3fc","#f5aa65"];if(points.length<2)return "";const x=i=>12+296*i/(points.length-1),y=v=>110-98*(v-lo)/(hi-lo||1);return '<svg viewBox="0 0 320 125" width="100%" aria-hidden="true"><path d="M12 12V110H308" fill="none" stroke="#ffffff55"/>'+rows.map((r,j)=>'<polyline fill="none" stroke="'+colors[j%6]+'" stroke-width="2.5" points="'+points.map((v,i)=>x(i)+","+y(v.values[r.q.id]||0)).join(" ")+'"/>').join("")+'</svg><div class="mm-stat-grid">'+rows.map((r,j)=>'<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+colors[j%6]+'"></i> '+esc(r.q.name)+'</span>').join("")+'</div>'}
  function renderStats(){
-  const show=!!room&&started&&remote&&["host","player"].includes(document.body.dataset.mode);statToggle.hidden=!show;statToggle.textContent=rt("stats");statPanel.hidden=!show||!statsOpen;if(statPanel.hidden)return;
+  const show=!!room&&started&&remote&&["host","player"].includes(document.body.dataset.mode);statToggle.hidden=!show;statToggle.setAttribute("aria-expanded",String(statsOpen));statToggle.setAttribute("aria-controls","mm-stat-panel");statToggle.innerHTML=panel.contains(statToggle)?uiSvg("<path d='M3 19h18M6 16v-4m6 4V5m6 11V9'/>")+'<span class="mm-quick-label">'+rt("stats")+'</span>':rt("stats");statPanel.hidden=!show||!statsOpen;if(statPanel.hidden)return;
   const nextKey=JSON.stringify([room.code,window.mmLocale?.language,remote.players,remote.assets,remote.economy,remote.log]);if(statsKey===nextKey)return;statsKey=nextKey;const oldDetails=statPanel.querySelector("details");if(oldDetails)statsHistoryOpen=oldDetails.open;
   const e=remote.economy,rows=remote.players.map(q=>{const owned=D.properties.filter(p=>remote.assets[p.id]?.owner===q.id),assets=owned.reduce((n,p)=>{const a=remote.assets[p.id];return n+(a.mortgaged?p.mortgage:p.price)+a.level*(p.build||0)},0),loan=e?.loans?.[q.id]||0,groups=new Set(owned.filter(p=>p.kind==="street"&&deedComplete(p,q.id)).map(p=>D.board[p.id].type)),logs=remote.log||[],income=logs.filter(l=>l.to===q.id).reduce((a,l)=>a+l.amount,0),expenses=logs.filter(l=>l.from===q.id).reduce((a,l)=>a+l.amount,0),rent=logs.filter(l=>l.to===q.id).reduce((a,l)=>a+(l.rentAmount??(/Оренда/.test(l.title)?l.amount:0)),0);return {q,owned,assets,loan,net:q.money+assets-loan+(e?.investments?.[q.id]||0),groups:groups.size,income,expenses,rent,best:owned.sort((a,b)=>b.price-a.price)[0]}}).sort((a,b)=>b.net-a.net);
   const max=Math.max(1,...rows.map(r=>r.q.money+r.assets));const loc=x=>esc(window.mmLocale?.t?.(x)||x);
@@ -2040,7 +2302,7 @@ function roomApp(D,bank,E){
   $("pay-confirm").onclick=submit;$("pay-close").onclick=()=>dialog.close();dialog.showModal();$("pay-close").focus({preventScroll:true})
  }
  panel.addEventListener("keydown",e=>{if(e.target.matches(".uc-card-front")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();flipGameCard()}});
- panel.onclick=async e=>{const tabButton=e.target.closest("[data-wallet-tab]");if(tabButton){chooseWalletTab(tabButton.dataset.walletTab);return}const b=e.target.closest("[data-room]");if(!b)return;const a=b.dataset.room;if(a==="sound"){soundOn=!soundOn;try{localStorage.setItem("mm.sound.v1",soundOn?"on":"off")}catch{}if(soundOn)unlockAudio();b.setAttribute("aria-pressed",String(soundOn));b.textContent=soundOn?"♪":"×";return}if(a==="show-wallet"||a==="show-bank"){switchHostView(a==="show-wallet"?"wallet":"bank");return}if(a==="cancel-rejoin"){resetRoom();return}if(a==="rejoinApprove"||a==="rejoinReject"){b.disabled=true;const gen=seq;try{const x=await call(a,{request:b.dataset.request});if(gen===seq)sync(x,true)}catch(e){if(gen===seq)note(e.message)}finally{b.disabled=false}return}if(a==="leave"){leave();return}if(a==="print"){mode("print");active="board";render();return}if(a==="share"){const url=new URL(location.href);url.searchParams.set("room",room.code);if(navigator.clipboard)navigator.clipboard.writeText(url.href).then(()=>note("Посилання скопійовано"),()=>note("Код: "+room.code));else note("Код: "+room.code);return}if(a==="begin"){if(!online||bank.getState().players.length<2)return;b.disabled=true;try{sync(await call("begin"),true)}catch(e){note(e.message);b.disabled=false}return}if(a==="mail-compose"){if(room.mailPending?.op?.type==="mailIssue"){openCompose();return}const l=mailState()?.active;if(l)openMail(l.id);else openCompose();return}if(a==="mail-open"){openMail(b.dataset.letter);return}if(a==="card-design"){openCardDesign();return}if(a==="card-flip"){flipGameCard();return}if(a==="card-cvv"){toggleCardCvv();return}if(a==="trade-new"){openTrade(null);return}if(a==="deed"){openDeed(Number(b.dataset.deedId));return}if(a==="pay"){pay(b.dataset.target);return}if(a==="pick"){chooseWalletTab("players");return}if(a==="create"||a==="join"){if(entering)return;const name=$("room-name").value.trim(),c=$("room-code").value.trim();if(!validName(name)){note("Введи ім’я до 32 символів");return}if(a==="join"&&!validCode(c)){note("Введи шестизначний код");return}window.mmEnterFullscreen?.();entering=true;panel.querySelectorAll('[data-room="create"],[data-room="join"]').forEach(el=>el.disabled=true);b.textContent="Підключення…";rememberInput(name,c);const saved=a==="join"?remembered(name,c,"player"):null;room=saved?{...saved.room}:{role:a==="create"?"host":"player",...(a==="create"?{bankerMode:panel.querySelector('input[name="mm-banker-mode"]:checked')?.value||"standard",hostView:"bank",gameMode:$("mm-game-mode-choice")?.value||"assisted",variant:$("mm-variant-choice")?.value||"classic"}:{}),name,code:a==="create"?null:c,secret:random(),id:null};started=!!saved?.started;auth={};pending=saved?.pending||null;save();if(room.role==="host")startHost();else startPlayer()}};
+ panel.onclick=async e=>{const tabButton=e.target.closest("[data-wallet-tab]");if(tabButton){chooseWalletTab(tabButton.dataset.walletTab);return}const b=e.target.closest("[data-room]");if(!b)return;const a=b.dataset.room;if(a==="sound"){soundOn=!soundOn;try{localStorage.setItem("mm.sound.v1",soundOn?"on":"off")}catch{}if(soundOn)unlockAudio();b.setAttribute("aria-pressed",String(soundOn));b.innerHTML=soundIcon();return}if(a==="show-wallet"||a==="show-bank"){switchHostView(a==="show-wallet"?"wallet":"bank");return}if(a==="cancel-rejoin"){resetRoom();return}if(a==="rejoinApprove"||a==="rejoinReject"){b.disabled=true;const gen=seq;try{const x=await call(a,{request:b.dataset.request});if(gen===seq)sync(x,true)}catch(e){if(gen===seq)note(e.message)}finally{b.disabled=false}return}if(a==="leave"){leave();return}if(a==="print"){mode("print");active="board";render();return}if(a==="share"){const url=new URL(location.href);url.searchParams.set("room",room.code);if(navigator.clipboard)navigator.clipboard.writeText(url.href).then(()=>note("Посилання скопійовано"),()=>note("Код: "+room.code));else note("Код: "+room.code);return}if(a==="begin"){if(!online||bank.getState().players.length<2)return;b.disabled=true;try{sync(await call("begin"),true)}catch(e){note(e.message);b.disabled=false}return}if(a==="mail-compose"){if(room.mailPending?.op?.type==="mailIssue"){openCompose();return}const l=mailState()?.active;if(l)openMail(l.id);else openCompose();return}if(a==="mail-open"){openMail(b.dataset.letter);return}if(a==="card-design"){openCardDesign();return}if(a==="card-flip"){flipGameCard();return}if(a==="card-cvv"){toggleCardCvv();return}if(a==="trade-new"){openTrade(null);return}if(a==="deed"){openDeed(Number(b.dataset.deedId));return}if(a==="pay"){pay(b.dataset.target);return}if(a==="pick"){chooseWalletTab("players");return}if(a==="create"||a==="join"){if(entering)return;const name=$("room-name").value.trim(),c=$("room-code").value.trim();if(!validName(name)){note("Введи ім’я до 32 символів");return}if(a==="join"&&!validCode(c)){note("Введи шестизначний код");return}window.mmEnterFullscreen?.();entering=true;panel.querySelectorAll('[data-room="create"],[data-room="join"]').forEach(el=>el.disabled=true);b.textContent="Підключення…";rememberInput(name,c);const saved=a==="join"?remembered(name,c,"player"):null;room=saved?{...saved.room}:{role:a==="create"?"host":"player",...(a==="create"?{bankerMode:panel.querySelector('input[name="mm-banker-mode"]:checked')?.value||"standard",hostView:"bank",gameMode:$("mm-game-mode-choice")?.value||"assisted",variant:$("mm-variant-choice")?.value||"classic"}:{}),name,code:a==="create"?null:c,secret:random(),id:null};started=!!saved?.started;auth={};pending=saved?.pending||null;save();if(room.role==="host")startHost();else startPlayer()}};
  $("back-game").onclick=()=>{if(room?.role==="host"){if(hasWallet()&&(room.hostView==="wallet"||isBot()&&started))wallet();else banker()}else if(room?.role==="player")wallet();else lobby();renderAuction(true);renderTurn(true);renderTradeNotice()};
  try{const x=JSON.parse(localStorage.getItem(key)||"null");if(x?.room&&(validCode(x.room.code)||(x.room.role==="host"&&x.room.code===null))&&validName(x.room.name)&&validToken(x.room.secret)&&(!validCode(new URLSearchParams(location.search).get("room"))||new URLSearchParams(location.search).get("room")===x.room.code)){room=x.room;started=!!x.started;auth=x.auth||{};pending=x.pending||null;if(room.role==="host"){startHost(!!room.id);return}if(room.role==="player"){startPlayer();return}}}catch{}room=null;lobby();
 }
