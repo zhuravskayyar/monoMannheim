@@ -1,0 +1,117 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import * as crypto from 'node:crypto';
+const require=createRequire(import.meta.url),D=require('../server/game-data.json'),Auction=require('../server/auction.js');
+const source=readFileSync(new URL('../server/api/room.js',import.meta.url),'utf8');
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const req=()=>crypto.randomBytes(16).toString('hex');
+function setup(){
+ const rooms=new Map(),clone=x=>JSON.parse(JSON.stringify(x));
+ let dice=[];
+ class Pool{
+  async connect(){return this} release(){}
+  async query(sql,args=[]){
+   if(sql.startsWith('SELECT * FROM rooms WHERE payload')){const rows=[...rooms.values()].filter(r=>r.payload.auth[args[0]]===r.payload.host&&!r.payload.closed).map(clone);return {rows,rowCount:rows.length}}
+   if(sql.startsWith('INSERT INTO rooms')){const [code,payload]=args;if(rooms.has(code))return {rowCount:0,rows:[]};const r={code,version:1,payload:JSON.parse(payload)};rooms.set(code,r);return {rowCount:1,rows:[clone(r)]}}
+   if(sql.startsWith('SELECT * FROM rooms WHERE code')){const r=rooms.get(args[0]);return {rowCount:r?1:0,rows:r?[clone(r)]:[]}}
+   if(sql.startsWith('UPDATE rooms')){const [payload,code,version]=args,r=rooms.get(code);if(!r||r.version!==version)return {rowCount:0,rows:[]};r.payload=JSON.parse(payload);r.version++;return {rowCount:1,rows:[clone(r)]}}
+   return {rowCount:0,rows:[]}
+  }
+ }
+ const module={exports:{}};
+ const fakeCrypto={...crypto,randomInt:(a,b)=>a===1&&b===7&&dice.length?dice.shift():crypto.randomInt(...(b===undefined?[a]:[a,b]))};
+ new Function('require','module','process',source)(x=>x==='pg'?{Pool}:x==='node:crypto'?fakeCrypto:x==='../auction.js'?Auction:D,module,{env:{}});
+ async function call(secret,action,extra={}){let status,result;const res={setHeader(){},status(s){status=s;return this},json(x){result=x;return this}};await module.exports({method:'POST',body:{secret,action,...extra}},res);return {status,...result}}
+ return {rooms,call,roll:(...values)=>{dice=values}};
+}
+async function room(mode='bot'){
+ const api=setup(),a=req(),b=req();
+ let x=await api.call(a,'create',{name:'Host',bankerMode:mode,gameMode:mode==='bot'?'manual':'assisted'});
+ assert.equal(x.status,200);assert.equal(x.gameMode,'assisted');
+ const code=x.code,h=x.id,j=await api.call(b,'join',{code,name:'Guest'});
+ assert.equal(j.status,200);
+ const start=await api.call(a,'begin',{code});
+ assert.equal(start.status,200);assert.equal(start.state.players.length,2);
+ const payload=()=>api.rooms.get(code).payload;
+ const control=(actor,op,request=req(),asPlayer=false)=>api.call(actor,'op',{code,request,op,asPlayer});
+ const state=()=>api.call(a,'state',{code});
+ const turn=(actor,type,op={})=>control(actor,{type,serial:payload().state.turn.serial,...op});
+ payload().state.turn.actor=h;payload().state.turn.starter=h;
+ return {...api,a,b,h,g:j.id,code,payload,control,turn,state};
+}
+test('bot mode: organizer plays, dice and movements are server-authoritative, auto rent and handoff are idempotent',async()=>{
+ const r=await room(),{a,b,h,g,payload,control,turn,state}=r;
+ assert.ok(payload().state.players.every(p=>p.money===1500));
+ assert.equal((await control(a,{type:'pay',from:'bank',to:g,amount:500})).state.players.find(p=>p.id===h).money,1000); // forged source is ignored
+ assert.equal((await control(a,{type:'buy',actor:g,id:1})).status,403);
+ assert.equal((await control(a,{type:'auction',id:1})).status,403);
+ payload().state.assets[5].owner=g;r.roll(2,3);
+ assert.equal((await turn(b,'turnRoll')).status,403);
+ const roll=await turn(a,'turnRoll');assert.deepEqual(roll.state.turn.dice,[2,3]);assert.equal(roll.state.turn.phase,'move');assert.equal(roll.state.turn.landing.cell,5);
+ assert.equal((await turn(a,'turnEnd')).status,409);
+ const arrive={type:'turnArrive',serial:roll.state.turn.serial},request=req();
+ const land=await control(a,arrive,request);
+ assert.equal(land.status,200);assert.equal(land.state.turn.obligations[0].paid,true);
+ const balances=x=>x.state.players.map(p=>p.money);
+ assert.deepEqual(balances(land),[975,2025]);
+ assert.deepEqual(balances(await control(a,arrive,request)),[975,2025]);
+ assert.deepEqual(balances(await state()),[975,2025]);
+ assert.equal((await turn(a,'turnEnd')).state.turn.actor,g);
+ assert.equal((await turn(a,'turnRoll')).status,403);
+});
+test('bot automatically pays salary and tax after physical arrival; debt holds turn until funded',async()=>{
+ const r=await room(),{a,b,h,g,payload,turn,control,state}=r;
+ payload().state.turn.positions[h]=38;r.roll(2,4);let x=await turn(a,'turnRoll');assert.equal(x.state.turn.landing.cell,4);
+ x=await turn(a,'turnArrive');assert.deepEqual(x.state.turn.obligations.map(d=>[d.key,d.paid]),[['salary',true],['tax',true]]);assert.equal(x.state.players[0].money,1500);
+ // Simulate rent on a later landing with insufficient funds and a remaining deed to mortgage.
+ const p=payload();p.state.turn.positions[h]=0;p.state.turn.phase='roll';p.state.players[0].money=0;p.state.assets[1].owner=h;p.state.assets[5].owner=g;
+ r.roll(2,3);await turn(a,'turnRoll');x=await turn(a,'turnArrive');assert.equal(x.state.turn.obligations[0].paid,false);assert.equal((await turn(a,'turnEnd')).status,409);
+ x=await control(a,{type:'mortgage',id:1});assert.equal(x.status,200);assert.equal(x.state.players[0].money,5);assert.equal(x.state.players[1].money,1525);assert.equal(x.state.turn.obligations[0].paid,true);
+ assert.equal((await state()).state.players[0].money,5);assert.equal((await turn(a,'turnEnd')).state.turn.actor,g);
+});
+test('both players can make direct transfers and consent to a trade without banker privileges',async()=>{
+ const r=await room(),{a,b,h,g,payload,control,turn}=r;
+ payload().state.assets[1].owner=h;payload().state.assets[3].owner=g;
+ const transfer={type:'pay',to:g,amount:20},key=req();let x=await control(a,transfer,key);assert.deepEqual(x.state.players.map(p=>p.money),[1480,1520]);
+ assert.deepEqual((await control(a,transfer,key)).state.players.map(p=>p.money),[1480,1520]);
+ const propose={type:'tradePropose',to:g,giveIds:[1],wantIds:[3],giveCards:[],wantCards:[],cash:10};
+ x=await turn(a,'tradePropose',propose);assert.equal(x.status,200);let offer=x.state.tradeOffer.id;
+ assert.equal((await control(a,{type:'tradeAccept',offer})).status,403);
+ x=await turn(b,'tradeCounter',{offer,to:h,giveIds:[3],wantIds:[1],giveCards:[],wantCards:[],cash:-15});
+ assert.equal(x.status,200);offer=x.state.tradeOffer.id;
+ x=await control(a,{type:'tradeAccept',offer});assert.equal(x.status,200);assert.equal(x.state.assets[1].owner,g);assert.equal(x.state.assets[3].owner,h);assert.deepEqual(x.state.players.map(p=>p.money),[1495,1505]);assert.equal(x.state.tradeOffer,null);
+});
+test('bot automatic cards, purchase and auction; regular assisted mode keeps explicit settlement',async()=>{
+ const r=await room(),{a,h,payload,turn,control}=r;
+ payload().state.turn.positions[h]=2;payload().mail.decks.chance=['N08'];r.roll(2,3);
+ await turn(a,'turnRoll');let x=await turn(a,'turnArrive');assert.equal(x.state.turn.phase,'mail');
+ x=await control(a,{type:'mailReveal',letter:x.mail.active.id});assert.equal(x.state.players[0].money,1550);assert.equal(x.state.turn.phase,'land');
+ let p=payload();p.state.turn.phase='roll';p.state.turn.positions[h]=0;r.roll(2,3);await turn(a,'turnRoll');x=await turn(a,'turnArrive');assert.equal(x.state.turn.purchase.status,'pending');
+ assert.equal((await turn(a,'turnEnd')).status,409);
+ x=await turn(a,'turnBuy');assert.equal(x.status,200);assert.equal(x.state.assets[5].owner,h);assert.equal(x.state.players[0].money,1350);
+ p=payload();p.state.turn.phase='roll';p.state.turn.positions[h]=0;r.roll(2,4);await turn(a,'turnRoll');await turn(a,'turnArrive');x=await turn(a,'turnDecline');assert.equal(x.state.auction.active.property,6);
+ const regular=await room('standard');regular.payload().state.assets[5].owner=regular.g;regular.roll(2,3);await regular.turn(regular.a,'turnRoll');x=await regular.turn(regular.a,'turnArrive');assert.equal(x.state.turn.obligations[0].paid,false);
+});
+test('frontend uses actual DOM IDs, explicit semi-auto choice and standalone fullscreen manifest',()=>{
+ assert.match(html,/gameMode:\$\("mm-game-mode-choice"\)\?\.value/);
+ assert.doesNotMatch(html,/\$\("#mm-game-mode-choice"\)/);
+ assert.match(html,/name="mm-banker-mode" value="bot"/);
+ assert.match(html,/maximum-scale=1, user-scalable=no/);
+ const m=JSON.parse(readFileSync(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ assert.equal(m.display,'fullscreen');assert.equal(m.start_url,'./');
+});
+test('manual rooms also permit player-to-player offers, without pretending to track physical turns',async()=>{
+ const api=setup(),a=req(),b=req();
+ const h=await api.call(a,'create',{name:'Host',bankerMode:'standard',gameMode:'manual'}),code=h.code;
+ const j=await api.call(b,'join',{code,name:'Guest'});
+ await api.call(a,'begin',{code});
+ api.rooms.get(code).payload.state.assets[1].owner=j.id;
+ const op=(secret,operation)=>api.call(secret,'op',{code,request:req(),asPlayer:true,op:operation});
+ const proposed=await op(b,{type:'tradePropose',to:h.id,giveIds:[1],wantIds:[],cash:25});
+ assert.equal(proposed.status,200);assert.equal(proposed.state.turn,undefined);
+ const accepted=await op(a,{type:'tradeAccept',offer:proposed.state.tradeOffer.id});
+ assert.equal(accepted.status,200);assert.equal(accepted.state.assets[1].owner,h.id);
+ assert.deepEqual(accepted.state.players.map(p=>p.money),[1475,1525]);
+});

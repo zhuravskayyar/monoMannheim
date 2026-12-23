@@ -3220,5 +3220,41 @@
     "en": "Invalid banker mode",
     "tr": "Geçersiz bankacı modu",
     "ar": "وضع المصرفي غير صالح"
+  },
+  "Банк-бот": {
+    "de": "Bank-Bot",
+    "en": "Bank bot",
+    "tr": "Banka botu",
+    "ar": "المصرف الآلي"
+  },
+  "Усі грають. Банк проводить розрахунки автоматично.": {
+    "de": "Alle spielen. Die Bank rechnet automatisch ab.",
+    "en": "Everyone plays. The bank settles payments automatically.",
+    "tr": "Herkes oynar. Banka ödemeleri otomatik yapar.",
+    "ar": "يلعب الجميع. المصرف يسوّي المدفوعات تلقائيًا."
+  },
+  "Організатор": {
+    "de": "Organisator",
+    "en": "Organizer",
+    "tr": "Düzenleyici",
+    "ar": "المنظّم"
+  },
+  "Повний екран": {
+    "de": "Vollbild",
+    "en": "Fullscreen",
+    "tr": "Tam ekran",
+    "ar": "ملء الشاشة"
+  },
+  "Вийти з повного екрана": {
+    "de": "Vollbild verlassen",
+    "en": "Exit fullscreen",
+    "tr": "Tam ekrandan çık",
+    "ar": "الخروج من ملء الشاشة"
+  },
+  "Для повного екрана додайте гру на головний екран браузера.": {
+    "de": "Für Vollbild füge das Spiel zum Startbildschirm hinzu.",
+    "en": "For fullscreen, add the game to your home screen.",
+    "tr": "Tam ekran için oyunu ana ekrana ekle.",
+    "ar": "لملء الشاشة، أضف اللعبة إلى الشاشة الرئيسية."
   }
 }
