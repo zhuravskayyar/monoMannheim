@@ -1519,6 +1519,7 @@ function roomApp(D,bank,E){
  let tradeDraft=null,tradeBusy=false,tradeError="",tradeSeen="",tradeRenderKey="",tradeNoticeKey="";
  const tradeMine=()=>!!(room&&started&&remote&&(!remote.turn||remote.turn.actor===room.id&&remote.turn.phase!=="finished")&&remote.players.some(x=>x.id===room.id&&!x.bankrupt));
  const canTradeNow=()=>tradeMine()&&online&&!pending&&!opBusy&&!remote.tradeOffer&&!remote.auction?.active&&!remote.mail?.active&&remote.players.some(x=>x.id!==room.id&&!x.bankrupt);
+ function refreshTradeEntry(){panel.querySelectorAll('[data-room="trade-new"]').forEach(b=>b.disabled=!canTradeNow())}
  const tradeProperty=id=>D.properties.find(x=>x.id===id);
  const tradePerson=id=>remote?.players.find(x=>x.id===id)?.name||"";
  const tradeName=id=>esc(window.mmLocale?.t?.(tradeProperty(id)?.name||"")||tradeProperty(id)?.name||"");
@@ -1806,7 +1807,7 @@ function roomApp(D,bank,E){
 
  async function sendPending(){
   if(!pending||opBusy)return;const p=pending,gen=seq;opBusy=true;
-  if(["build","sell","mortgage","redeem"].includes(p.type)){try{const x=await call("op",{request:p.request,asPlayer:true,op:{type:p.type,id:p.id}});if(gen!==seq)return;pending=null;save();deedPhase="success";deedMessage=p.type==="build"?"Будівництво підтверджено.":p.type==="sell"?"Продаж підтверджено.":rt(p.type);sync(x,true);note(deedMessage);try{navigator.vibrate?.(25)}catch{}}catch(e){if(gen!==seq)return;const rejected=e.status&&e.status<500;if(rejected){pending=null;save();deedPhase="error";deedMessage=e.message||"Операцію відхилено";wallet()}else{deedPhase="pending";deedMessage="Відновлюємо операцію…"}note(deedMessage)}finally{if(gen===seq){opBusy=false;renderDeed()}}return}
+  if(["build","sell","mortgage","redeem"].includes(p.type)){try{const x=await call("op",{request:p.request,asPlayer:true,op:{type:p.type,id:p.id}});if(gen!==seq)return;pending=null;save();deedPhase="success";deedMessage=p.type==="build"?"Будівництво підтверджено.":p.type==="sell"?"Продаж підтверджено.":rt(p.type);sync(x,true);note(deedMessage);try{navigator.vibrate?.(25)}catch{}}catch(e){if(gen!==seq)return;const rejected=e.status&&e.status<500;if(rejected){pending=null;save();deedPhase="error";deedMessage=e.message||"Операцію відхилено";wallet()}else{deedPhase="pending";deedMessage="Відновлюємо операцію…"}note(deedMessage)}finally{if(gen===seq){opBusy=false;renderDeed();refreshTradeEntry()}}return}
   const matches=()=>dialog.open&&dialog.dataset.request===p.request;
   if(matches()){ucPayPhase(dialog,"pending");$("pay-result").textContent="Підтвердження…"}
   try{
@@ -1834,7 +1835,7 @@ function roomApp(D,bank,E){
     $("pay-result").textContent=rejected?(e.message||"Платіж відхилено"):"Відновлюємо платіж…";
     if(rejected){delete dialog.dataset.request;$("pay-slide").value=0;dialog.querySelectorAll("#pay-form input,#pay-form button,#pay-confirm").forEach(el=>el.disabled=el.dataset.tooHigh==="true")}
    }
-  }finally{if(gen===seq)opBusy=false}
+  }finally{if(gen===seq){opBusy=false;renderDeed();refreshTradeEntry()}}
  }
  function pay(target){
   if(!online||!started||pending||remote?.auction?.active||remote?.players.find(p=>p.id===room.id)?.bankrupt)return;
