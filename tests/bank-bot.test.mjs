@@ -41,7 +41,7 @@ async function room(mode='bot'){
  payload().state.turn.actor=h;payload().state.turn.starter=h;
  return {...api,a,b,h,g:j.id,code,payload,control,turn,state};
 }
-test('bot mode: organizer plays, dice and movements are server-authoritative, auto rent and handoff are idempotent',async()=>{
+test('bot mode: organizer plays, dice and movements are server-authoritative, confirmed rent and handoff are idempotent',async()=>{
  const r=await room(),{a,b,h,g,payload,control,turn,state}=r;
  assert.ok(payload().state.players.every(p=>p.money===1500));
  assert.equal((await control(a,{type:'pay',from:'bank',to:g,amount:500})).state.players.find(p=>p.id===h).money,1000); // forged source is ignored
@@ -53,22 +53,28 @@ test('bot mode: organizer plays, dice and movements are server-authoritative, au
  assert.equal((await turn(a,'turnEnd')).status,409);
  const arrive={type:'turnArrive',serial:roll.state.turn.serial},request=req();
  const land=await control(a,arrive,request);
- assert.equal(land.status,200);assert.equal(land.state.turn.obligations[0].paid,true);
+ assert.equal(land.status,200);assert.equal(land.state.turn.obligations[0].paid,false);
  const balances=x=>x.state.players.map(p=>p.money);
- assert.deepEqual(balances(land),[975,2025]);
- assert.deepEqual(balances(await control(a,arrive,request)),[975,2025]);
- assert.deepEqual(balances(await state()),[975,2025]);
+ assert.deepEqual(balances(land),[1000,2000]);
+ assert.deepEqual(balances(await control(a,arrive,request)),[1000,2000]);
+ assert.deepEqual(balances(await state()),[1000,2000]);
+ assert.equal((await turn(a,'turnEnd')).status,409);
+ assert.equal((await turn(b,'turnSettle',{key:'rent'})).status,403);
+ const confirm={type:'turnSettle',key:'rent',serial:land.state.turn.serial},payment=req();
+ assert.deepEqual(balances(await control(a,confirm,payment)),[975,2025]);
+ assert.deepEqual(balances(await control(a,confirm,payment)),[975,2025]);
+ assert.equal((await control(a,confirm)).status,409);
  assert.equal((await turn(a,'turnEnd')).state.turn.actor,g);
  assert.equal((await turn(a,'turnRoll')).status,403);
 });
-test('bot automatically pays salary and tax after physical arrival; debt holds turn until funded',async()=>{
+test('bot credits salary but waits for confirmation of tax and funded debts',async()=>{
  const r=await room(),{a,b,h,g,payload,turn,control,state}=r;
  payload().state.turn.positions[h]=38;r.roll(2,4);let x=await turn(a,'turnRoll');assert.equal(x.state.turn.landing.cell,4);
- x=await turn(a,'turnArrive');assert.deepEqual(x.state.turn.obligations.map(d=>[d.key,d.paid]),[['salary',true],['tax',true]]);assert.equal(x.state.players[0].money,1500);
+ x=await turn(a,'turnArrive');assert.deepEqual(x.state.turn.obligations.map(d=>[d.key,d.paid]),[['salary',true],['tax',false]]);assert.equal(x.state.players[0].money,1700);x=await turn(a,'turnSettle',{key:'tax'});assert.equal(x.state.players[0].money,1500);
  // Simulate rent on a later landing with insufficient funds and a remaining deed to mortgage.
  const p=payload();p.state.turn.positions[h]=0;p.state.turn.phase='roll';p.state.players[0].money=0;p.state.assets[1].owner=h;p.state.assets[5].owner=g;
  r.roll(2,3);await turn(a,'turnRoll');x=await turn(a,'turnArrive');assert.equal(x.state.turn.obligations[0].paid,false);assert.equal((await turn(a,'turnEnd')).status,409);
- x=await control(a,{type:'mortgage',id:1});assert.equal(x.status,200);assert.equal(x.state.players[0].money,5);assert.equal(x.state.players[1].money,1525);assert.equal(x.state.turn.obligations[0].paid,true);
+ x=await control(a,{type:'mortgage',id:1});assert.equal(x.status,200);assert.equal(x.state.players[0].money,30);assert.equal(x.state.players[1].money,1500);assert.equal(x.state.turn.obligations[0].paid,false);x=await turn(a,'turnSettle',{key:'rent'});assert.equal(x.state.players[0].money,5);assert.equal(x.state.players[1].money,1525);assert.equal(x.state.turn.obligations[0].paid,true);
  assert.equal((await state()).state.players[0].money,5);assert.equal((await turn(a,'turnEnd')).state.turn.actor,g);
 });
 test('both players can make direct transfers and consent to a trade without banker privileges',async()=>{
@@ -93,6 +99,23 @@ test('bot automatic cards, purchase and auction; regular assisted mode keeps exp
  x=await turn(a,'turnBuy');assert.equal(x.status,200);assert.equal(x.state.assets[5].owner,h);assert.equal(x.state.players[0].money,1350);
  p=payload();p.state.turn.phase='roll';p.state.turn.positions[h]=0;r.roll(2,4);await turn(a,'turnRoll');await turn(a,'turnArrive');x=await turn(a,'turnDecline');assert.equal(x.state.auction.active.property,6);
  const regular=await room('standard');regular.payload().state.assets[5].owner=regular.g;regular.roll(2,3);await regular.turn(regular.a,'turnRoll');x=await regular.turn(regular.a,'turnArrive');assert.equal(x.state.turn.obligations[0].paid,false);
+});
+test('bot letters require the charged player to authorize the exact invoice; credits remain automatic',async()=>{
+ const r=await room(),{a,b,h,g,payload,turn,control,state}=r;
+ payload().state.turn.positions[h]=2;payload().mail.decks.chance=['N13'];r.roll(2,3);
+ await turn(a,'turnRoll');let x=await turn(a,'turnArrive');
+ x=await control(a,{type:'mailReveal',letter:x.mail.active.id});
+ let l=x.mail.active;assert.equal(x.state.players[0].money,1500);
+ assert.deepEqual(l.paymentRequests,[{id:h,amount:15,confirmed:false}]);
+ const pay=(secret,amount,signature=l.paymentSignature)=>control(secret,{type:'mailConfirm',letter:l.id,signature,amount});
+ assert.equal((await pay(b,15)).status,409);assert.equal((await pay(a,14)).status,409);assert.equal((await pay(a,15,'wrong')).status,409);
+ x=await pay(a,15);assert.equal(x.status,200);assert.equal(x.state.players[0].money,1485);assert.equal(x.mail.active,null);assert.equal(x.state.turn.phase,'land');
+ assert.equal((await state()).state.players[0].money,1485);
+ // Birthday money must be authorized by the OTHER player, not the current actor.
+ const p=payload();p.state.turn.phase='roll';p.state.turn.positions[h]=0;p.mail.decks.chest=['J06'];r.roll(1,1);
+ await turn(a,'turnRoll');x=await turn(a,'turnArrive');x=await control(a,{type:'mailReveal',letter:x.mail.active.id});l=x.mail.active;
+ assert.deepEqual(l.paymentRequests,[{id:g,amount:10,confirmed:false}]);assert.equal((await pay(a,10)).status,409);assert.equal(x.state.players[1].money,1500);
+ x=await pay(b,10);assert.equal(x.status,200);assert.deepEqual(x.state.players.map(q=>q.money),[1495,1490]);assert.equal(x.mail.active,null);
 });
 test('frontend uses actual DOM IDs, explicit semi-auto choice and standalone fullscreen manifest',()=>{
  assert.match(html,/gameMode:\$\("mm-game-mode-choice"\)\?\.value/);
@@ -148,13 +171,14 @@ if(process.env.MM_BROWSER==='1'){
    await guest.locator('[data-room="join"]').click();await guest.locator('.wallet-shell').waitFor();
    api.roll(6,5,1,2);
    await host.locator('[data-room="begin"]').click();
-   await host.locator('[data-turn="turnRoll"]').waitFor();assert.equal(await host.locator('.mm-die').count(),2);
+   await host.locator('[data-turn="turnRoll"]').waitFor();assert.equal(await host.locator('#mm-turn .mm-die').count(),0);
    assert.equal(await host.locator('[data-room="show-bank"]').count(),0);
    assert.equal(await host.locator('.mm-bot-label').innerText(),'Bank bot');
    api.roll(2,3);
    await host.locator('[data-turn="turnRoll"]').click();
    await host.locator('[data-turn="turnArrive"]').waitFor();
    assert.match(await host.locator('#mm-turn .mm-dice b').innerText(),/5/);
+   await host.locator('#mm-dice-flight').waitFor();assert.deepEqual(await host.locator('#mm-dice-flight .mm-die-cube').evaluateAll(es=>es.map(e=>Number(e.dataset.value))),[2,3]);assert.equal(await host.locator('#mm-dice-flight .mm-die-face').count(),12);
    await host.locator('[data-turn="turnArrive"]').click();
    await host.bringToFront();
    if(!await host.evaluate(()=>!!document.fullscreenElement))await host.locator('#mm-fullscreen').click();
@@ -165,7 +189,7 @@ if(process.env.MM_BROWSER==='1'){
    // Cancelling leaves the deed free and does not change fullscreen.
    await host.locator('[data-turn="turnBuy"]').click();
    await modal.waitFor();assert.equal(await isFullscreen(),true);
-   assert.match(await modal.locator('h2').innerText(),/200/);
+   assert.match(await modal.locator('h2').innerText(),/200/);assert.equal(await modal.locator('.mm-tap-card').count(),1);
    await modal.locator('.mm-action-cancel').click();await modal.waitFor({state:'detached'});
    assert.equal(api.rooms.get(code).payload.state.assets[5].owner,null);
    assert.equal(await isFullscreen(),true);
@@ -202,6 +226,18 @@ if(process.env.MM_BROWSER==='1'){
    assert.equal(api.rooms.get(code).payload.state.assets[5].owner,api.rooms.get(code).payload.state.players[1].id);
    await host.locator('[data-turn="turnEnd"]').click();
    await guest.locator('[data-turn="turnRoll"]').waitFor();
+   await guest.bringToFront();api.roll(1,2);
+   await guest.locator('[data-turn="turnRoll"]').click();
+   await guest.locator('[data-turn="turnArrive"]').click();
+   const rent=api.rooms.get(code).payload.state.turn.obligations.find(d=>d.key==='rent');
+   assert.ok(rent&&!rent.paid);const before=api.rooms.get(code).payload.state.players[1].money;
+   await guest.locator('[data-turn="turnSettle"][data-key="rent"]').click();
+   const bill=guest.locator('#mm-action-confirm');await bill.locator('.mm-tap-card').waitFor();
+   assert.equal(api.rooms.get(code).payload.state.players[1].money,before);
+   await bill.locator('.mm-action-ok').click();
+   await guest.locator('[data-turn="turnSettle"][data-key="rent"]').waitFor({state:'detached'});
+   assert.equal(api.rooms.get(code).payload.state.players[1].money,before-rent.amount);
+   await guest.locator('#mm-cash-receipt').waitFor();
    assert.deepEqual(nativeDialogs,[]);assert.deepEqual(errors,[]);
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
  });
