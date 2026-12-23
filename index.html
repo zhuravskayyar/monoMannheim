@@ -1247,7 +1247,11 @@ body[data-mode="player"] #room-panel .mm-wallet-card-view {
 body[data-mode="player"] #room-panel .uc-card-flip {width:100%;max-width:min(100%,290px);margin:0 auto}
 body[data-mode="player"] #room-panel .uc-card-flip .uc-card-face {min-height:0;aspect-ratio:1.78;border-radius:14px}
 body[data-mode="player"] #room-panel .uc-card-flip .uc-card-front {padding:14px;box-shadow:0 7px 19px #0005,inset 0 1px 0 #ffffff32}
-body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back {box-shadow:0 7px 19px #0005}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back {box-shadow:0 7px 19px #0005;padding:8px 0;gap:3px}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back .uc-card-magnetic {height:24px;flex-shrink:0}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back-toggle {width:30px;height:30px;min-height:30px}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-cvv {min-height:34px;padding:4px 7px}
+body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back-footer .uc-card-expiry strong {font-size:13px}
 body[data-mode="player"] #room-panel .uc-card-flip .wallet-line {font-size:clamp(13px,4.4vw,17px)}
 body[data-mode="player"] #room-panel .uc-card-flip .wallet-line svg {width:22px;height:22px}
 body[data-mode="player"] #room-panel .uc-card-flip .wallet-foot {font-size:10px}
@@ -1353,9 +1357,22 @@ body[data-mode="player"] #mm-cash-receipt {background:#233532;border-color:#527f
  body[data-mode="player"] #room-panel .uc-card-flip {max-width:min(100%,240px)}
  body[data-mode="player"] #room-panel .mm-wallet-account {padding:9px 11px 8px}
  body[data-mode="player"] #room-panel .mm-wallet-card-view {margin-top:7px;padding-top:7px}
- body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back .uc-card-magnetic {height:23px}
- body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back {padding-block:7px;gap:2px}
- body[data-mode="player"] #room-panel .wallet-actions>button {min-height:48px!important}
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back .uc-card-magnetic {height:19px}
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back {padding-block:6px;gap:2px}
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-back-toggle {height:27px;min-height:27px}
+ body[data-mode="player"] #room-panel .uc-card-flip .uc-card-cvv {min-height:30px}
+ body[data-mode="player"] #room-panel .wallet-actions>button {min-height:44px!important;padding-block:5px}
+ body[data-mode="player"] #room-panel .wallet-top {margin-bottom:8px}
+ body[data-mode="player"] #mm-turn {padding:8px 10px;margin-bottom:8px}
+ body[data-mode="player"] #mm-topbar {margin-bottom:7px}
+ body[data-mode="player"] #room-panel .mm-card-tools button {min-height:28px;padding-block:3px}
+}
+@media(max-height:700px) and (max-width:350px){
+ body[data-mode="player"] #room-panel .uc-card-flip {max-width:min(100%,225px)}
+ body[data-mode="player"] #room-panel .mm-wallet-card-view {margin-top:5px;padding-top:5px}
+ body[data-mode="player"] #room-panel .wallet-actions {gap:5px}
+ body[data-mode="player"] #room-panel .wallet-actions>button>span:not(.mm-quick-label),
+ body[data-mode="player"] #room-panel .wallet-actions>button>svg {width:28px;height:28px;flex-basis:28px}
 }
 @media(prefers-reduced-motion:reduce){body[data-mode=player] #room-panel button {transition:none!important}}
 

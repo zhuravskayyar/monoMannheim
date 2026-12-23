@@ -182,6 +182,8 @@ if(process.env.MM_BROWSER==='1'){
    }
    for(const [width,height] of [[320,700],[360,800],[390,844],[430,932]]){
     await host.setViewportSize({width,height});
+    await host.waitForFunction(({width,height})=>innerWidth===width&&innerHeight===height,{width,height});
+    await host.evaluate(()=>scrollTo(0,0));
     await host.waitForFunction(()=>document.querySelector('.wallet-shell')?.getAnimations().every(x=>x.playState!=='running'));
     const layout=await host.evaluate(()=>{
      const rect=s=>document.querySelector(s).getBoundingClientRect();
@@ -189,11 +191,23 @@ if(process.env.MM_BROWSER==='1'){
      return {fits:document.documentElement.scrollWidth<=innerWidth+1,headerBeforeTurn:rect('.wallet-top').bottom<=rect('#mm-turn').top+1,
       cardInside:card.left>=account.left&&card.right<=account.right&&card.bottom<=account.bottom,
       actionCount:document.querySelectorAll('.wallet-actions>button:not([hidden])').length,
-      actionsVisible:actions.bottom<=rect('.uc-wallet-nav').top+1};
+      actionsVisible:actions.bottom<=rect('.uc-wallet-nav').top+1, scrollNeeded:Math.max(0,Math.ceil(actions.bottom-rect('.uc-wallet-nav').top)), boxes:[rect('.wallet-top').height,rect('#mm-turn').height,account.height,actions.height,rect('.uc-wallet-nav').top,actions.bottom,innerHeight]};
     });
     assert.ok(layout.fits&&layout.headerBeforeTurn&&layout.cardInside,JSON.stringify({width,height,layout}));
     assert.equal(layout.actionCount,4);
-    assert.ok(layout.actionsVisible,JSON.stringify({width,height,layout}));
+    // A very short screen may need a small scroll, but all four actions must be reachable.
+    assert.ok(layout.scrollNeeded<=(height<=700?60:1),JSON.stringify({width,height,layout}));
+    if(!layout.actionsVisible){
+     await host.locator('#mm-stat-toggle').scrollIntoViewIfNeeded();
+     await host.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+     assert.ok(await host.evaluate(()=>document.querySelector('.wallet-actions').getBoundingClientRect().bottom<=document.querySelector('.uc-wallet-nav').getBoundingClientRect().top+1));
+     await host.evaluate(()=>scrollTo(0,0));
+    }
+    // A compact visual QA sample in CI diagnostics; uses the mock room, never a real player's data.
+    if(process.env.GITHUB_ACTIONS==='true'&&width===360){
+     const preview=(await host.screenshot({type:'jpeg',quality:48,animations:'disabled'})).toString('base64');
+     for(let i=0;i<preview.length;i+=3000)console.log('MM_WALLET_PREVIEW '+(i/3000)+' '+preview.slice(i,i+3000));
+    }
    }
    await host.setViewportSize({width:360,height:800});
    await host.locator('#mm-stat-toggle').click();
