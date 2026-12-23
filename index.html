@@ -995,6 +995,22 @@ body:is([data-mode="player"],[data-mode="host"]) #mm-language .mm-lang-button sv
 .mm-card-pdf b{font-size:15px}
 .mm-card-pdf small{font-size:12px;opacity:.85}
 @media print{.mm-card-pdf{display:none!important}}
+/* In-game confirmation, safe inside the document fullscreen element. */
+#mm-action-confirm{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));max-width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:0;border:1px solid #e8def6;border-radius:26px;background:#fcfaff;color:#29213f;box-shadow:0 20px 70px #100a2566;overflow:auto;overscroll-behavior:contain}
+#mm-action-confirm::backdrop{background:#191227b3;backdrop-filter:blur(5px)}
+#mm-action-confirm .mm-action-card{padding:24px;display:grid;gap:12px}
+#mm-action-confirm .mm-action-kicker{font-size:13px;font-weight:750;color:#76678f;margin:0}
+#mm-action-confirm h2{color:#29213f;font-size:clamp(22px,5.6vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+#mm-action-confirm .mm-action-subject{font-size:15px;color:#62577a;line-height:1.4;margin:0;overflow-wrap:anywhere}
+#mm-action-confirm .mm-action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#mm-action-confirm button{min-width:0;min-height:50px;border:0;border-radius:14px;padding:12px 8px;font:750 15px/1.2 system-ui,sans-serif;overflow-wrap:anywhere;touch-action:manipulation}
+#mm-action-confirm .mm-action-cancel{color:#483766;background:#eee8f5}
+#mm-action-confirm .mm-action-ok{color:#29213f;background:#ffd400;box-shadow:0 3px 0 #c99800}
+#mm-action-confirm button:focus-visible{outline:2px solid #8154be;outline-offset:3px}
+#mm-action-confirm[open]{animation:mb-enter .16s ease-out}
+@media(max-width:350px){#mm-action-confirm .mm-action-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){#mm-action-confirm[open]{animation:none}}
+@media print{#mm-action-confirm{display:none!important}}
 </style></head>
 <body data-mode="lobby">
 <section id="mm-browser-gate" aria-labelledby="mm-gate-title" translate="no">
@@ -1286,6 +1302,31 @@ window.addEventListener("mm:locale",()=>{if(document.body.dataset.mode==="print"
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.view;if(active==="bank"&&document.body.dataset.mode==="print"){document.getElementById("back-game").click();return}backs=false;render()}));side.addEventListener("click",()=>{backs=!backs;render()});function cardPdf(){return "print/cards/mannheim-cards-"+active+"-"+printBoardLang()+".pdf"}document.getElementById("print").addEventListener("click",()=>{if(["properties","chance","chest"].includes(active)&&matchMedia("(pointer:coarse),(max-width:760px)").matches){window.open(cardPdf(),"_blank","noopener");return}window.print()});
 function roomApp(D,bank,E){
  const $=id=>document.getElementById(id), panel=$("room-panel"), dialog=$("wallet-pay"), key="monoMannheim.room.v4", fmt=n=>new Intl.NumberFormat(window.mmLocale?.language||"uk-UA").format(n)+" €", esc=escape;
+ // Keep confirmations in the game's own top layer. Native window.confirm()
+ // can leave fullscreen on mobile browsers and suspend the game UI.
+ let actionConfirm=null;
+ function closeActionConfirm(){if(actionConfirm?.open)actionConfirm.close("cancel")}
+ function confirmAction(message,subject=""){
+  if(actionConfirm)return Promise.resolve(false);
+  return new Promise(resolve=>{
+   const d=document.createElement("dialog");d.id="mm-action-confirm";d.setAttribute("translate","no");
+   d.setAttribute("aria-labelledby","mm-action-confirm-message");
+   d.innerHTML='<form method="dialog" class="mm-action-card"><p class="mm-action-kicker"></p><h2 id="mm-action-confirm-message"></h2><p class="mm-action-subject"></p><div class="mm-action-buttons"><button value="cancel" class="mm-action-cancel" autofocus></button><button value="confirm" class="mm-action-ok"></button></div></form>';
+   const translate=s=>window.mmT?.(s)||s;
+   d.querySelector(".mm-action-kicker").textContent=translate("Підтвердження");
+   d.querySelector("#mm-action-confirm-message").textContent=message;
+   const detail=d.querySelector(".mm-action-subject");detail.textContent=subject;detail.hidden=!subject;
+   d.querySelector(".mm-action-cancel").textContent=translate("Скасувати");
+   d.querySelector(".mm-action-ok").textContent=translate("Підтвердити");
+   d.addEventListener("cancel",e=>{e.preventDefault();d.close("cancel")});
+   d.addEventListener("close",()=>{const accepted=d.returnValue==="confirm";if(actionConfirm===d)actionConfirm=null;d.remove();resolve(accepted)},{once:true});
+   const fullscreen=document.fullscreenElement||document.webkitFullscreenElement;
+   const root=fullscreen&&fullscreen!==document.documentElement?fullscreen:document.body;
+   root.appendChild(d);actionConfirm=d;
+   try{d.showModal()}catch{actionConfirm=null;d.remove();resolve(false)}
+  });
+ }
+
  const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join(""), code=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000), validCode=x=>/^\d{6}$/.test(x), validName=x=>typeof x==="string"&&x.trim().length>0&&x.trim().length<=32, validToken=x=>typeof x==="string"&&/^[a-f0-9]{32}$/.test(x);
  let room=null,peer=null,host=null,remote=null,started=false,online=false,notice="",pending=null,seq=0,timer=null,oldBalance=null,auth={},links=new Map(),acks=new Map();
  let walletTab="home",walletSeen=false,ledgerHead=null,memberIds=new Set(),entering=false,walletMotion=null;
@@ -1338,8 +1379,23 @@ function roomApp(D,bank,E){
   const canSell=street&&a.level>0&&a.level===Math.max(...levels)&&(a.level!==5||stock.houses>=4),available=online&&started&&!busy;
   const rows=street?p.rents.map((n,i)=>[["Базова оренда","Повна група","1 будинок","2 будинки","3 будинки","4 будинки","Готель"][i],fmt(n),!a.mortgaged&&i===(a.level?a.level+1:complete?1:0)]):p.kind==="transport"?[25,50,100,200].map((n,i)=>[(i+1)+" транспорт",fmt(n),!a.mortgaged&&i===family.filter(q=>remote.assets[q.id].owner===me.id).length-1]):[["1 підприємство","4 × кубики",family.filter(q=>remote.assets[q.id].owner===me.id).length===1&&!a.mortgaged],["2 підприємства","10 × кубики",family.every(q=>remote.assets[q.id].owner===me.id)&&!a.mortgaged]];
   deedDialog.innerHTML='<div class="uc-deed-sheet"><div class="uc-deed-top"><span>КАРТКА ВЛАСНОСТІ</span><button id="uc-deed-close" aria-label="Закрити">×</button></div><div class="uc-deed-art '+(deedPhase==="success"?"uc-built":"")+'" style="--prop:'+color(p)+'"><small>'+esc(D.board[p.id].type)+'</small><h2>'+esc(p.name)+'</h2><strong>'+fmt(p.price)+'</strong>'+buildings(a.level)+(complete?'<span class="uc-set-mark">Монополія · '+family.length+'/'+family.length+'</span>':'')+(a.mortgaged?'<p>Заставлено · оренда не стягується</p>':'')+'</div><div class="uc-deed-info"><div><small>Застава</small><b>'+fmt(p.mortgage)+'</b></div><div><small>Викуп</small><b>'+fmt(p.redeem+(a.interest||0))+'</b></div>'+(street?'<div><small>Будинок / готель</small><b>'+fmt(p.build)+'</b></div><div><small>Поточна оренда</small><b>'+fmt(E.rent(remote,p.id,7))+'</b></div>':'')+'</div><div class="uc-deed-sectiontitle">Орендна плата</div><div class="uc-deed-rents">'+rows.map(([label,value,active])=>'<div class="uc-deed-rent '+(active?"active":"")+'"><span>'+label+'</span><b>'+value+'</b></div>').join("")+'</div>'+(street?'<div class="uc-deed-sectiontitle">Забудова</div><div class="uc-deed-status">У банку: '+stock.houses+' буд. · '+stock.hotels+' гот.</div><div class="uc-deed-actions"><button data-deed-action="build" '+(!available||why?"disabled":"")+'>'+(a.level===4?"Купити готель":a.level===5?"Готель побудовано":"Купити будинок")+' · '+fmt(p.build)+'</button><button data-deed-action="sell" '+(!available||!canSell?"disabled":"")+'>'+(a.level===5?"Продати готель":"Продати будинок")+' · '+fmt(p.build/2)+'</button></div>'+(why?'<p class="uc-deed-status">'+esc(why)+'</p>':''):'')+tradeDeedMarkup(p)+ruleDeed(p)+'<p class="uc-deed-status" role="status" data-phase="'+deedPhase+'">'+esc(deedMessage||(!online?"Немає зв’язку":busy?"Очікуємо підтвердження…":""))+'</p></div>';
-  deedDialog.querySelector("#uc-deed-close").onclick=()=>deedDialog.close();const trade=deedDialog.querySelector('[data-trade="deed"]');if(trade)trade.onclick=()=>openTrade(p.id);const rule=deedDialog.querySelector("[data-rule-deed]");if(rule)rule.onclick=()=>{if(pending||opBusy||!confirm(rule.textContent))return;pending={type:rule.dataset.ruleDeed,id:p.id,request:random()};save();renderDeed();sendPending()};
-  deedDialog.querySelectorAll("[data-deed-action]").forEach(b=>b.onclick=()=>{if(pending||opBusy||!online||!started)return;const type=b.dataset.deedAction,cost=type==="build"?p.build:p.build/2;if(!confirm(window.mmFormat("{action} за {amount}?",{action:window.mmT(type==="build"?(a.level===4?"Купити готель":"Купити будинок"):(a.level===5?"Продати готель":"Продати будинок")),amount:fmt(cost)})))return;pending={type,request:random(),id:p.id,amount:cost};deedPhase="pending";deedMessage="Підтвердження…";save();renderDeed();sendPending()});
+  const gen=seq,assetSnapshot=JSON.stringify(a);
+  const deedCurrent=()=>gen===seq&&deedDialog.open&&deedId===p.id&&online&&started&&!pending&&!opBusy&&JSON.stringify(remote?.assets[p.id])===assetSnapshot;
+  deedDialog.querySelector("#uc-deed-close").onclick=()=>deedDialog.close();const trade=deedDialog.querySelector('[data-trade="deed"]');if(trade)trade.onclick=()=>openTrade(p.id);
+  const rule=deedDialog.querySelector("[data-rule-deed]");
+  if(rule)rule.onclick=async()=>{
+   if(!deedCurrent()||rule.disabled)return;
+   const type=rule.dataset.ruleDeed,subject=window.mmT(p.name);
+   if(!await confirmAction(rule.textContent,subject)||!deedCurrent()||deedDialog.querySelector("[data-rule-deed]")?.disabled!==false)return;
+   pending={type,id:p.id,request:random()};save();renderDeed();sendPending();
+  };
+  deedDialog.querySelectorAll("[data-deed-action]").forEach(b=>b.onclick=async()=>{
+   if(!deedCurrent()||b.disabled)return;
+   const type=b.dataset.deedAction,cost=type==="build"?p.build:p.build/2;
+   const message=window.mmFormat("{action} за {amount}?",{action:window.mmT(type==="build"?(a.level===4?"Купити готель":"Купити будинок"):(a.level===5?"Продати готель":"Продати будинок")),amount:fmt(cost)});
+   if(!await confirmAction(message,window.mmT(p.name))||!deedCurrent()||deedDialog.querySelector('[data-deed-action="'+type+'"]')?.disabled!==false)return;
+   pending={type,request:random(),id:p.id,amount:cost};deedPhase="pending";deedMessage="Підтвердження…";save();renderDeed();sendPending();
+  });
  }
  function openDeed(id){if(!remote?.assets[id]||remote.assets[id].owner!==room.id)return;deedId=id;deedPhase=pending?.id===id?"pending":"ready";deedMessage="";if(!deedDialog.open)deedDialog.showModal();renderDeed();deedDialog.querySelector("#uc-deed-close")?.focus({preventScroll:true})}
 
@@ -1442,7 +1498,16 @@ function roomApp(D,bank,E){
  if(type==="wallet"){switchHostView("wallet");renderTurn(true);return}
  if(type==="pay"){pay(b.dataset.target);const field=$("pay-amount");if(dialog.open&&field)field.value=b.dataset.amount;return}
  if(type==="mail"){const l=remote.mail?.active;if(l)openMail(l.id);return}
- if(["turnSettle","turnBuy","turnDecline","loanTake","loanRepay","invest","withdraw","turnRelease","turnBankrupt"].includes(type)&&remote.economy&&!confirm(b.textContent))return;const gen=seq;turnBusy=true;turnPanel.querySelectorAll("button").forEach(x=>x.disabled=true);try{const x=await call("op",{asPlayer:true,request:random(),op:{type,serial:t.serial,key:b.dataset.key}});turnBusy=false;if(gen===seq)sync(x,true)}catch(e){turnBusy=false;if(gen===seq){note(turnText("error"));try{sync(await call("state"),true)}catch{}renderTurn(true)}}finally{turnBusy=false}
+ const gen=seq,key=b.dataset.key;
+ if(["turnSettle","turnBuy","turnDecline","loanTake","loanRepay","invest","withdraw","turnRelease","turnBankrupt"].includes(type)&&remote.economy){
+  const property=["turnBuy","turnDecline"].includes(type)?D.properties.find(x=>x.id===t.purchase?.cell):null;
+  if(!await confirmAction(b.textContent,property?window.mmT(property.name):""))return;
+  // Polling continues while the sheet is open; reject stale confirmations.
+  if(gen!==seq||!online||turnBusy||remote?.turn?.serial!==t.serial||remote.turn.phase!==t.phase||remote.turn.actor!==t.actor)return;
+  const fresh=[...turnPanel.querySelectorAll("[data-turn]")].find(x=>x.dataset.turn===type&&x.dataset.key===key);
+  if(!fresh||fresh.disabled)return;
+ }
+ turnBusy=true;turnPanel.querySelectorAll("button").forEach(x=>x.disabled=true);try{const x=await call("op",{asPlayer:true,request:random(),op:{type,serial:t.serial,key}});turnBusy=false;if(gen===seq)sync(x,true)}catch(e){turnBusy=false;if(gen===seq){note(turnText("error"));try{sync(await call("state"),true)}catch{}renderTurn(true)}}finally{turnBusy=false}
  };
  window.addEventListener("mm:locale",()=>{turnSelector();renderTurn(true)});
 
@@ -1585,7 +1650,7 @@ function roomApp(D,bank,E){
   finally{if(gen===seq){auctionBusy=false;renderAuction(true)}}
  };
  window.addEventListener("mm:locale",()=>{if(!auctionPanel.hidden)renderAuction(true)});
- function stop(){statsKey="";statsOpen=false;statsHistoryOpen=false;tradeNoticeKey="";clearAuction();if(designDialog.open)designDialog.close();if(mailDialog.open)mailDialog.close();if(scratchCleanup){scratchCleanup();scratchCleanup=null}mailBusy=false;mailRetry=null;mailSeen=null;envelopeOpened=null;scratchCompleteId=null;compose=null;resultFxPlayed.clear();seq++;clearTimeout(timer);online=false;pollBusy=false;opBusy=false;revision=-1;signature=""}
+ function stop(){closeActionConfirm();statsKey="";statsOpen=false;statsHistoryOpen=false;tradeNoticeKey="";clearAuction();if(designDialog.open)designDialog.close();if(mailDialog.open)mailDialog.close();if(scratchCleanup){scratchCleanup();scratchCleanup=null}mailBusy=false;mailRetry=null;mailSeen=null;envelopeOpened=null;scratchCompleteId=null;compose=null;resultFxPlayed.clear();seq++;clearTimeout(timer);online=false;pollBusy=false;opBusy=false;revision=-1;signature=""}
  function leave(){if(room?.role==="host"&&!confirm(window.mmT("Вийти на головну? Партія збережеться.")))return;stop();dialog.close();deedDialog.close();if(room?.role==="host"){mode("lobby");panel.innerHTML='<div class="room-lobby"><h2>Партія збережена</h2><p><span>Кімната</span> <bdi translate="no">'+esc(room.code)+'</bdi></p><button id="room-resume">Повернутися</button><button id="room-close">Завершити кімнату</button></div>';$("room-resume").onclick=()=>{window.mmEnterFullscreen?.();startHost(true)};$("room-close").onclick=async()=>{if(!confirm(window.mmT("Завершити партію для всіх?")))return;try{await call("close");resetRoom()}catch(e){alert(window.mmT(e.message))}};return}mode("lobby");panel.innerHTML='<div class="room-lobby"><h2>Твій гаманець збережено</h2><button id="room-resume">Повернутися</button><button id="room-close">Інша кімната</button></div>';$("room-resume").onclick=()=>{window.mmEnterFullscreen?.();startPlayer()};$("room-close").onclick=resetRoom}
  function resetRoom(){stop();hideCardCvv();cardFlipped=false;deedDialog.close();deedId=null;deedMessage="";room=null;remote=null;rejoinRequests=[];auth={};acks.clear();started=false;pending=null;oldBalance=null;walletMotion=null;walletSeen=false;walletTab="home";ledgerHead=null;memberIds.clear();entering=false;notice="";try{localStorage.removeItem(key)}catch{}lobby()}
  async function poll(){if(!room||pollBusy)return;const gen=seq;pollBusy=true;try{const x=await call("state");if(gen!==seq)return;const reconnect=!online;notice=x.started?"Синхронізовано із сервером":"Очікуємо початку партії";sync(x,reconnect);if(pending&&!opBusy&&hasWallet())sendPending();if(room.mailPending&&!mailBusy&&!opBusy)retryMail();if(room.role==="host"&&room.hostPending&&!opBusy&&!mailBusy&&!document.getElementById("bt-confirm")?.open){serverOp(room.hostPending.op).catch(e=>note(e.message))}}catch(e){if(gen!==seq)return;online=false;renderAuction();renderTradeNotice();renderTradeDialog();renderTurn();note(e.message||"Сервер недоступний");if(e.status===410||e.status===403||e.status===404){forgetRoom(room);stop();resetRoom();note(e.message);return}if(inWallet()){wallet();renderDeed()}}finally{if(gen===seq){pollBusy=false;clearTimeout(timer);timer=setTimeout(poll,1800)}}}
@@ -1632,7 +1697,7 @@ function roomApp(D,bank,E){
  const mailTitle=d=>d==="chance"?"Німецькі пригоди":"Джобцентр";
  const mailName=id=>id==="bank"?"Банк":(room?.role==="host"?bank.getState():remote)?.players.find(p=>p.id===id)?.name||"Гравець";
  function mailInbox(me){const m=remote?.mail||{active:null,held:[],history:[]},l=m.active&&m.active.actor===me.id?m.active:null;return '<h3>Ігрова пошта</h3>'+(l?'<button class="mm-inbox-letter" data-room="mail-open" data-letter="'+esc(l.id)+'"><span class="mm-envelope-icon">✉</span><span><b>'+mailTitle(l.deck)+'</b><small>'+(l.phase==="sealed"?"Новий запечатаний лист":"Лист відкрито · виконання")+'</small></span><i>›</i></button>':'<p class="uc-empty">Немає нових листів</p>')+'<h3>Картки виходу</h3>'+m.held.filter(x=>x.actor===me.id).map(x=>'<div class="mm-history-row"><b>'+esc(x.card.name)+'</b><small>'+(remote?.economy&&remote?.turn?'Використай кнопкою «Вийти за карткою» на початку ходу.':'Покажи банкіру для використання.')+'</small></div>').join("")+'<h3>Архів</h3>'+m.history.filter(x=>x.actor===me.id).map(x=>'<button class="mm-inbox-letter mm-archive-letter" data-room="mail-open" data-letter="'+esc(x.id)+'"><span class="mm-envelope-icon">✓</span><span><b>'+esc(x.card.name)+'</b><small>'+esc(x.card.effect)+'</small></span><i>›</i></button>').join("")}
- function syncMail(){if(!room||!started)return;const m=mailState(),l=m?.active;if(inWallet()&&l?.actor===room.id&&mailSeen!==l.id){if(!dialog.open&&!deedDialog.open&&!mailDialog.open&&!tradeDialog.open){mailSeen=l.id;walletTab="mail";applyWalletTab(true);try{navigator.vibrate?.([25,45,25])}catch{}openMail(l.id)}else{panel.querySelector('[data-wallet-tab="mail"]')?.classList.add("mm-unread")}}
+ function syncMail(){if(!room||!started)return;const m=mailState(),l=m?.active;if(inWallet()&&l?.actor===room.id&&mailSeen!==l.id){if(!actionConfirm&&!dialog.open&&!deedDialog.open&&!mailDialog.open&&!tradeDialog.open){mailSeen=l.id;walletTab="mail";applyWalletTab(true);try{navigator.vibrate?.([25,45,25])}catch{}openMail(l.id)}else{panel.querySelector('[data-wallet-tab="mail"]')?.classList.add("mm-unread")}}
  if(mailDialog.open&&mailKind==="letter"){const current=l?.id===mailOpened?l:null;if(mailDialog.dataset.phase!==(current?.phase||"done")||mailDialog.dataset.position!==String(current?.cell??"")||mailDialog.dataset.blocked!==String(current?.blocked??""))renderMail()}
  if(inWallet()&&l?.actor===room.id)panel.querySelector('[data-wallet-tab="mail"]')?.classList.add("mm-unread")}
  async function mailOp(op){

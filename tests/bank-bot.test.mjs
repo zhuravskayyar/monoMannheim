@@ -116,18 +116,18 @@ test('manual rooms also permit player-to-player offers, without pretending to tr
  assert.deepEqual(accepted.state.players.map(p=>p.money),[1475,1525]);
 });
 if(process.env.MM_BROWSER==='1'){
- test('Chromium: bot lobby, online players, actual dice, purchase, player trade and next turn',async()=>{
+ test('Chromium: bot lobby, dice, fullscreen purchases and buildings, trade and next turn',async()=>{
   const {chromium}=await import('playwright'),{createServer}=await import('node:http');
   const api=setup(),server=createServer((req,res)=>{res.setHeader('content-type','text/html; charset=utf-8');res.end(html)});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  let browser;const errors=[];
+  let browser;const errors=[],nativeDialogs=[];
   try{
    browser=await chromium.launch({headless:true});
    const url='http://127.0.0.1:'+server.address().port;
    const page=async()=>{
     const page=await browser.newPage({locale:'en-US',viewport:{width:360,height:800}});
     page.on('pageerror',err=>errors.push(err.message));
-    page.on('dialog',d=>d.accept());
+    page.on('dialog',d=>{nativeDialogs.push(d.type());d.dismiss()});
     await page.route('**/api/room',async route=>{
      const {secret,action,...body}=route.request().postDataJSON();
      const {status,...result}=await api.call(secret,action,body);
@@ -156,7 +156,43 @@ if(process.env.MM_BROWSER==='1'){
    await host.locator('[data-turn="turnArrive"]').waitFor();
    assert.match(await host.locator('#mm-turn .mm-dice b').innerText(),/5/);
    await host.locator('[data-turn="turnArrive"]').click();
+   await host.bringToFront();
+   if(!await host.evaluate(()=>!!document.fullscreenElement))await host.locator('#mm-fullscreen').click();
+   await host.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+   await host.evaluate(()=>{window.fullscreenLosses=0;document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)window.fullscreenLosses++})});
+   const isFullscreen=()=>host.evaluate(()=>document.fullscreenElement===document.documentElement);
+   const modal=host.locator('#mm-action-confirm');
+   // Cancelling leaves the deed free and does not change fullscreen.
    await host.locator('[data-turn="turnBuy"]').click();
+   await modal.waitFor();assert.equal(await isFullscreen(),true);
+   assert.match(await modal.locator('h2').innerText(),/200/);
+   await modal.locator('.mm-action-cancel').click();await modal.waitFor({state:'detached'});
+   assert.equal(api.rooms.get(code).payload.state.assets[5].owner,null);
+   assert.equal(await isFullscreen(),true);
+   await host.locator('[data-turn="turnBuy"]').click();
+   await modal.locator('.mm-action-ok').click();
+   await host.locator('[data-turn="turnBuy"]').waitFor({state:'detached'});
+   assert.equal(api.rooms.get(code).payload.state.assets[5].owner,api.rooms.get(code).payload.state.players[0].id);
+   assert.equal(await isFullscreen(),true);
+   // Establish a complete colour group to exercise the nested deed/house purchase sheet.
+   const record=api.rooms.get(code);
+   record.payload.state.assets[1].owner=record.payload.state.players[0].id;
+   record.payload.state.assets[3].owner=record.payload.state.players[0].id;
+   record.version++;
+   await host.locator('[data-wallet-tab="assets"]').click();
+   await host.locator('[data-room="deed"][data-deed-id="1"]').click();
+   await host.locator('[data-deed-action="build"]').click();
+   await modal.waitFor();assert.equal(await isFullscreen(),true);
+   await modal.locator('.mm-action-cancel').click();await modal.waitFor({state:'detached'});
+   assert.equal(api.rooms.get(code).payload.state.assets[1].level,0);
+   await host.locator('[data-deed-action="build"]').click();
+   await modal.locator('.mm-action-ok').click();
+   await host.locator('#uc-deed-dialog .uc-build-icons').waitFor();
+   assert.equal(api.rooms.get(code).payload.state.assets[1].level,1);
+   assert.equal(await isFullscreen(),true);
+   assert.equal(await host.evaluate(()=>window.fullscreenLosses),0);
+   await host.locator('#uc-deed-close').click();
+   await host.locator('[data-wallet-tab="home"]').click();
    await host.locator('[data-wallet-view="home"] [data-room="trade-new"]').click();
    await host.locator('[data-trade-check="giveIds"][value="5"]').check();
    await host.locator('#mm-trade-dialog [data-trade="submit"]').click();
@@ -166,7 +202,7 @@ if(process.env.MM_BROWSER==='1'){
    assert.equal(api.rooms.get(code).payload.state.assets[5].owner,api.rooms.get(code).payload.state.players[1].id);
    await host.locator('[data-turn="turnEnd"]').click();
    await guest.locator('[data-turn="turnRoll"]').waitFor();
-   assert.deepEqual(errors,[]);
+   assert.deepEqual(nativeDialogs,[]);assert.deepEqual(errors,[]);
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
  });
 }
